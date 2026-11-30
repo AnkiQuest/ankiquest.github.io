@@ -17,6 +17,7 @@ import { stripTypeScriptTypes } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { COMMIT } from "./art-release.ts";
 import { documents, files, parse, type Coverage } from "./coverage.ts";
 import { hash, localize, packUsed, pictures as artPictures, readManifest, type Manifest, type Picture } from "./manifest.ts";
 import { mappingData } from "./mapping.ts";
@@ -177,19 +178,18 @@ function artArchive(art: string, data: Manifest): ArtArchive {
 }
 
 /**
- * The commit the Art checkout is on: git tells for a checkout, and a staged
- * release records the pin's commit in the file art-release.ts writes.
- * Null when neither can tell.
+ * The source revision for an exported mapping. A staged release records its
+ * pin. A checkout has its own Git directory, even inside the gallery.
  */
 function artCommit(art: string): string | null {
   try {
-    return execFileSync("git", ["-C", art, "rev-parse", "HEAD"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
-  } catch {
-    try {
-      return readFileSync(join(art, "ankiquest-art-commit"), "utf8").trim() || null;
-    } catch {
-      return null;
+    const pin = join(art, COMMIT);
+    if (existsSync(pin)) {
+      return readFileSync(pin, "utf8").trim() || null;
     }
+    return execFileSync("git", ["--git-dir", join(art, ".git"), "rev-parse", "HEAD"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  } catch {
+    return null;
   }
 }
 
