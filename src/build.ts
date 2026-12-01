@@ -12,7 +12,7 @@
 // (Debian/Ubuntu package webp).
 
 import { execFileSync } from "node:child_process";
-import { closeSync, copyFileSync, cpSync, existsSync, mkdirSync, openSync, readFileSync, readSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { closeSync, copyFileSync, existsSync, mkdirSync, openSync, readFileSync, readSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { stripTypeScriptTypes } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -27,7 +27,6 @@ import {
   archivePage,
   companionPage,
   esc,
-  FILES,
   fileHref,
   firstParagraph,
   mappingPage,
@@ -211,20 +210,6 @@ export function copied(coverage: Coverage, known: Map<string, Picture>): string[
   return [...new Set([...files(coverage), ...known.keys()])].sort();
 }
 
-/** GitHub Pages serves static files. Keep published image URLs usable by embeds and downloads. */
-function keepBlumaLinks(out: string, page: string): void {
-  // The same HTML retains fragment links such as cow.html#face without JavaScript.
-  writeFileSync(join(out, "cow.html"), page.replace("</head>", '<link rel="canonical" href="bluma.html">\n</head>'));
-  for (const root of [FILES, PREVIEWS]) {
-    for (const folder of ["", "archive"]) {
-      const parent = join(out, root, folder);
-      if (existsSync(join(parent, "bluma"))) {
-        cpSync(join(parent, "bluma"), join(parent, "cow"), { recursive: true, force: false, errorOnExist: true });
-      }
-    }
-  }
-}
-
 /** Builds the site into `out`, replacing what was there. */
 export function build(server: string, art: string, out: string, coverageFile?: string): void {
   const data = readManifest(art);
@@ -252,9 +237,7 @@ export function build(server: string, art: string, out: string, coverageFile?: s
   writeFileSync(join(out, "index.html"), matrixPage(coverage, look, data.shared));
   for (const companion of coverage.companions) {
     const retired = archive.retired.filter((entry) => entry.companion === companion.id);
-    const page = companionPage(coverage, companion, look, retired);
-    writeFileSync(join(out, pageName(companion)), page);
-    if (companion.id === "bluma") keepBlumaLinks(out, page);
+    writeFileSync(join(out, pageName(companion)), companionPage(coverage, companion, look, retired));
   }
   const note = (file: string) => firstParagraph(readFileSync(join(art, file), "utf8"));
   writeFileSync(join(out, "archive.html"), archivePage(coverage, look, archive, note));

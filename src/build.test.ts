@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -48,7 +48,7 @@ test("exported mappings identify the staged Art release or Art checkout", (t) =>
   assert.equal(mappedCommit(), git(art, "rev-parse", "HEAD"));
 });
 
-test("Bluma's published page, masters, previews and archive links survive the rename", (t) => {
+test("the renamed Bluma catalogue publishes one set of pages, pictures and previews", (t) => {
   const root = mkdtempSync(join(tmpdir(), "gallery-bluma-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const art = join(root, "art");
@@ -74,10 +74,9 @@ test("Bluma's published page, masters, previews and archive links survive the re
   writeFileSync(join(fixtures, "streak_moods.json"), JSON.stringify({ moods: [] }));
 
   build(join(root, "server"), art, out);
-  const savedPage = readFileSync(join(out, "cow.html"), "utf8");
-  assert.match(savedPage, /rel="canonical" href="bluma\.html"/);
-  assert.match(savedPage, /id="face"/);
-  assert.match(readFileSync(join(out, "bluma.html"), "utf8"), /files\/bluma\/face\.png/);
+  const page = readFileSync(join(out, "bluma.html"), "utf8");
+  assert.match(page, /id="face"/);
+  assert.match(page, /files\/bluma\/face\.png/);
   const index = readFileSync(join(out, "index.html"), "utf8");
   assert.match(index, /href="bluma\.html"/);
   assert.doesNotMatch(index, /href="cow\.html"/);
@@ -88,6 +87,9 @@ test("Bluma's published page, masters, previews and archive links survive the re
     "previews/bluma/face-160.webp", "previews/bluma/face-360.webp",
     "previews/archive/bluma/retired-160.webp", "previews/archive/bluma/retired-360.webp",
   ]) {
-    assert.deepEqual(readFileSync(join(out, file.replace("/bluma/", "/cow/"))), readFileSync(join(out, file)));
+    assert.ok(existsSync(join(out, file)), file);
+  }
+  for (const old of ["cow.html", "files/cow", "files/archive/cow", "previews/cow", "previews/archive/cow"]) {
+    assert.equal(existsSync(join(out, old)), false, old);
   }
 });
