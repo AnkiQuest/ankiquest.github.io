@@ -115,6 +115,21 @@ test("a companion the pose list does not know fails the build", () => {
   rmSync(root, { recursive: true, force: true });
 });
 
+test("Bluma keeps one live column when Art and Server adopt her name in either order", (t) => {
+  for (const [artId, serverId] of [["bluma", "cow"], ["cow", "bluma"], ["bluma", "bluma"]]) {
+    const { root, art, server } = fixture(
+      { core: ["face"] },
+      { masters: [master(artId, "face", `${artId}/face.png`)], shared: [] },
+      [{ companion: serverId, status: "live" }],
+    );
+    t.after(() => rmSync(root, { recursive: true, force: true }));
+    const bluma = matrix(art, server).companions.filter((entry) => entry.name === "Bluma");
+    assert.deepEqual(bluma.map(({ id, stage, items }) => [id, stage, items[0]]), [
+      [artId, "live", { name: "face", kind: "core_mood", status: "present", file: `${artId}/face.png` }],
+    ]);
+  }
+});
+
 test("Anki-tan's licence is her own; the others are the repository's", () => {
   const { root, art, server } = fixture(
     { core: ["face"], extensions: {}, pictures: {}, icons: {} },

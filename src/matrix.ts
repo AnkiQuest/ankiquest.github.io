@@ -10,7 +10,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import type { Cell, Companion, Coverage, Item, Kind, Licence, Stage } from "./coverage.ts";
-import { folder, licence, readManifest, type Manifest } from "./manifest.ts";
+import { folder, idInArt, licence, readManifest, type Manifest } from "./manifest.ts";
 
 /** Art's pose list, which the pose list reader and the matrix share. */
 const POSES = "poses.json";
@@ -19,6 +19,7 @@ const POSES = "poses.json";
 const COMPANIONS: Record<string, string> = {
   aki: "Aki",
   ankilope: "Ankilope",
+  bluma: "Bluma",
   cow: "Bluma",
   anki_tan: "Anki-tan",
   anki_tan_chibi: "Anki-tan chibi",
@@ -127,13 +128,13 @@ function licenceOf(id: string): string {
 }
 
 /** Whether players can have the companion yet, from the unlock fixture. */
-function stages(server: string): Map<string, Stage> {
+function stages(server: string, art: Manifest): Map<string, Stage> {
   const unlock = JSON.parse(readFileSync(join(server, UNLOCKS), "utf8")) as {
     companions: { companion: string; status: string }[];
   };
   const found = new Map<string, Stage>();
   for (const entry of unlock.companions) {
-    found.set(entry.companion, entry.status === LIVE ? "live" : "planned");
+    found.set(idInArt(entry.companion, art), entry.status === LIVE ? "live" : "planned");
   }
   return found;
 }
@@ -144,7 +145,7 @@ export function matrix(art: string, server: string): Coverage {
   const poses = poseListForMatrix(art);
   const { list, byName } = items(poses);
   const coreKinds = new Set(KINDS.filter((kind) => kind.core).map((kind) => kind.kind));
-  const stagesBy = stages(server);
+  const stagesBy = stages(server, data);
 
   const strangers = [...new Set(data.masters.map((entry) => entry.companion))]
     .filter((id) => COMPANIONS[id] === undefined);

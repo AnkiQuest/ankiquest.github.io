@@ -136,6 +136,17 @@ export function folder(id: string): string {
   return chibi ? `${base}/chibi` : base;
 }
 
+/** Server data and saved coverage reports may use the name from before Bluma's Art release. */
+export function idInArt(id: string, data: Manifest): string {
+  if (id !== "bluma" && id !== "cow") return id;
+  const old = data.masters.some((entry) => entry.companion === "cow");
+  const renamed = data.masters.some((entry) => entry.companion === "bluma");
+  if (old && renamed) throw new Error("manifest.json lists Bluma under two companion names");
+  if (old) return "cow";
+  if (renamed) return "bluma";
+  return id;
+}
+
 /** Every picture under `dir`, relative to `root` with `/`, sorted, skipping the folders in `skip`. */
 export function walk(root: string, dir = "", skip: Set<string> = new Set()): string[] {
   const found: string[] = [];
@@ -224,7 +235,8 @@ export function localize(
   known: Map<string, Picture>,
   same: (file: string) => string | undefined,
 ): Coverage {
-  const ids = new Set(coverage.companions.map((companion) => companion.id));
+  const columns = coverage.companions.map((companion) => ({ ...companion, id: idInArt(companion.id, data) }));
+  const ids = new Set(columns.map((companion) => companion.id));
   const strangers = [...new Set(data.masters.map((entry) => entry.companion))].filter((id) => !ids.has(id));
   if (strangers.length > 0) {
     throw new Error(`manifest.json: ${strangers.join(", ")} not in the art matrix`);
@@ -233,7 +245,7 @@ export function localize(
   const items = new Set(coverage.items.map((item) => item.name));
   const fallbackOf = new Map(coverage.items.map((item) => [item.name, item.fallback]));
   const coreKinds = new Set(coverage.kinds.filter((kind) => kind.core).map((kind) => kind.kind));
-  const companions = coverage.companions.map((companion): Companion => {
+  const companions = columns.map((companion): Companion => {
     const masters = data.masters.filter((entry) => entry.companion === companion.id);
     const check = (found: string) => {
       const spdx = coverage.licences[companion.licence]?.spdx;

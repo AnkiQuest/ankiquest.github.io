@@ -47,3 +47,47 @@ test("exported mappings identify the staged Art release or Art checkout", (t) =>
   git(art, "commit", "-qm", "Art fixture");
   assert.equal(mappedCommit(), git(art, "rev-parse", "HEAD"));
 });
+
+test("Bluma's published page, masters, previews and archive links survive the rename", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "gallery-bluma-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const art = join(root, "art");
+  const fixtures = join(root, "server/tests/fixtures");
+  const out = join(root, "site");
+  for (const dir of ["bluma", "archive/bluma", "archive/pack", "anki-tan"]) {
+    mkdirSync(join(art, dir), { recursive: true });
+  }
+  mkdirSync(fixtures, { recursive: true });
+  const picture = { companion: "bluma", pose: "face", kind: "core", licence: "AGPL-3.0-or-later", origin: "ankiquest", author: "AnkiQuest" };
+  writeFileSync(join(art, "manifest.json"), JSON.stringify({
+    masters: [{ ...picture, file: "bluma/face.png" }], shared: [], archive: {
+      retired: [{ ...picture, file: "archive/bluma/retired.png", replaced_by: "bluma/face.png" }],
+      pack: { folder: "archive/pack", author: "Shigeyuki", source: "https://www.patreon.com/Shigeyuki", licence: "CC-BY-SA-4.0" },
+    },
+  }));
+  // A one-pixel PNG exercises the same preview encoder as a published Bluma master.
+  const pixel = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGP4DwQACfsD/fteaysAAAAASUVORK5CYII=", "base64");
+  for (const file of ["bluma/face.png", "archive/bluma/retired.png"]) writeFileSync(join(art, file), pixel);
+  for (const file of ["LICENSE", "anki-tan/LICENSE", "archive/bluma/README.md"]) writeFileSync(join(art, file), "Fixture\n");
+  writeFileSync(join(art, "poses.json"), JSON.stringify({ core: ["face"], pictures: {}, icons: {}, extensions: {} }));
+  writeFileSync(join(fixtures, "companion_unlock.json"), JSON.stringify({ companions: [{ companion: "bluma", status: "live" }] }));
+  writeFileSync(join(fixtures, "streak_moods.json"), JSON.stringify({ moods: [] }));
+
+  build(join(root, "server"), art, out);
+  const savedPage = readFileSync(join(out, "cow.html"), "utf8");
+  assert.match(savedPage, /rel="canonical" href="bluma\.html"/);
+  assert.match(savedPage, /id="face"/);
+  assert.match(readFileSync(join(out, "bluma.html"), "utf8"), /files\/bluma\/face\.png/);
+  const index = readFileSync(join(out, "index.html"), "utf8");
+  assert.match(index, /href="bluma\.html"/);
+  assert.doesNotMatch(index, /href="cow\.html"/);
+  const mapping = JSON.parse(readFileSync(join(out, "mapping.json"), "utf8"));
+  assert.deepEqual(mapping.companions.map((c: { id: string }) => c.id), ["aki", "bluma"]);
+  for (const file of [
+    "files/bluma/face.png", "files/archive/bluma/retired.png", "files/archive/bluma/README.md",
+    "previews/bluma/face-160.webp", "previews/bluma/face-360.webp",
+    "previews/archive/bluma/retired-160.webp", "previews/archive/bluma/retired-360.webp",
+  ]) {
+    assert.deepEqual(readFileSync(join(out, file.replace("/bluma/", "/cow/"))), readFileSync(join(out, file)));
+  }
+});
