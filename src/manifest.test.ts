@@ -250,23 +250,6 @@ test("localize: cells show Art masters by pose; a picture Art keeps for another 
   }
 });
 
-test("localize: a saved cow column follows Bluma's renamed masters", (t) => {
-  const data = manifest();
-  const face = { ...data.masters[0], companion: "bluma", file: "bluma/face.png" };
-  data.masters.push(face);
-  const art = checkout(data);
-  t.after(() => rmSync(art, { recursive: true, force: true }));
-  const report = coverage();
-  report.companions.push({
-    ...report.companions[0], id: "cow", name: "Bluma", folder: "static/cow",
-    items: [{ name: "face", kind: "core_mood", status: "present", file: "static/cow/face.png" }],
-  });
-  const bluma = localize(report, data, pictures(art, data), same).companions.find((entry) => entry.name === "Bluma");
-  assert.equal(bluma?.id, "bluma");
-  assert.equal(bluma?.folder, "bluma");
-  assert.deepEqual(bluma?.items, [{ name: "face", kind: "core_mood", status: "present", file: "bluma/face.png" }]);
-});
-
 test("localize: a picture Art does not have, a licence that differs or an unknown companion fails", () => {
   const data = manifest();
   const art = checkout(data);

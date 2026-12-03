@@ -2,7 +2,7 @@
 // gallery builds from the pinned release instead of an Art submodule:
 //   node src/art-release.ts <stage-dir>
 // Downloads the assets the gallery reads (masters.zip, archive.zip,
-// manifest.json, poses.json) from AnkiQuest-Art's release <tag>, checks each
+// manifest.json, poses.json, packs.json) from AnkiQuest-Art's release <tag>, checks each
 // against the SHA-256 the pin records, unpacks the two zips (which hold the
 // Art tree the build walks, less docs/), and writes the pinned commit for
 // build.ts to report on the mapping page. AnkiQuest-Sync updates the pin;
@@ -16,7 +16,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /** The assets the gallery reads, in the release and the pin. */
-const ASSETS = ["masters.zip", "archive.zip", "manifest.json", "poses.json"] as const;
+const ASSETS = ["masters.zip", "archive.zip", "manifest.json", "poses.json", "packs.json"] as const;
 
 /** The staging file that records the pinned Art commit. */
 export const COMMIT = "ankiquest-art-commit";
@@ -54,7 +54,8 @@ export async function stage(pinFile: string, stageDir: string): Promise<void> {
       writeFileSync(archive, bytes);
       execFileSync("unzip", ["-q", archive, "-d", stageDir]);
     } else {
-      writeFileSync(join(stageDir, name), bytes);
+      // The released pack index contains the id and name from Art's source catalogue.
+      writeFileSync(join(stageDir, name === "packs.json" ? "companions.json" : name), bytes);
     }
   }
   writeFileSync(join(stageDir, COMMIT), `${pin.commit}\n`);
