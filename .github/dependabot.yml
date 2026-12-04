@@ -1,6 +1,6 @@
 version: 2
 updates:
-  # flake.lock: AnkiQuest-Dev, which pins the dev shell. The AnkiQuest-Art
+  # flake.lock: AnkiQuest/Dev, which pins the dev shell. The AnkiQuest-Art
   # pin moves through AnkiQuest-Sync, not Dependabot.
   - package-ecosystem: nix
     directory: /

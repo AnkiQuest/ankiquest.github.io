@@ -56,17 +56,17 @@ test("gitmodules reads path, url and branch", () => {
 \tbranch = master
 [submodule "nixos/hosts/aws"]
 \tpath = nixos/hosts/aws
-\turl = ssh://git@github.com/AnkiQuest/AnkiQuest-Hosting.git
+\turl = ssh://git@github.com/AnkiQuest/Hosting.git
 `;
   assert.deepEqual(gitmodules(text), [
     { name: "anki", path: "anki", url: "https://github.com/AnkiQuest/AnkiQuest-Anki", branch: "master" },
-    { name: "nixos/hosts/aws", path: "nixos/hosts/aws", url: "ssh://git@github.com/AnkiQuest/AnkiQuest-Hosting.git" },
+    { name: "nixos/hosts/aws", path: "nixos/hosts/aws", url: "ssh://git@github.com/AnkiQuest/Hosting.git" },
   ]);
 });
 
 test("githubRepo accepts https, ssh and scp forms", () => {
   assert.equal(githubRepo("https://github.com/ankitects/anki.git"), "ankitects/anki");
-  assert.equal(githubRepo("ssh://git@github.com/AnkiQuest/AnkiQuest-Hosting.git"), "AnkiQuest/AnkiQuest-Hosting");
+  assert.equal(githubRepo("ssh://git@github.com/AnkiQuest/Hosting.git"), "AnkiQuest/Hosting");
   assert.equal(githubRepo("git@github.com:float3/nixos"), "float3/nixos");
   assert.equal(githubRepo("https://gitlab.com/a/b"), undefined);
 });
@@ -77,12 +77,12 @@ test("flakeInputs reads the root's github and git inputs, not follows", () => {
     version: 7,
     nodes: {
       root: { inputs: { "ankiquest-dev": "ankiquest-dev", nixpkgs: "nixpkgs", wsl: ["ankiquest-dev", "nixos-wsl"] } },
-      "ankiquest-dev": { locked: { type: "github", owner: "AnkiQuest", repo: "AnkiQuest-Dev", rev: "a".repeat(40) }, original: { type: "github", owner: "AnkiQuest", repo: "AnkiQuest-Dev" } },
+      "ankiquest-dev": { locked: { type: "github", owner: "AnkiQuest", repo: "Dev", rev: "a".repeat(40) }, original: { type: "github", owner: "AnkiQuest", repo: "Dev" } },
       nixpkgs: { locked: { type: "git", url: "https://github.com/nixos/nixpkgs?shallow=1", rev: "b".repeat(40) }, original: { ref: "nixos-unstable" } },
     },
   };
   assert.deepEqual(flakeInputs(JSON.stringify(lock)), [
-    { input: "ankiquest-dev", repo: "AnkiQuest/AnkiQuest-Dev", rev: "a".repeat(40), ref: undefined },
+    { input: "ankiquest-dev", repo: "AnkiQuest/Dev", rev: "a".repeat(40), ref: undefined },
     { input: "nixpkgs", repo: "nixos/nixpkgs", rev: "b".repeat(40), ref: "nixos-unstable", url: "https://github.com/nixos/nixpkgs?shallow=1" },
   ]);
 });
@@ -90,19 +90,19 @@ test("flakeInputs reads the root's github and git inputs, not follows", () => {
 test("workflowUses finds reusable workflows and actions, skipping comments and local ones", () => {
   const text = `jobs:
   labels:
-    uses: AnkiQuest/AnkiQuest-Dev/.github/workflows/labels.yml@master
-  # uses: AnkiQuest/AnkiQuest-Dev/.github/workflows/banner.yml@master
+    uses: AnkiQuest/Dev/.github/workflows/labels.yml@master
+  # uses: AnkiQuest/Dev/.github/workflows/banner.yml@master
   scan:
     steps:
-      - uses: AnkiQuest/AnkiQuest-Dev/.github/actions/conflict-scan@master
+      - uses: AnkiQuest/Dev/.github/actions/conflict-scan@master
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/robolectric-sdk-cache
 `;
   assert.deepEqual(
     workflowUses(text).filter((use) => use.repo.startsWith("AnkiQuest/")),
     [
-      { repo: "AnkiQuest/AnkiQuest-Dev", path: ".github/workflows/labels.yml", ref: "master", line: 3 },
-      { repo: "AnkiQuest/AnkiQuest-Dev", path: ".github/actions/conflict-scan", ref: "master", line: 7 },
+      { repo: "AnkiQuest/Dev", path: ".github/workflows/labels.yml", ref: "master", line: 3 },
+      { repo: "AnkiQuest/Dev", path: ".github/actions/conflict-scan", ref: "master", line: 7 },
     ],
   );
   assert.equal(workflowUses(text).length, 2);
@@ -254,7 +254,7 @@ test("redact keeps only bare links between private and AnkiQuest repositories", 
 test("the committed wiring.json has no details of private repositories", () => {
   const map = JSON.parse(readFileSync(new URL("../wiring.json", import.meta.url), "utf8")) as Wiring;
   const hidden = new Set(map.nodes.filter((node) => node.private).map((node) => node.id));
-  assert.ok(hidden.has("float3/nixos") && hidden.has("AnkiQuest/AnkiQuest-Hosting"));
+  assert.ok(hidden.has("float3/nixos") && hidden.has("AnkiQuest/Hosting"));
   for (const node of map.nodes.filter((candidate) => hidden.has(candidate.id))) {
     assert.equal(node.head, undefined);
     assert.equal(node.purpose, undefined);
@@ -274,13 +274,13 @@ const MAP: Wiring = {
   generated: "2026-11-21T00:00:00Z",
   notes: [],
   nodes: [
-    { id: "AnkiQuest/AnkiQuest-Dev", kind: "repo", label: "AnkiQuest-Dev", readable: true },
+    { id: "AnkiQuest/Dev", kind: "repo", label: "Dev", readable: true },
     { id: "AnkiQuest/AnkiQuest-Server", kind: "repo", label: "AnkiQuest-Server", readable: true },
     { id: "AnkiQuest/AnkiQuest-Art", kind: "repo", label: "AnkiQuest-Art", readable: true, planned: true },
   ],
   edges: merge([
-    { kind: "flake", from: "AnkiQuest/AnkiQuest-Dev", to: "AnkiQuest/AnkiQuest-Server", label: "ankiquest-dev", behind: 4, status: "behind" },
-    { kind: "workflow", from: "AnkiQuest/AnkiQuest-Dev", to: "AnkiQuest/AnkiQuest-Server", label: "labels.yml@master", status: "current" },
+    { kind: "flake", from: "AnkiQuest/Dev", to: "AnkiQuest/AnkiQuest-Server", label: "ankiquest-dev", behind: 4, status: "behind" },
+    { kind: "workflow", from: "AnkiQuest/Dev", to: "AnkiQuest/AnkiQuest-Server", label: "labels.yml@master", status: "current" },
     { kind: "art", from: "AnkiQuest/AnkiQuest-Art", to: "AnkiQuest/AnkiQuest-Server", label: "planned", status: "planned" },
   ]),
 };
@@ -380,13 +380,13 @@ test("the fan-out kinds start off; badges name what they would draw", () => {
     nodes: [...MAP.nodes, { id: "AnkiQuest/AnkiQuest-Agents", kind: "repo", label: "AnkiQuest-Agents", readable: true }],
     edges: merge([
       { kind: "agents", from: "AnkiQuest/AnkiQuest-Agents", to: "AnkiQuest/AnkiQuest-Server", label: "AGENTS.md", status: "behind" },
-      { kind: "agents", from: "AnkiQuest/AnkiQuest-Agents", to: "AnkiQuest/AnkiQuest-Dev", label: "AGENTS.md", status: "current" },
+      { kind: "agents", from: "AnkiQuest/AnkiQuest-Agents", to: "AnkiQuest/Dev", label: "AGENTS.md", status: "current" },
       { kind: "agents", from: "AnkiQuest/AnkiQuest-Agents", to: "AnkiQuest/AnkiQuest-Agents", label: "AGENTS.md", status: "behind" },
     ]),
   };
   assert.deepEqual(badge(fan, "AnkiQuest/AnkiQuest-Agents", shown), ["AGENTS.md → 2 (1 !)"]);
   assert.deepEqual(badge(fan, "AnkiQuest/AnkiQuest-Server", shown), ["AGENTS.md !"]);
-  assert.deepEqual(badge(fan, "AnkiQuest/AnkiQuest-Dev", shown), ["AGENTS.md"]);
+  assert.deepEqual(badge(fan, "AnkiQuest/Dev", shown), ["AGENTS.md"]);
 });
 
 /** Whether two placed nodes are closer than a row on the same column. */
@@ -421,7 +421,7 @@ test("places gives nodes missing from LAYOUT a fixed place at the bottom of thei
       { id: "AnkiQuest/AnkiQuest-Anki", kind: "fork", label: "AnkiQuest-Anki", readable: true },
       { id: "AnkiQuest/AnkiQuest-New", kind: "repo", label: "AnkiQuest-New", readable: true },
       { id: "AnkiQuest/AnkiQuest-Newer", kind: "repo", label: "AnkiQuest-Newer", readable: true },
-      { id: "AnkiQuest/AnkiQuest-Dev", kind: "repo", label: "AnkiQuest-Dev", readable: true },
+      { id: "AnkiQuest/Dev", kind: "repo", label: "Dev", readable: true },
       { id: "someone/upstream", kind: "external", label: "someone/upstream", readable: true },
       { id: "maven:org.example", kind: "package", label: "org.example", readable: true },
     ],
@@ -437,7 +437,7 @@ test("places gives nodes missing from LAYOUT a fixed place at the bottom of thei
   // New repositories join the infrastructure band in order of id, each to the right of the last.
   const [first, second] = [at.get("AnkiQuest/AnkiQuest-New")!, at.get("AnkiQuest/AnkiQuest-Newer")!];
   assert.equal(first.lane, "infra");
-  assert.ok(first.x > LAYOUT["AnkiQuest/AnkiQuest-Dev"].x && second.x > first.x);
+  assert.ok(first.x > LAYOUT["AnkiQuest/Dev"].x && second.x > first.x);
   assert.deepEqual(places(map), at);
   assert.deepEqual(clashes(at), []);
 });
@@ -544,10 +544,10 @@ const syncFile = (file: string): string | undefined => {
 const FORKS: RepoRow[] = [
   ["AnkiQuest-Android", "ankidroid/Anki-Android"],
   ["AnkiQuest-Anki", "ankitects/anki"],
-  ["AnkiQuest-Android-Backend", "ankidroid/Anki-Android-Backend"],
-  ["AnkiQuest-GarmAnki", "sypianski/garmanki"],
-  ["AnkiQuest-Android-MCP", "ankimcp/ankidroid-mcp"],
-  ["AnkiQuest-AnkiConnectAndroid", "KamWithK/AnkiconnectAndroid"],
+  ["Anki-Android-Backend", "ankidroid/Anki-Android-Backend"],
+  ["garmanki", "sypianski/garmanki"],
+  ["ankidroid-mcp", "ankimcp/ankidroid-mcp"],
+  ["AnkiconnectAndroid", "KamWithK/AnkiconnectAndroid"],
 ].map(([name, upstream]) => ({ repo: `AnkiQuest/${name}`, upstream, purpose: "" }));
 
 test("syncedForks reads every fork's upstream from AnkiQuest-Sync's forks.json", () => {
@@ -557,10 +557,10 @@ test("syncedForks reads every fork's upstream from AnkiQuest-Sync's forks.json",
     [
       ["ankidroid/Anki-Android", "AnkiQuest/AnkiQuest-Android", "main", "sync/ankidroid/Anki-Android"],
       ["ankitects/anki", "AnkiQuest/AnkiQuest-Anki", "main", "sync/ankitects/anki"],
-      ["ankidroid/Anki-Android-Backend", "AnkiQuest/AnkiQuest-Android-Backend", "main", "sync/ankidroid/Anki-Android-Backend"],
-      ["sypianski/garmanki", "AnkiQuest/AnkiQuest-GarmAnki", "master", "sync/sypianski/garmanki"],
-      ["ankimcp/ankidroid-mcp", "AnkiQuest/AnkiQuest-Android-MCP", "main", "sync/ankimcp/ankidroid-mcp"],
-      ["KamWithK/AnkiconnectAndroid", "AnkiQuest/AnkiQuest-AnkiConnectAndroid", "master", "sync/KamWithK/AnkiconnectAndroid"],
+      ["ankidroid/Anki-Android-Backend", "AnkiQuest/Anki-Android-Backend", "main", "sync/ankidroid/Anki-Android-Backend"],
+      ["sypianski/garmanki", "AnkiQuest/garmanki", "master", "sync/sypianski/garmanki"],
+      ["ankimcp/ankidroid-mcp", "AnkiQuest/ankidroid-mcp", "main", "sync/ankimcp/ankidroid-mcp"],
+      ["KamWithK/AnkiconnectAndroid", "AnkiQuest/AnkiconnectAndroid", "master", "sync/KamWithK/AnkiconnectAndroid"],
     ],
   );
 
@@ -570,7 +570,7 @@ test("syncedForks reads every fork's upstream from AnkiQuest-Sync's forks.json",
     [
       ["JSchoreels/anki", "AnkiQuest/AnkiQuest-Anki", "main", "sync/JSchoreels/anki-main"],
       ["Pedrubik2000/kuma3-anki-core", "AnkiQuest/AnkiQuest-Anki", "rwkv", "sync/Pedrubik2000/kuma3-anki-core-rwkv"],
-      ["Pedrubik2000/kuma3-anki-backend", "AnkiQuest/AnkiQuest-Android-Backend", "rwkv", "sync/Pedrubik2000/kuma3-anki-backend-rwkv"],
+      ["Pedrubik2000/kuma3-anki-backend", "AnkiQuest/Anki-Android-Backend", "rwkv", "sync/Pedrubik2000/kuma3-anki-backend-rwkv"],
     ],
   );
 

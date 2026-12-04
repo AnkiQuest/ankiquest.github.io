@@ -4,7 +4,7 @@
 # one pull request (branch wiring-update) when anything but the
 # timestamp changed. Merging it deploys the page through `pages`.
 #
-# Reads public repositories only. Private ones (AnkiQuest-Hosting,
+# Reads public repositories only. Private ones (AnkiQuest/Hosting,
 # float3/nixos) are never read: the generator declares their links to
 # AnkiQuest repositories and shows nothing else of them.
 # GITHUB_TOKEN is sent to the GitHub API for its higher rate limit.
@@ -41,7 +41,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: cachix/install-nix-action@bb0495a1086c46893eee56f32fd192dfe4a15bb9 # v32.0.0
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
         with:
           extra_nix_config: |
             experimental-features = nix-command flakes

@@ -59,14 +59,14 @@ const EXTRA_REPOS: RepoRow[] = [{ repo: "float3/nixos", purpose: "" }];
  * daily run needs no token for them; their links are declared here. A
  * repository the GitHub API reports as private is redacted the same way.
  */
-const PRIVATE_REPOS = ["float3/nixos", `${ORG}/AnkiQuest-Hosting`];
+const PRIVATE_REPOS = ["float3/nixos", `${ORG}/Hosting`];
 
 /** The links of the private repositories to AnkiQuest repositories. */
 const PRIVATE_LINKS: { kind: EdgeKind; from: string; to: string; label: string }[] = [
-  { kind: "submodule", from: `${ORG}/AnkiQuest-Hosting`, to: "float3/nixos", label: "submodule" },
+  { kind: "submodule", from: `${ORG}/Hosting`, to: "float3/nixos", label: "submodule" },
   { kind: "flake", from: SERVER, to: "float3/nixos", label: "flake input" },
-  { kind: "flake", from: `${ORG}/AnkiQuest-Dev`, to: "float3/nixos", label: "flake input" },
-  { kind: "workflow", from: `${ORG}/AnkiQuest-Dev`, to: `${ORG}/AnkiQuest-Hosting`, label: "reusable workflow" },
+  { kind: "flake", from: `${ORG}/Dev`, to: "float3/nixos", label: "flake input" },
+  { kind: "workflow", from: `${ORG}/Dev`, to: `${ORG}/Hosting`, label: "reusable workflow" },
 ];
 
 /** What the page says about a private repository. */
@@ -167,15 +167,15 @@ const SYMLINK = "120000";
 const RUNTIME: { from: string; to: string; label: string; file: string; needle: RegExp }[] = [
   { from: SERVER, to: ANDROID, label: "HTTPS API", file: "AnkiDroid/src/main/java/com/ichi2/anki/ankiquest/AnkiquestAccount.kt", needle: /DEFAULT_SERVER/ },
   { from: SERVER, to: DESKTOP, label: "HTTPS API", file: "addon/client.py", needle: /DEFAULT_SERVER/ },
-  { from: ANDROID, to: `${ORG}/AnkiQuest-Android-MCP`, label: "content provider", file: "app/src/main/java/ai/ankimcp/ankidroid/anki/FlashcardApp.kt", needle: /ankiquest/i },
+  { from: ANDROID, to: `${ORG}/ankidroid-mcp`, label: "content provider", file: "app/src/main/java/ai/ankimcp/ankidroid/anki/FlashcardApp.kt", needle: /ankiquest/i },
   {
     from: ANDROID,
-    to: `${ORG}/AnkiQuest-AnkiConnectAndroid`,
+    to: `${ORG}/AnkiconnectAndroid`,
     label: "content provider",
     file: "app/src/main/java/com/kamwithk/ankiconnectandroid/flashcard_app/FlashcardApp.java",
     needle: /ankiquest/i,
   },
-  { from: ANDROID, to: `${ORG}/AnkiQuest-GarmAnki`, label: "content provider", file: "android/app/src/main/kotlin/app/sypianski/garmanki/anki/FlashcardApp.kt", needle: /ankiquest/i },
+  { from: ANDROID, to: `${ORG}/garmanki`, label: "content provider", file: "android/app/src/main/kotlin/app/sypianski/garmanki/anki/FlashcardApp.kt", needle: /ankiquest/i },
 ];
 
 /** A link to a file on a repository's default branch. */
