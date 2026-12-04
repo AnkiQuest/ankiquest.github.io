@@ -4,7 +4,7 @@
 # one pull request (branch wiring-update) when anything but the
 # timestamp changed. Merging it deploys the page through `pages`.
 #
-# Reads public repositories only. Private ones (AnkiQuest-Hosting,
+# Reads public repositories only. Private ones (AnkiQuest/Hosting,
 # float3/nixos) are never read: the generator declares their links to
 # AnkiQuest repositories and shows nothing else of them.
 # GITHUB_TOKEN is sent to the GitHub API for its higher rate limit.

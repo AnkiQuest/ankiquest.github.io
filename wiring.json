@@ -42,60 +42,60 @@
       "head": "1262ea716c8130d3d755826542ff74711cc3da89"
     },
     {
-      "id": "AnkiQuest/AnkiQuest-Android-Backend",
+      "id": "AnkiQuest/Anki-Android-Backend",
       "kind": "fork",
-      "label": "AnkiQuest-Android-Backend",
+      "label": "Anki-Android-Backend",
       "readable": true,
-      "url": "https://github.com/AnkiQuest/AnkiQuest-Android-Backend",
+      "url": "https://github.com/AnkiQuest/Anki-Android-Backend",
       "purpose": "The app's Rust backend, built from AnkiQuest-Anki; published to Maven Central.",
       "private": false,
       "head": "8f4ce52b3881c816c6a15e5f8fc31e14ad2436ff"
     },
     {
-      "id": "AnkiQuest/AnkiQuest-GarmAnki",
+      "id": "AnkiQuest/garmanki",
       "kind": "fork",
-      "label": "AnkiQuest-GarmAnki",
+      "label": "garmanki",
       "readable": true,
-      "url": "https://github.com/AnkiQuest/AnkiQuest-GarmAnki",
+      "url": "https://github.com/AnkiQuest/garmanki",
       "purpose": "Garmin watch app and its Android companion.",
       "private": false,
       "head": "efac11e57909f3853793e12f360f0ab2381a5ee5"
     },
     {
-      "id": "AnkiQuest/AnkiQuest-Android-MCP",
+      "id": "AnkiQuest/ankidroid-mcp",
       "kind": "fork",
-      "label": "AnkiQuest-Android-MCP",
+      "label": "ankidroid-mcp",
       "readable": true,
-      "url": "https://github.com/AnkiQuest/AnkiQuest-Android-MCP",
+      "url": "https://github.com/AnkiQuest/ankidroid-mcp",
       "purpose": "MCP server on Android for AnkiDroid and AnkiQuest.",
       "private": false,
       "head": "7b3e4bc46d937622bc64595fbc73721893f24832"
     },
     {
-      "id": "AnkiQuest/AnkiQuest-AnkiConnectAndroid",
+      "id": "AnkiQuest/AnkiconnectAndroid",
       "kind": "fork",
-      "label": "AnkiQuest-AnkiConnectAndroid",
+      "label": "AnkiconnectAndroid",
       "readable": true,
-      "url": "https://github.com/AnkiQuest/AnkiQuest-AnkiConnectAndroid",
+      "url": "https://github.com/AnkiQuest/AnkiconnectAndroid",
       "purpose": "AnkiConnect on Android for AnkiDroid and AnkiQuest.",
       "private": false,
       "head": "41fe023433a177f42df5b2b415edbc9520ea1302"
     },
     {
-      "id": "AnkiQuest/AnkiQuest-Dev",
+      "id": "AnkiQuest/Dev",
       "kind": "repo",
-      "label": "AnkiQuest-Dev",
+      "label": "Dev",
       "readable": true,
-      "url": "https://github.com/AnkiQuest/AnkiQuest-Dev",
+      "url": "https://github.com/AnkiQuest/Dev",
       "purpose": "The development environment: dev shells, toolchain pins, shared workflows and label set, NixOS on WSL, NixOS and nix-darwin modules, Windows and dev container setup.",
       "private": false,
       "head": "b49a6effed15628c94f68d313854926aa8fcba3a"
     },
     {
-      "id": "AnkiQuest/AnkiQuest-Hosting",
+      "id": "AnkiQuest/Hosting",
       "kind": "repo",
-      "label": "AnkiQuest-Hosting",
-      "url": "https://github.com/AnkiQuest/AnkiQuest-Hosting",
+      "label": "Hosting",
+      "url": "https://github.com/AnkiQuest/Hosting",
       "private": true,
       "readable": false,
       "note": "Private repository: only its links to AnkiQuest repositories are shown."
@@ -269,7 +269,7 @@
   ],
   "edges": [
     {
-      "from": "AnkiQuest/AnkiQuest-Dev",
+      "from": "AnkiQuest/Dev",
       "to": "AnkiQuest/AnkiQuest-Server",
       "kinds": [
         "flake",
@@ -347,7 +347,7 @@
       "behind": 98
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Dev",
+      "from": "AnkiQuest/Dev",
       "to": "AnkiQuest/AnkiQuest-Desktop",
       "kinds": [
         "workflow"
@@ -422,7 +422,7 @@
       ]
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Dev",
+      "from": "AnkiQuest/Dev",
       "to": "AnkiQuest/AnkiQuest-Android",
       "kinds": [
         "flake",
@@ -595,7 +595,7 @@
       ]
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Dev",
+      "from": "AnkiQuest/Dev",
       "to": "AnkiQuest/AnkiQuest-Anki",
       "kinds": [
         "flake",
@@ -657,7 +657,7 @@
     },
     {
       "from": "AnkiQuest/AnkiQuest-Anki",
-      "to": "AnkiQuest/AnkiQuest-Android-Backend",
+      "to": "AnkiQuest/Anki-Android-Backend",
       "kinds": [
         "submodule",
         "cargo"
@@ -673,7 +673,7 @@
           "behind": 23,
           "status": "behind",
           "detail": "follows master",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Android-Backend/blob/HEAD/.gitmodules"
+          "source": "https://github.com/AnkiQuest/Anki-Android-Backend/blob/HEAD/.gitmodules"
         },
         {
           "kind": "cargo",
@@ -682,14 +682,14 @@
           "latest": "1262ea716c8130d3d755826542ff74711cc3da89",
           "behind": 23,
           "status": "behind",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Android-Backend/blob/HEAD/build_rust/Cargo.toml#L12"
+          "source": "https://github.com/AnkiQuest/Anki-Android-Backend/blob/HEAD/build_rust/Cargo.toml#L12"
         }
       ],
       "behind": 23
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Dev",
-      "to": "AnkiQuest/AnkiQuest-Android-Backend",
+      "from": "AnkiQuest/Dev",
+      "to": "AnkiQuest/Anki-Android-Backend",
       "kinds": [
         "flake",
         "workflow"
@@ -704,7 +704,7 @@
           "latest": "b49a6effed15628c94f68d313854926aa8fcba3a",
           "behind": 85,
           "status": "behind",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Android-Backend/blob/HEAD/flake.lock"
+          "source": "https://github.com/AnkiQuest/Anki-Android-Backend/blob/HEAD/flake.lock"
         },
         {
           "kind": "workflow",
@@ -712,13 +712,13 @@
           "pinned": "master",
           "status": "current",
           "detail": "follows master",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Android-Backend/blob/HEAD/.github/workflows/ankiquest-zizmor.yml#L23"
+          "source": "https://github.com/AnkiQuest/Anki-Android-Backend/blob/HEAD/.github/workflows/ankiquest-zizmor.yml#L23"
         }
       ],
       "behind": 85
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Android-Backend",
+      "from": "AnkiQuest/Anki-Android-Backend",
       "to": "maven:org.ankiquest",
       "kinds": [
         "publishes"
@@ -732,13 +732,13 @@
           "pinned": "0.1.77-anki26.09.4-ankiquest.8",
           "latest": "0.1.77-anki26.09.4-ankiquest.7",
           "status": "behind",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Android-Backend/blob/HEAD/gradle.properties"
+          "source": "https://github.com/AnkiQuest/Anki-Android-Backend/blob/HEAD/gradle.properties"
         }
       ]
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Dev",
-      "to": "AnkiQuest/AnkiQuest-GarmAnki",
+      "from": "AnkiQuest/Dev",
+      "to": "AnkiQuest/garmanki",
       "kinds": [
         "flake",
         "workflow"
@@ -753,7 +753,7 @@
           "latest": "b49a6effed15628c94f68d313854926aa8fcba3a",
           "behind": 17,
           "status": "behind",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-GarmAnki/blob/HEAD/flake.lock"
+          "source": "https://github.com/AnkiQuest/garmanki/blob/HEAD/flake.lock"
         },
         {
           "kind": "workflow",
@@ -761,7 +761,7 @@
           "pinned": "master",
           "status": "current",
           "detail": "follows master",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-GarmAnki/blob/HEAD/.github/workflows/ankiquest-ci.yml#L36"
+          "source": "https://github.com/AnkiQuest/garmanki/blob/HEAD/.github/workflows/ankiquest-ci.yml#L36"
         },
         {
           "kind": "workflow",
@@ -769,7 +769,7 @@
           "pinned": "master",
           "status": "current",
           "detail": "follows master",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-GarmAnki/blob/HEAD/.github/workflows/ankiquest-ci.yml#L41"
+          "source": "https://github.com/AnkiQuest/garmanki/blob/HEAD/.github/workflows/ankiquest-ci.yml#L41"
         },
         {
           "kind": "workflow",
@@ -777,7 +777,7 @@
           "pinned": "master",
           "status": "current",
           "detail": "follows master",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-GarmAnki/blob/HEAD/.github/workflows/nightly.yml#L32"
+          "source": "https://github.com/AnkiQuest/garmanki/blob/HEAD/.github/workflows/nightly.yml#L32"
         },
         {
           "kind": "workflow",
@@ -785,14 +785,14 @@
           "pinned": "master",
           "status": "current",
           "detail": "follows master",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-GarmAnki/blob/HEAD/.github/workflows/ankiquest-zizmor.yml#L25"
+          "source": "https://github.com/AnkiQuest/garmanki/blob/HEAD/.github/workflows/ankiquest-zizmor.yml#L25"
         }
       ],
       "behind": 17
     },
     {
       "from": "AnkiQuest/AnkiQuest-Android",
-      "to": "AnkiQuest/AnkiQuest-GarmAnki",
+      "to": "AnkiQuest/garmanki",
       "kinds": [
         "vendored",
         "runtime"
@@ -804,20 +804,20 @@
           "kind": "vendored",
           "label": "provider contract copied as FlashCards.kt",
           "status": "none",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-GarmAnki/blob/HEAD/android/app/src/main/kotlin/org/ankiquest/garmanki/anki/FlashCards.kt"
+          "source": "https://github.com/AnkiQuest/garmanki/blob/HEAD/android/app/src/main/kotlin/org/ankiquest/garmanki/anki/FlashCards.kt"
         },
         {
           "kind": "runtime",
           "label": "content provider",
           "status": "unknown",
           "detail": "android/app/src/main/kotlin/app/sypianski/garmanki/anki/FlashcardApp.kt not found or no longer shows it",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-GarmAnki/blob/HEAD/android/app/src/main/kotlin/app/sypianski/garmanki/anki/FlashcardApp.kt"
+          "source": "https://github.com/AnkiQuest/garmanki/blob/HEAD/android/app/src/main/kotlin/app/sypianski/garmanki/anki/FlashcardApp.kt"
         }
       ]
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Dev",
-      "to": "AnkiQuest/AnkiQuest-Android-MCP",
+      "from": "AnkiQuest/Dev",
+      "to": "AnkiQuest/ankidroid-mcp",
       "kinds": [
         "flake",
         "workflow"
@@ -832,7 +832,7 @@
           "latest": "b49a6effed15628c94f68d313854926aa8fcba3a",
           "behind": 98,
           "status": "behind",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Android-MCP/blob/HEAD/flake.lock"
+          "source": "https://github.com/AnkiQuest/ankidroid-mcp/blob/HEAD/flake.lock"
         },
         {
           "kind": "workflow",
@@ -840,7 +840,7 @@
           "pinned": "master",
           "status": "current",
           "detail": "follows master",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Android-MCP/blob/HEAD/.github/workflows/ankiquest-ci.yml#L36"
+          "source": "https://github.com/AnkiQuest/ankidroid-mcp/blob/HEAD/.github/workflows/ankiquest-ci.yml#L36"
         },
         {
           "kind": "workflow",
@@ -848,7 +848,7 @@
           "pinned": "master",
           "status": "current",
           "detail": "follows master",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Android-MCP/blob/HEAD/.github/workflows/ankiquest-ci.yml#L50"
+          "source": "https://github.com/AnkiQuest/ankidroid-mcp/blob/HEAD/.github/workflows/ankiquest-ci.yml#L50"
         },
         {
           "kind": "workflow",
@@ -856,7 +856,7 @@
           "pinned": "master",
           "status": "current",
           "detail": "follows master",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Android-MCP/blob/HEAD/.github/workflows/nightly.yml#L35"
+          "source": "https://github.com/AnkiQuest/ankidroid-mcp/blob/HEAD/.github/workflows/nightly.yml#L35"
         },
         {
           "kind": "workflow",
@@ -864,14 +864,14 @@
           "pinned": "master",
           "status": "current",
           "detail": "follows master",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Android-MCP/blob/HEAD/.github/workflows/ankiquest-zizmor.yml#L25"
+          "source": "https://github.com/AnkiQuest/ankidroid-mcp/blob/HEAD/.github/workflows/ankiquest-zizmor.yml#L25"
         }
       ],
       "behind": 98
     },
     {
       "from": "AnkiQuest/AnkiQuest-Android",
-      "to": "AnkiQuest/AnkiQuest-Android-MCP",
+      "to": "AnkiQuest/ankidroid-mcp",
       "kinds": [
         "vendored",
         "runtime"
@@ -883,20 +883,20 @@
           "kind": "vendored",
           "label": "provider contract copied as FlashCardsContract.kt",
           "status": "none",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Android-MCP/blob/HEAD/app/src/main/java/org/ankiquest/ankimcp/anki/FlashCardsContract.kt"
+          "source": "https://github.com/AnkiQuest/ankidroid-mcp/blob/HEAD/app/src/main/java/org/ankiquest/ankimcp/anki/FlashCardsContract.kt"
         },
         {
           "kind": "runtime",
           "label": "content provider",
           "status": "unknown",
           "detail": "app/src/main/java/ai/ankimcp/ankidroid/anki/FlashcardApp.kt not found or no longer shows it",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Android-MCP/blob/HEAD/app/src/main/java/ai/ankimcp/ankidroid/anki/FlashcardApp.kt"
+          "source": "https://github.com/AnkiQuest/ankidroid-mcp/blob/HEAD/app/src/main/java/ai/ankimcp/ankidroid/anki/FlashcardApp.kt"
         }
       ]
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Dev",
-      "to": "AnkiQuest/AnkiQuest-AnkiConnectAndroid",
+      "from": "AnkiQuest/Dev",
+      "to": "AnkiQuest/AnkiconnectAndroid",
       "kinds": [
         "flake",
         "workflow"
@@ -911,7 +911,7 @@
           "latest": "b49a6effed15628c94f68d313854926aa8fcba3a",
           "behind": 98,
           "status": "behind",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-AnkiConnectAndroid/blob/HEAD/flake.lock"
+          "source": "https://github.com/AnkiQuest/AnkiconnectAndroid/blob/HEAD/flake.lock"
         },
         {
           "kind": "workflow",
@@ -919,7 +919,7 @@
           "pinned": "master",
           "status": "current",
           "detail": "follows master",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-AnkiConnectAndroid/blob/HEAD/.github/workflows/ankiquest-ci.yml#L34"
+          "source": "https://github.com/AnkiQuest/AnkiconnectAndroid/blob/HEAD/.github/workflows/ankiquest-ci.yml#L34"
         },
         {
           "kind": "workflow",
@@ -927,7 +927,7 @@
           "pinned": "master",
           "status": "current",
           "detail": "follows master",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-AnkiConnectAndroid/blob/HEAD/.github/workflows/ankiquest-ci.yml#L39"
+          "source": "https://github.com/AnkiQuest/AnkiconnectAndroid/blob/HEAD/.github/workflows/ankiquest-ci.yml#L39"
         },
         {
           "kind": "workflow",
@@ -935,7 +935,7 @@
           "pinned": "master",
           "status": "current",
           "detail": "follows master",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-AnkiConnectAndroid/blob/HEAD/.github/workflows/nightly.yml#L32"
+          "source": "https://github.com/AnkiQuest/AnkiconnectAndroid/blob/HEAD/.github/workflows/nightly.yml#L32"
         },
         {
           "kind": "workflow",
@@ -943,14 +943,14 @@
           "pinned": "master",
           "status": "current",
           "detail": "follows master",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-AnkiConnectAndroid/blob/HEAD/.github/workflows/ankiquest-zizmor.yml#L25"
+          "source": "https://github.com/AnkiQuest/AnkiconnectAndroid/blob/HEAD/.github/workflows/ankiquest-zizmor.yml#L25"
         }
       ],
       "behind": 98
     },
     {
       "from": "ankidroid/Anki-Android",
-      "to": "AnkiQuest/AnkiQuest-AnkiConnectAndroid",
+      "to": "AnkiQuest/AnkiconnectAndroid",
       "kinds": [
         "vendored"
       ],
@@ -961,12 +961,12 @@
           "kind": "vendored",
           "label": "provider contract copied as FlashCardsContract.java",
           "status": "none",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-AnkiConnectAndroid/blob/HEAD/app/src/main/java/org/ankiquest/ankiconnectandroid/ankidroid_api/FlashCardsContract.java"
+          "source": "https://github.com/AnkiQuest/AnkiconnectAndroid/blob/HEAD/app/src/main/java/org/ankiquest/ankiconnectandroid/ankidroid_api/FlashCardsContract.java"
         }
       ]
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Dev",
+      "from": "AnkiQuest/Dev",
       "to": "AnkiQuest/AnkiQuest-Sync",
       "kinds": [
         "flake",
@@ -1029,7 +1029,7 @@
       ]
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Dev",
+      "from": "AnkiQuest/Dev",
       "to": "AnkiQuest/AnkiQuest-Agents",
       "kinds": [
         "flake",
@@ -1059,7 +1059,7 @@
       "behind": 21
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Dev",
+      "from": "AnkiQuest/Dev",
       "to": "AnkiQuest/AnkiQuest.github.io",
       "kinds": [
         "flake",
@@ -1106,7 +1106,7 @@
       ]
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Dev",
+      "from": "AnkiQuest/Dev",
       "to": "AnkiQuest/AnkiQuest-Art",
       "kinds": [
         "workflow"
@@ -1177,7 +1177,7 @@
     },
     {
       "from": "ankidroid/Anki-Android-Backend",
-      "to": "AnkiQuest/AnkiQuest-Android-Backend",
+      "to": "AnkiQuest/Anki-Android-Backend",
       "kinds": [
         "upstream",
         "watched"
@@ -1198,7 +1198,7 @@
         {
           "kind": "watched",
           "label": "VERSION_NAME on main",
-          "purpose": "a new upstream backend version: merge the sync pull requests in AnkiQuest-Anki and AnkiQuest-Android-Backend, move the submodule, then publish",
+          "purpose": "a new upstream backend version: merge the sync pull requests in AnkiQuest-Anki and AnkiQuest/Anki-Android-Backend, move the submodule, then publish",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Sync/blob/HEAD/watched.json",
           "pinned": "0.1.77-anki26.09.4",
           "latest": "0.1.77-anki26.09.4",
@@ -1227,7 +1227,7 @@
     },
     {
       "from": "sypianski/garmanki",
-      "to": "AnkiQuest/AnkiQuest-GarmAnki",
+      "to": "AnkiQuest/garmanki",
       "kinds": [
         "upstream"
       ],
@@ -1248,7 +1248,7 @@
     },
     {
       "from": "ankimcp/ankidroid-mcp",
-      "to": "AnkiQuest/AnkiQuest-Android-MCP",
+      "to": "AnkiQuest/ankidroid-mcp",
       "kinds": [
         "upstream"
       ],
@@ -1269,7 +1269,7 @@
     },
     {
       "from": "KamWithK/AnkiconnectAndroid",
-      "to": "AnkiQuest/AnkiQuest-AnkiConnectAndroid",
+      "to": "AnkiQuest/AnkiconnectAndroid",
       "kinds": [
         "upstream"
       ],
@@ -1336,7 +1336,7 @@
     },
     {
       "from": "Pedrubik2000/kuma3-anki-backend",
-      "to": "AnkiQuest/AnkiQuest-Android-Backend",
+      "to": "AnkiQuest/Anki-Android-Backend",
       "kinds": [
         "watched"
       ],
@@ -1351,7 +1351,7 @@
           "behind": 81,
           "status": "behind",
           "purpose": "kuma3's backend wiring, carried on our master",
-          "detail": "123 commits of ours on top; open: https://github.com/AnkiQuest/AnkiQuest-Android-Backend/pull/26",
+          "detail": "123 commits of ours on top; open: https://github.com/AnkiQuest/Anki-Android-Backend/pull/26",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Sync/blob/HEAD/watched.json"
         }
       ],
@@ -1479,7 +1479,7 @@
     },
     {
       "from": "AnkiQuest/AnkiQuest-Agents",
-      "to": "AnkiQuest/AnkiQuest-Android-Backend",
+      "to": "AnkiQuest/Anki-Android-Backend",
       "kinds": [
         "agents"
       ],
@@ -1489,7 +1489,7 @@
         {
           "kind": "agents",
           "label": "AGENTS.md",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/repos/AnkiQuest-Android-Backend.md",
+          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/repos/Anki-Android-Backend.md",
           "pinned": "matches",
           "status": "current"
         }
@@ -1497,7 +1497,7 @@
     },
     {
       "from": "AnkiQuest/AnkiQuest-Agents",
-      "to": "AnkiQuest/AnkiQuest-GarmAnki",
+      "to": "AnkiQuest/garmanki",
       "kinds": [
         "agents"
       ],
@@ -1507,7 +1507,7 @@
         {
           "kind": "agents",
           "label": "AGENTS.md",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/repos/AnkiQuest-GarmAnki.md",
+          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/repos/garmanki.md",
           "pinned": "differs",
           "status": "behind",
           "detail": "differs from AnkiQuest-Agents"
@@ -1516,7 +1516,7 @@
     },
     {
       "from": "AnkiQuest/AnkiQuest-Agents",
-      "to": "AnkiQuest/AnkiQuest-Android-MCP",
+      "to": "AnkiQuest/ankidroid-mcp",
       "kinds": [
         "agents"
       ],
@@ -1526,7 +1526,7 @@
         {
           "kind": "agents",
           "label": "AGENTS.md",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/repos/AnkiQuest-Android-MCP.md",
+          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/repos/ankidroid-mcp.md",
           "pinned": "differs",
           "status": "behind",
           "detail": "differs from AnkiQuest-Agents"
@@ -1535,7 +1535,7 @@
     },
     {
       "from": "AnkiQuest/AnkiQuest-Agents",
-      "to": "AnkiQuest/AnkiQuest-AnkiConnectAndroid",
+      "to": "AnkiQuest/AnkiconnectAndroid",
       "kinds": [
         "agents"
       ],
@@ -1545,7 +1545,7 @@
         {
           "kind": "agents",
           "label": "AGENTS.md",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/repos/AnkiQuest-AnkiConnectAndroid.md",
+          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/repos/AnkiconnectAndroid.md",
           "pinned": "matches",
           "status": "current"
         }
@@ -1553,7 +1553,7 @@
     },
     {
       "from": "AnkiQuest/AnkiQuest-Agents",
-      "to": "AnkiQuest/AnkiQuest-Dev",
+      "to": "AnkiQuest/Dev",
       "kinds": [
         "agents"
       ],
@@ -1563,7 +1563,7 @@
         {
           "kind": "agents",
           "label": "AGENTS.md",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/repos/AnkiQuest-Dev.md",
+          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/repos/Dev.md",
           "pinned": "matches",
           "status": "current"
         }
@@ -1571,7 +1571,7 @@
     },
     {
       "from": "AnkiQuest/AnkiQuest-Agents",
-      "to": "AnkiQuest/AnkiQuest-Hosting",
+      "to": "AnkiQuest/Hosting",
       "kinds": [
         "agents"
       ],
@@ -1675,7 +1675,7 @@
     },
     {
       "from": "AnkiQuest/AnkiQuest-Android",
-      "to": "AnkiQuest/AnkiQuest-AnkiConnectAndroid",
+      "to": "AnkiQuest/AnkiconnectAndroid",
       "kinds": [
         "runtime"
       ],
@@ -1687,7 +1687,7 @@
           "label": "content provider",
           "status": "unknown",
           "detail": "app/src/main/java/com/kamwithk/ankiconnectandroid/flashcard_app/FlashcardApp.java not found or no longer shows it",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-AnkiConnectAndroid/blob/HEAD/app/src/main/java/com/kamwithk/ankiconnectandroid/flashcard_app/FlashcardApp.java"
+          "source": "https://github.com/AnkiQuest/AnkiconnectAndroid/blob/HEAD/app/src/main/java/com/kamwithk/ankiconnectandroid/flashcard_app/FlashcardApp.java"
         }
       ]
     },
@@ -1835,7 +1835,7 @@
       ]
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Hosting",
+      "from": "AnkiQuest/Hosting",
       "to": "float3/nixos",
       "kinds": [
         "submodule"
@@ -1867,7 +1867,7 @@
       ]
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Dev",
+      "from": "AnkiQuest/Dev",
       "to": "float3/nixos",
       "kinds": [
         "flake"
@@ -1883,8 +1883,8 @@
       ]
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Dev",
-      "to": "AnkiQuest/AnkiQuest-Hosting",
+      "from": "AnkiQuest/Dev",
+      "to": "AnkiQuest/Hosting",
       "kinds": [
         "workflow"
       ],
