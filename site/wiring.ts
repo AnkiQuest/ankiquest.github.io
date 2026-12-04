@@ -229,7 +229,7 @@ export const LAYOUT: Record<string, Place> = {
 
   // Core: Anki's core, the backend built from it, and the backend artifacts.
   "AnkiQuest/AnkiQuest-Anki": { lane: "core", x: X.core, row: 4.2 },
-  "AnkiQuest/AnkiQuest-Android-Backend": { lane: "core", x: X.core, row: 9.4 },
+  "AnkiQuest/Anki-Android-Backend": { lane: "core", x: X.core, row: 9.4 },
   "maven:org.ankiquest": { lane: "core", x: X.coreSide, row: 10.4 },
   "maven:io.github.david-allison": { lane: "core", x: X.core, row: 11.3 },
 
@@ -241,9 +241,9 @@ export const LAYOUT: Record<string, Place> = {
   "maven:com.ichi2.anki": { lane: "clients", x: X.clientsSide, row: 12.3 },
 
   // Third-party app forks, in a staircase so the content provider lines from AnkiQuest-Android never cross a fork.
-  "AnkiQuest/AnkiQuest-AnkiConnectAndroid": { lane: "forks", x: 720, row: 14.4 },
-  "AnkiQuest/AnkiQuest-GarmAnki": { lane: "forks", x: 910, row: 15.6 },
-  "AnkiQuest/AnkiQuest-Android-MCP": { lane: "forks", x: 1100, row: 16.8 },
+  "AnkiQuest/AnkiconnectAndroid": { lane: "forks", x: 720, row: 14.4 },
+  "AnkiQuest/garmanki": { lane: "forks", x: 910, row: 15.6 },
+  "AnkiQuest/ankidroid-mcp": { lane: "forks", x: 1100, row: 16.8 },
 
   // Server and web.
   "AnkiQuest/AnkiQuest-Art": { lane: "server", x: X.server, row: 3.5 },
@@ -252,10 +252,10 @@ export const LAYOUT: Record<string, Place> = {
   "AnkiQuest/AnkiQuest.github.io": { lane: "server", x: X.serverSide, row: 5.2 },
 
   // Shared infrastructure, along the bottom.
-  "AnkiQuest/AnkiQuest-Dev": { lane: "infra", x: X.upstream, row: INFRA_ROW },
+  "AnkiQuest/Dev": { lane: "infra", x: X.upstream, row: INFRA_ROW },
   "AnkiQuest/AnkiQuest-Agents": { lane: "infra", x: X.core, row: INFRA_ROW },
   "AnkiQuest/AnkiQuest-Sync": { lane: "infra", x: X.clients, row: INFRA_ROW },
-  "AnkiQuest/AnkiQuest-Hosting": { lane: "infra", x: X.clientsSide + 30, row: INFRA_ROW },
+  "AnkiQuest/Hosting": { lane: "infra", x: X.clientsSide + 30, row: INFRA_ROW },
   "float3/nixos": { lane: "infra", x: X.server + 30, row: INFRA_ROW },
 };
 
@@ -421,7 +421,7 @@ export function boxSize(lines: string[]): [number, number] {
   return [longest * CHAR_WIDTH + 20, lines.length * LINE_HEIGHT + 14];
 }
 
-/** A repository's short name in a badge: AnkiQuest-Dev is "Dev". */
+/** A repository's short name in a badge: AnkiQuest/Dev is "Dev". */
 function shortName(id: string): string {
   return (id.split("/").pop() ?? id).replace(/^AnkiQuest-/, "");
 }
