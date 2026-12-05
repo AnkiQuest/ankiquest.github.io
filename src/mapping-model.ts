@@ -1,5 +1,5 @@
 // The data of the mapping page (mapping.json): every slot a companion can
-// fill, every companion, every picture in AnkiQuest-Art with its credit and
+// fill, every companion, every picture in Art with its credit and
 // framing, and the masters manifest.json maps today. src/mapping.ts writes
 // it at build time; site/mapping.ts reads it in the browser. Types only, so
 // the page's script can import them and lose them when its types are

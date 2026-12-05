@@ -375,7 +375,7 @@ test("the mapping page loads its script, explains the export and is linked from 
   const page = mappingPage(COVERAGE);
   assert.match(page, /<script type="module" src="mapping.js"><\/script>/);
   assert.match(page, /<dialog id="picker" aria-labelledby="picker-title">/);
-  assert.match(page, /attach the file to a pull request or issue in <a href="https:\/\/github.com\/AnkiQuest\/AnkiQuest-Art">AnkiQuest-Art<\/a>, or hand it to an agent/);
+  assert.match(page, /attach the file to a pull request or issue in <a href="https:\/\/github.com\/AnkiQuest\/ankiquest.github.io">AnkiQuest.github.io<\/a>, or hand it to an agent/);
   for (const html of [page, matrixPage(COVERAGE, look)]) {
     assert.match(html, /<a href="mapping.html">Mapping<\/a>/);
   }

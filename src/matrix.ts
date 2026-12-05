@@ -1,9 +1,9 @@
-// The art matrix uses AnkiQuest-Art's manifest.json for pictures and credits,
+// The art matrix uses Art's manifest.json for pictures and credits,
 // its pack catalogue for names, and poses.json for poses and fallbacks.
 // Server's companion_unlock.json lists the live and planned companions.
 // Server's `xtask art-coverage --json` is gone for
 // good, so the gallery computes the matrix it read from there. Paths are
-// AnkiQuest-Art's, as manifest.ts `localize` leaves them, and the archive
+// Art's, as manifest.ts `localize` leaves them, and the archive
 // stays empty: the archive page shows Art's own.
 
 import { readFileSync } from "node:fs";

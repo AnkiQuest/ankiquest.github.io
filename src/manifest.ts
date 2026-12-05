@@ -1,4 +1,4 @@
-// Where each picture comes from: AnkiQuest-Art's manifest.json, which lists
+// Where each picture comes from: Art's manifest.json, which lists
 // every master with its origin (a file of Shigeyuki's Anki-tan pack, a
 // derivative AnkiQuest made from his Anki-tan, or AnkiQuest's own art),
 // author and licence, the pictures several companions share, and the
@@ -239,7 +239,7 @@ export function localize(
       const spdx = coverage.licences[companion.licence]?.spdx;
       const picture = known.get(found);
       if (picture === undefined || picture.licence !== spdx) {
-        throw new Error(`${found}: AnkiQuest-Art gives licence ${picture?.licence}, the art matrix gives ${companion.id} ${spdx}`);
+        throw new Error(`${found}: Art gives licence ${picture?.licence}, the art matrix gives ${companion.id} ${spdx}`);
       }
       return found;
     };
@@ -258,7 +258,7 @@ export function localize(
         return { ...cell, file: check(master) };
       }
       if (same(cell.file) === undefined) {
-        throw new Error(`${companion.id} ${cell.name} shows ${cell.file}, which is not in AnkiQuest-Art; bump the art pin`);
+        throw new Error(`${companion.id} ${cell.name} shows ${cell.file}, which is not in Art; bump the art pin`);
       }
       (coreKinds.has(cell.kind) ? missing.core : missing.extensions).push(cell.name);
       const fallback = fallbackOf.get(cell.name) ?? null;

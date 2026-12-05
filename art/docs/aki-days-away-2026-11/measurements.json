@@ -1,0 +1,14 @@
+[
+  {
+    "file": "aki/abandoned.png",
+    "alpha_bounds_before_and_after": "53,157 1141x981 -> 106,178 1042x897",
+    "generated_sha256": "242c0dd5b5d84613f76558b95d0ed8e80cfd6140a5f91af2afedd69ee15cf04f",
+    "master_sha256": "be3d7921afa2330efdf0cbd24bf575b7dd013a7864bb14cc0be5bd1c8191b0d7"
+  },
+  {
+    "file": "aki/dead.png",
+    "alpha_bounds_before_and_after": "11,84 1229x1099 -> 106,162 1044x931",
+    "generated_sha256": "6f2f07830f04567ced4d6b585ff0ef7a0bb0df2e687216840793a2abdce26e9d",
+    "master_sha256": "64cae0e5d726d055d8e732443a541f129fbe7fe1ea55c5047a9fc58483076920"
+  }
+]
