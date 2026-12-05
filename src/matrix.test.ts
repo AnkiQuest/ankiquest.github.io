@@ -157,3 +157,15 @@ test("masters the pose list does not list are unlisted", () => {
   assert.deepEqual(aki?.unlisted, ["duo/friends.png"]);
   rmSync(root, { recursive: true, force: true });
 });
+
+test("the server's cow is Art's bluma until the server renames her", () => {
+  const { root, art, server } = fixture(
+    { core: ["face"], extensions: {}, pictures: {}, icons: {}, core_fallbacks: {} },
+    { masters: [master("bluma", "face", "bluma/face.png")], shared: [] },
+    [{ companion: "cow", status: "live" }],
+    [{ id: "aki", name: "Aki" }, { id: "bluma", name: "Bluma" }],
+  );
+  const coverage = matrix(art, server);
+  assert.deepEqual(coverage.companions.map((companion) => companion.id), ["aki", "bluma"]);
+  rmSync(root, { recursive: true, force: true });
+});
