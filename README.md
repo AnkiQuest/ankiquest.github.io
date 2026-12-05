@@ -7,7 +7,9 @@ The gallery at <https://ankiquest.github.io>: the art matrix of every companion 
 
 Anki-tan chibi has her own column and page as a future companion.
 
-What each companion shows comes from the art matrix the site derives itself (`src/matrix.ts`): the items and fallbacks of AnkiQuest-Art's `poses.json`, the masters of its `manifest.json`, and the live and planned companions of AnkiQuest-Server `master` (`tests/fixtures/companion_unlock.json`, cloned into `server/`). `src/manifest.ts` finds each picture the matrix shows in Art and copies it to `files/<Art path>` with its WebP previews. A picture in Art that the manifest does not list, a licence the gallery does not know, or a manifest companion the companion table does not list fails the build. The AnkiQuest-Art release arrives through the `ankiquest-art.json` pin (staged by `src/art-release.ts`, which downloads and hash-checks the assets; AnkiQuest-Sync bumps it). Server changes reach the site through the `pages` workflow's daily run.
+The gallery reads pack IDs and display names from AnkiQuest-Art's `packs.json`, poses and fallbacks from `poses.json`, and original pictures and credits from `manifest.json`. AnkiQuest-Server's `tests/fixtures/companion_unlock.json` lists the live and planned companions. The two sources must agree on companion IDs before a build can replace the published gallery. `src/manifest.ts` copies each picture to `files/<Art path>` and the gallery generates two WebP previews. Unlisted pictures and unknown licences fail the build.
+
+`src/art-release.ts` downloads the release pinned in `ankiquest-art.json` and verifies each file's SHA-256. It stages the pack index as `companions.json`, the catalogue name in an Art checkout. AnkiQuest-Sync updates the release pin. The daily Pages workflow picks up Server changes.
 
 ```sh
 git clone --depth 1 --filter=blob:none --sparse https://github.com/AnkiQuest/AnkiQuest-Server server

@@ -47,3 +47,32 @@ test("exported mappings identify the staged Art release or Art checkout", (t) =>
   git(art, "commit", "-qm", "Art fixture");
   assert.equal(mappedCommit(), git(art, "rev-parse", "HEAD"));
 });
+
+test("mismatched Art and Server companion ids leave the previous gallery untouched", (t) => {
+  const root = mkdtempSync(join(tmpdir(), "gallery-cutover-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const art = join(root, "art");
+  const server = join(root, "server");
+  const fixtures = join(server, "tests", "fixtures");
+  const out = join(root, "site");
+  mkdirSync(join(art, "archive", "pack"), { recursive: true });
+  mkdirSync(join(art, "anki-tan"));
+  mkdirSync(fixtures, { recursive: true });
+  mkdirSync(out);
+  writeFileSync(join(out, "index.html"), "Last published gallery");
+  writeFileSync(join(art, "manifest.json"), JSON.stringify({
+    masters: [], shared: [], archive: {
+      retired: [],
+      pack: { folder: "archive/pack", author: "Shigeyuki", source: "https://www.patreon.com/Shigeyuki", licence: "CC-BY-SA-4.0" },
+    },
+  }));
+  writeFileSync(join(art, "poses.json"), JSON.stringify({ core: ["face"], pictures: {}, icons: {}, extensions: {} }));
+  writeFileSync(join(art, "companions.json"), JSON.stringify({ companions: [{ id: "aki", name: "Aki" }] }));
+  writeFileSync(join(art, "LICENSE"), "AGPL-3.0-or-later");
+  writeFileSync(join(art, "anki-tan", "LICENSE"), "CC BY-SA 4.0");
+  writeFileSync(join(fixtures, "companion_unlock.json"), JSON.stringify({ companions: [{ companion: "different_id", status: "live" }] }));
+  writeFileSync(join(fixtures, "streak_moods.json"), JSON.stringify({ moods: [] }));
+
+  assert.throws(() => build(server, art, out), /different_id.*Art catalogue/);
+  assert.equal(readFileSync(join(out, "index.html"), "utf8"), "Last published gallery");
+});

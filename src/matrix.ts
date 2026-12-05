@@ -1,7 +1,7 @@
-// The art matrix, derived from the pinned data alone: AnkiQuest-Art's
-// manifest.json (who shows what, credited how), its poses.json (the pose
-// list and its fallbacks) and Server's companion_unlock.json (which
-// companions are live). Server's `xtask art-coverage --json` is gone for
+// The art matrix uses AnkiQuest-Art's manifest.json for pictures and credits,
+// its pack catalogue for names, and poses.json for poses and fallbacks.
+// Server's companion_unlock.json lists the live and planned companions.
+// Server's `xtask art-coverage --json` is gone for
 // good, so the gallery computes the matrix it read from there. Paths are
 // AnkiQuest-Art's, as manifest.ts `localize` leaves them, and the archive
 // stays empty: the archive page shows Art's own.
@@ -10,22 +10,18 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import type { Cell, Companion, Coverage, Item, Kind, Licence, Stage } from "./coverage.ts";
-import { folder, licence, readManifest, type Manifest } from "./manifest.ts";
+import { folder, licence, readManifest } from "./manifest.ts";
 
 /** Art's pose list, which the pose list reader and the matrix share. */
 const POSES = "poses.json";
 
-/** The companions, by id in picker order, with the name the pages show. */
-const COMPANIONS: Record<string, string> = {
-  aki: "Aki",
-  ankilope: "Ankilope",
-  cow: "Bluma",
-  anki_tan: "Anki-tan",
-  anki_tan_chibi: "Anki-tan chibi",
-  quest_chan: "Quest-chan",
-  quest_chan_chibi: "Quest-chan chibi",
-  leech_kun: "Leech-kun",
-};
+/** Display names for companions that do not yet have an entry in Art's pack catalogue. */
+const UNPACKED_NAMES = new Map([
+  ["anki_tan_chibi", "Anki-tan chibi"],
+  ["quest_chan", "Quest-chan"],
+  ["quest_chan_chibi", "Quest-chan chibi"],
+  ["leech_kun", "Leech-kun"],
+]);
 
 /** The companion every player starts with; it is never in the unlock fixture. */
 const STARTER = "aki";
@@ -131,7 +127,7 @@ function stages(server: string): Map<string, Stage> {
   const unlock = JSON.parse(readFileSync(join(server, UNLOCKS), "utf8")) as {
     companions: { companion: string; status: string }[];
   };
-  const found = new Map<string, Stage>();
+  const found = new Map<string, Stage>([[STARTER, "live"]]);
   for (const entry of unlock.companions) {
     found.set(entry.companion, entry.status === LIVE ? "live" : "planned");
   }
@@ -145,23 +141,22 @@ export function matrix(art: string, server: string): Coverage {
   const { list, byName } = items(poses);
   const coreKinds = new Set(KINDS.filter((kind) => kind.core).map((kind) => kind.kind));
   const stagesBy = stages(server);
+  const catalogue = JSON.parse(readFileSync(join(art, "companions.json"), "utf8")) as {
+    companions: { id: string; name: string }[];
+  };
+  const names = new Map(catalogue.companions.map(({ id, name }) => [id, name]));
 
   const strangers = [...new Set(data.masters.map((entry) => entry.companion))]
-    .filter((id) => COMPANIONS[id] === undefined);
+    .filter((id) => !stagesBy.has(id));
   if (strangers.length > 0) {
     throw new Error(`manifest.json: ${strangers.join(", ")} not in the art matrix`);
   }
 
   const companions: Companion[] = [];
-  for (const [id, name] of Object.entries(COMPANIONS)) {
-    // A companion the unlock fixture does not list stays out, the starter
-    // apart; the fixture decides its stage.
-    let stage: Stage | undefined = stagesBy.get(id);
-    if (id === STARTER) {
-      stage = "live";
-    }
-    if (stage === undefined) {
-      continue;
+  for (const [id, stage] of stagesBy) {
+    const name = names.get(id) ?? UNPACKED_NAMES.get(id);
+    if (name === undefined) {
+      throw new Error(`${UNLOCKS}: ${id} has no name in the Art catalogue`);
     }
 
     const masters = new Map(

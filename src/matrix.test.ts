@@ -15,17 +15,19 @@ function fixture(
   poses: object,
   manifest: object,
   unlocks: object[] = [
-    { companion: "cow", status: "live" },
+    { companion: "ankilope", status: "live" },
     { companion: "anki_tan", status: "planned" },
     { companion: "anki_tan_chibi", status: "planned" },
   ],
-): { art: string; server: string } {
+  packs = [{ id: "aki", name: "Aki" }, { id: "ankilope", name: "Ankilope" }, { id: "anki_tan", name: "Anki-tan" }],
+): { root: string; art: string; server: string } {
   const root = mkdtempSync(join(tmpdir(), "matrix-"));
   const art = join(root, "art");
   const server = join(root, "server");
   mkdirSync(art, { recursive: true });
   mkdirSync(join(server, "tests/fixtures"), { recursive: true });
   writeFileSync(join(art, "poses.json"), JSON.stringify(poses));
+  writeFileSync(join(art, "companions.json"), JSON.stringify({ companions: packs }));
   writeFileSync(join(art, "manifest.json"), JSON.stringify(manifest));
   writeFileSync(join(server, "tests/fixtures/companion_unlock.json"), JSON.stringify({ companions: unlocks }));
   return { root, art, server };
@@ -101,7 +103,7 @@ test("stages come from the unlock fixture; a companion it does not list stays ou
   );
   const coverage = matrix(art, server);
   const byId = Object.fromEntries(coverage.companions.map((companion) => [companion.id, companion.stage]));
-  assert.deepEqual(byId, { aki: "live", cow: "live", anki_tan: "planned", anki_tan_chibi: "planned" });
+  assert.deepEqual(byId, { aki: "live", ankilope: "live", anki_tan: "planned", anki_tan_chibi: "planned" });
   assert.ok(!coverage.companions.some((companion) => companion.id === "quest_chan"));
   rmSync(root, { recursive: true, force: true });
 });
@@ -113,6 +115,19 @@ test("a companion the pose list does not know fails the build", () => {
   );
   assert.throws(() => matrix(art, server), /nobody not in the art matrix/);
   rmSync(root, { recursive: true, force: true });
+});
+
+test("a pack's id, display name and picture come from the Art catalogue", (t) => {
+  const { root, art, server } = fixture(
+    { core: ["face"] }, { masters: [master("new_friend", "face", "new-friend/face.png")], shared: [] },
+    [{ companion: "new_friend", status: "live" }],
+    [{ id: "aki", name: "Aki" }, { id: "new_friend", name: "Pip" }],
+  );
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const { id, name, stage, folder, items } = matrix(art, server).companions[1];
+  assert.deepEqual([id, name, stage, folder, items[0]], [
+    "new_friend", "Pip", "live", "new-friend", { name: "face", kind: "core_mood", status: "present", file: "new-friend/face.png" },
+  ]);
 });
 
 test("Anki-tan's licence is her own; the others are the repository's", () => {
