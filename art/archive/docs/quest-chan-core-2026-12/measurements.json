@@ -1,0 +1,134 @@
+{
+  "asleep": {
+    "candidate": "B",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "0340a43157c0f299ec33d0068b4f3260e0ac6684d0b9c3caba341c8c1ebe9d28",
+    "master_sha256": "106fd59db8d3c289566df611f2174d74314d36d8fe46b1619f3fd38842ab5005",
+    "source_bounds": [
+      276,
+      111,
+      1003,
+      1197
+    ],
+    "master_bounds": [
+      277,
+      105,
+      975,
+      1149
+    ],
+    "detached_pixels": 0
+  },
+  "streak": {
+    "candidate": "A",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "ae877870f621b0a73922bbf18e2a71559ccd6f4fab63e081fe98ffeeaa94223d",
+    "master_sha256": "48f62672dea57d738e70b082081f395de7b4838e36b891a38f2ff1a98bbc5243",
+    "source_bounds": [
+      351,
+      40,
+      887,
+      1217
+    ],
+    "master_bounds": [
+      389,
+      106,
+      864,
+      1148
+    ],
+    "detached_pixels": 0
+  },
+  "sad": {
+    "candidate": "B",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "e2c91ccbf2f37c2eb9514b13fc007fa5460d9d08d373f81f3065ce1f3515cc27",
+    "master_sha256": "0c20dcbedf9950ac059aa54c39b487cbaeb127bf93e29ee58831a917a4c190b7",
+    "source_bounds": [
+      292,
+      48,
+      957,
+      1221
+    ],
+    "master_bounds": [
+      331,
+      106,
+      922,
+      1149
+    ],
+    "detached_pixels": 0
+  },
+  "hopeful": {
+    "candidate": "B",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "563131a5800aba3b77fa253c7bbdb3f562e79ded4559dae9b5a4f6aa86f89df2",
+    "master_sha256": "d8686a6a816cdf8b4ceabcd01d511a66b4ce94e3356fe342c122c0476ae74b26",
+    "source_bounds": [
+      351,
+      59,
+      874,
+      1213
+    ],
+    "master_bounds": [
+      390,
+      106,
+      863,
+      1148
+    ],
+    "detached_pixels": 0
+  },
+  "frozen": {
+    "candidate": "A",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "7ae941199ff501bab805f596edbbd04f4c121eb45d52009ad69353e69b35c735",
+    "master_sha256": "593ad12f89ce8219ca72785fd76f271145595bb1ccfbf341596d49eb12401719",
+    "source_bounds": [
+      102,
+      26,
+      1162,
+      1232
+    ],
+    "master_bounds": [
+      169,
+      105,
+      1085,
+      1149
+    ],
+    "detached_pixels": 0
+  },
+  "neglected": {
+    "candidate": "A",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "9751e6b6ab07db1fb8b31e700141e79d1e32edfe2374c56666bfc2ead3189832",
+    "master_sha256": "785cc7b6c89e3990d65401d0c5ff946ad496e7c1e58ab37b9ff6a23e91d2ab2b",
+    "source_bounds": [
+      183,
+      43,
+      1013,
+      1228
+    ],
+    "master_bounds": [
+      261,
+      105,
+      992,
+      1149
+    ],
+    "detached_pixels": 0
+  }
+}
