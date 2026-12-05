@@ -1,8 +1,8 @@
 #!/bin/sh
-# Builds every asset of an AnkiQuest-Art release into <out-dir>: writes the
+# Builds every asset of an Art release into <out-dir>: writes the
 # companion packs and exports both clients' art with tools/art-export, then
 # packs the exports with bundle.py.
-# Run from the repository root; <out-dir> must not exist yet.
+# Run from art/; <out-dir> must not exist yet.
 #
 # Usage: tools/release/build.sh <tag> <commit> <out-dir>
 set -eu

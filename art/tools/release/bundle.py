@@ -15,8 +15,9 @@ and `art-export addon` wrote. <out-dir> receives:
   the licences
 - archive.zip: everything under archive/, at its path here
 - manifest.json, and poses.json when this repository has one
-- ankiquest-art.json: the pin file consumers commit, naming the tag, the
-  commit and the SHA-256 of every asset above and of the companion packs
+- ankiquest-art.json: the pin file consumers commit, naming the
+  repository that publishes the release, the tag, the commit and the
+  SHA-256 of every asset above and of the companion packs
   (packs.json and pack-<id>.zip, which `art-export packs` wrote to
   <out-dir> before)
 - SHA256SUMS: the SHA-256 of every other asset
@@ -46,10 +47,14 @@ ANKI_TAN_LICENCE = ROOT / "anki-tan/LICENSE"
 ANDROID_LICENCE = "LICENSE-Anki-tan.md"
 ADDON_LICENCE = "art/LICENSE-Anki-tan.md"
 
+# The repository that publishes the releases, which consumers download
+# from. Releases before the pin named it came from AnkiQuest/AnkiQuest-Art.
+REPOSITORY = "AnkiQuest/ankiquest.github.io"
+
 # What the pin file says about itself.
 PIN_ABOUT = (
-    "The AnkiQuest-Art release this repository uses. AnkiQuest-Sync updates "
-    "it when Art publishes a release; don't edit it by hand."
+    "The Art release this repository uses. AnkiQuest-Sync updates it when "
+    "Art publishes a release; don't edit it by hand."
 )
 
 # The assets the pin file lists, in its order; poses.json only when present.
@@ -110,7 +115,13 @@ def pin(out, tag, commit):
     packs = ["packs.json"] + sorted(path.name for path in out.glob("pack-*.zip"))
     names = [name for name in PINNED + packs if (out / name).is_file()]
     assets = {name: sha256(out / name) for name in names}
-    value = {"_about": PIN_ABOUT, "tag": tag, "commit": commit, "assets": assets}
+    value = {
+        "_about": PIN_ABOUT,
+        "repository": REPOSITORY,
+        "tag": tag,
+        "commit": commit,
+        "assets": assets,
+    }
     return json.dumps(value, indent=2) + "\n"
 
 

@@ -1,4 +1,4 @@
-# Checks the masters in manifest.json: every picture outside archive/ is
+# Checks the masters in art/manifest.json: every picture outside archive/ is
 # used (a pose, a launcher icon or an exported moment picture), and face
 # and launcher icons are headshots while everything else is full body.
 # Builds and tests the exporters (tools/art-export) and builds the release
@@ -43,6 +43,9 @@ jobs:
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: art
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -55,6 +58,9 @@ jobs:
   art-export:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: art
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -71,18 +77,3 @@ jobs:
           tools/release/build.sh art-1 "$GITHUB_SHA" "$RUNNER_TEMP/again"
           diff -r "$RUNNER_TEMP/assets" "$RUNNER_TEMP/again"
           cat "$RUNNER_TEMP/assets/SHA256SUMS"
-
-  # zizmor's security audit of the workflows, with the rules in
-  # .github/zizmor.yml, in AnkiQuest/Dev's default shell. It reports as
-  # `zizmor / check`.
-  zizmor:
-    needs: changes
-    if: ${{ !cancelled() }}
-    uses: AnkiQuest/Dev/.github/workflows/nix-check.yml@master
-    with:
-      flake: github:AnkiQuest/Dev
-      flake-check: false
-      format: ""
-      zizmor: true
-      skip: ${{ needs.changes.outputs.code != 'true' }}
-      timeout-minutes: 15

@@ -1,29 +1,30 @@
-# Publishes an AnkiQuest-Art release when master's art changes: the
-# companion packs (docs/packs.md), the clients' exports, the masters, the
-# archive, the manifests and the pin file consumers commit (README,
-# Releases). Tags are art-<N>, one more than the highest art-* tag. Then
-# asks AnkiQuest-Sync to update the consumers.
-name: Release
+# Publishes an Art release when master's art/ changes: the companion
+# packs (art/docs/packs.md), the clients' exports, the masters, the
+# archive, the manifests and the pin file consumers commit (art/README.md,
+# Releases). Tags are art-<N>, one more than the highest art-* tag; the
+# numbering carries on from AnkiQuest-Art, whose tags came here with its
+# history. Then asks AnkiQuest-Sync to update the consumers.
+name: Art release
 
 on:
   push:
     branches:
       - master
     paths:
-      - aki/**
-      - ankilope/**
-      - bluma/**
-      - anki-tan/**
-      - duo/**
-      - archive/**
-      - LICENSE
-      - companions.json
-      - manifest.json
-      - poses.json
-      - tools/art-check/**
-      - tools/art-export/**
-      - tools/release/**
-      - .github/workflows/release.yml
+      - art/aki/**
+      - art/ankilope/**
+      - art/bluma/**
+      - art/anki-tan/**
+      - art/duo/**
+      - art/archive/**
+      - art/LICENSE
+      - art/companions.json
+      - art/manifest.json
+      - art/poses.json
+      - art/tools/art-check/**
+      - art/tools/art-export/**
+      - art/tools/release/**
+      - .github/workflows/art-release.yml
   workflow_dispatch:
 
 # Publishing runs one at a time and is never cancelled.
@@ -62,6 +63,7 @@ jobs:
       # Linux builds are canonical. Two builds must give the same bytes.
       - name: Build the assets twice
         if: steps.tag.outputs.tag != ''
+        working-directory: art
         env:
           TAG: ${{ steps.tag.outputs.tag }}
         run: |
@@ -77,7 +79,7 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/assets"
           {
-            echo "Built from AnkiQuest-Art $GITHUB_SHA."
+            echo "Built from $GITHUB_REPOSITORY $GITHUB_SHA."
             echo
             echo "SHA-256 of each asset:"
             echo
@@ -95,4 +97,4 @@ jobs:
           TAG: ${{ steps.tag.outputs.tag }}
         run: |
           gh api repos/AnkiQuest/AnkiQuest-Sync/dispatches \
-            -f event_type=art-released -f "client_payload[tag]=$TAG"
+            -f event_type=art-released -f "client_payload[tag]=$TAG"             -f "client_payload[repository]=$GITHUB_REPOSITORY"

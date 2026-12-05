@@ -40,7 +40,7 @@ const ICON_SIZE: u32 = 432;
 const QUALITY: f32 = 88.0;
 
 /// What `packs.json` says about itself.
-const INDEX_ABOUT: &str = "The companion packs of this AnkiQuest-Art release \
+const INDEX_ABOUT: &str = "The companion packs of this Art release \
 (docs/packs.md). core lists the poses every pack has; fallbacks maps every \
 other name to the name shown when a pack has no picture for it.";
 
