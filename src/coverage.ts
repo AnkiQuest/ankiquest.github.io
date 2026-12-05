@@ -2,7 +2,7 @@
 // it (schema 1, docs/branding/art-coverage.md there): every companion by
 // every item of the pose list, the licences and the archive. Every path is
 // relative to the Server checkout's root; manifest.ts `localize` turns them
-// into AnkiQuest-Art paths before the pages are made.
+// into Art paths before the pages are made.
 
 /** The schema this gallery reads; a newer one fails the build. */
 export const SCHEMA = 1;

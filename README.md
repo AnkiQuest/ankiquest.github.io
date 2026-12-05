@@ -1,13 +1,13 @@
 # AnkiQuest companions
 
-The gallery at <https://ankiquest.github.io>: the art matrix of every companion by every item of the pose list (AnkiQuest-Art's `poses.json`), each cell drawn, empty (naming the fallback the apps show) or missing; a page per companion with what it is missing, why and the issue tracking it; and the archive, apart from current art. Every picture card shows who made it, its author and its licence, from [AnkiQuest-Art](https://github.com/AnkiQuest/AnkiQuest-Art)'s `manifest.json`:
+The gallery at <https://ankiquest.github.io>: the art matrix of every companion by every item of the pose list (Art's `poses.json`), each cell drawn, empty (naming the fallback the apps show) or missing; a page per companion with what it is missing, why and the issue tracking it; and the archive, apart from current art. Every picture card shows who made it, its author and its licence, from Art's `manifest.json` ([art/](art/README.md)):
 
 - Shigeyuki's original art: files of his Anki-tan asset pack, unchanged. Each companion page lists them apart from the art we made; the archive page links his own Anki-tan page instead of showing his pack, and names the pack files the apps use;
 - art we made: derivatives of Shigeyuki's Anki-tan (CC BY-SA 4.0) and AnkiQuest's own companions (AGPL-3.0-or-later), in use (the masters, on the matrix and companion pages) or retired (Art's archive, on the archive page; Anki-tan's retired art is not shown).
 
 Anki-tan chibi has her own column and page as a future companion.
 
-The gallery reads pack IDs and display names from AnkiQuest-Art's `packs.json`, poses and fallbacks from `poses.json`, and original pictures and credits from `manifest.json`. AnkiQuest-Server's `tests/fixtures/companion_unlock.json` lists the live and planned companions. The two sources must agree on companion IDs before a build can replace the published gallery. `src/manifest.ts` copies each picture to `files/<Art path>` and the gallery generates two WebP previews. Unlisted pictures and unknown licences fail the build.
+The gallery reads pack IDs and display names from Art's `packs.json`, poses and fallbacks from `poses.json`, and original pictures and credits from `manifest.json`. AnkiQuest-Server's `tests/fixtures/companion_unlock.json` lists the live and planned companions. The two sources must agree on companion IDs before a build can replace the published gallery. `src/manifest.ts` copies each picture to `files/<Art path>` and the gallery generates two WebP previews. Unlisted pictures and unknown licences fail the build.
 
 `src/art-release.ts` downloads the release pinned in `ankiquest-art.json` and verifies each file's SHA-256. It stages the pack index as `companions.json`, the catalogue name in an Art checkout. AnkiQuest-Sync updates the release pin. The daily Pages workflow picks up Server changes.
 
@@ -23,7 +23,7 @@ Run it in the dev shell (`nix develop`), which has Node 22 and `cwebp`. `npm tes
 
 ## Mapping tool
 
-`mapping.html` chooses which picture of Art each companion shows for every slot: the core moods, extensions, launcher icons and moment and notification pictures of AnkiQuest-Art's `poses.json`, and the monochrome launcher icon the exporter makes. A slot without a picture shows its fallback, or for a core mood its `core_fallbacks` entry (happy and streak show hopeful while undrawn). Each row says in plain words where the apps show the slot (`src/slots.ts`; a new pose without a note there fails the build) and its framing rule: head only for the face and launcher icons, full body for the rest, warned about, not blocked, when a master's `framing` in `manifest.json` disagrees. A click on a cell opens a picker of every picture in Art, archive and Shigeyuki's pack included. Changes stay in the page, with a draft in the browser's storage; the page lists them against `manifest.json` and exports JSON in the shape of its `masters` (`from` names an archive picture to copy to `file`), to attach to a pull request or issue in AnkiQuest-Art or hand to an agent. The build writes its data to `mapping.json` (`src/mapping.ts`); `site/mapping.ts` is the page's script.
+`mapping.html` chooses which picture of Art each companion shows for every slot: the core moods, extensions, launcher icons and moment and notification pictures of Art's `poses.json`, and the monochrome launcher icon the exporter makes. A slot without a picture shows its fallback, or for a core mood its `core_fallbacks` entry (happy and streak show hopeful while undrawn). Each row says in plain words where the apps show the slot (`src/slots.ts`; a new pose without a note there fails the build) and its framing rule: head only for the face and launcher icons, full body for the rest, warned about, not blocked, when a master's `framing` in `manifest.json` disagrees. A click on a cell opens a picker of every picture in Art, archive and Shigeyuki's pack included. Changes stay in the page, with a draft in the browser's storage; the page lists them against `manifest.json` and exports JSON in the shape of its `masters` (`from` names an archive picture to copy to `file`), to attach to a pull request or issue changing `art/` or hand to an agent. The build writes its data to `mapping.json` (`src/mapping.ts`); `site/mapping.ts` is the page's script.
 
 ## Wiring map
 
@@ -43,4 +43,4 @@ The page lays the map out by hand: `LAYOUT` in `site/wiring.ts` places every nod
 
 ## Licence
 
-AGPL-3.0-or-later ([LICENSE](LICENSE)). The pictures keep their licence in AnkiQuest-Art; the gallery shows each picture's author and licence from its manifest, and each companion page its licence and credit.
+AGPL-3.0-or-later ([LICENSE](LICENSE)). The pictures under `art/` keep their own licence ([art/LICENSE](art/LICENSE), and [art/anki-tan/LICENSE](art/anki-tan/LICENSE) for Anki-tan); the gallery shows each picture's author and licence from its manifest, and each companion page its licence and credit.

@@ -1,4 +1,4 @@
-// Checks how the gallery reads AnkiQuest-Art's manifest, on a made-up Art
+// Checks how the gallery reads Art's manifest, on a made-up Art
 // checkout: every picture credited and listed, the build-time guards, and
 // the art matrix turned to Art paths.
 import assert from "node:assert/strict";
@@ -255,11 +255,11 @@ test("localize: a picture Art does not have, a licence that differs or an unknow
   const art = checkout(data);
   try {
     const known = pictures(art, data);
-    assert.throws(() => localize(coverage(), data, known, () => undefined), /anki_tan face shows static\/anki-tan\/sprite\/idle\/0001\.png, which is not in AnkiQuest-Art/);
+    assert.throws(() => localize(coverage(), data, known, () => undefined), /anki_tan face shows static\/anki-tan\/sprite\/idle\/0001\.png, which is not in Art/);
 
     const relicensed = coverage();
     relicensed.companions[1].licence = "repository";
-    assert.throws(() => localize(relicensed, data, known, same), /AnkiQuest-Art gives licence CC-BY-SA-4\.0, the art matrix gives anki_tan AGPL/);
+    assert.throws(() => localize(relicensed, data, known, same), /Art gives licence CC-BY-SA-4\.0, the art matrix gives anki_tan AGPL/);
 
     const strange = manifest();
     strange.masters.push({ ...strange.masters[0], companion: "nobody" });

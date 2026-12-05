@@ -1,11 +1,17 @@
-# AnkiQuest-Art
+# Art
 
 The companion art of [AnkiQuest](https://github.com/AnkiQuest): every
 master picture of Aki, Ankilope, Bluma and Anki-tan, the archive of
 pictures that are no longer masters, and the records of how they were
-made. AnkiQuest-Server, AnkiQuest-Desktop, AnkiQuest-Android and
-AnkiQuest.github.io take the art from a pinned [release](#releases) of
-this repository, so no code repository checks in art.
+made. AnkiQuest-Server, AnkiQuest-Desktop, AnkiQuest-Android and the
+gallery take the art from a pinned [release](#releases) of this
+repository, so no code repository checks in art.
+
+Art lived in [AnkiQuest-Art](https://github.com/AnkiQuest/AnkiQuest-Art)
+until release `art-23`. Its history moved here with every commit ID
+unchanged. Releases from `art-24` on are published here, and older pins
+keep downloading from AnkiQuest-Art. Paths in this README are relative to
+`art/`.
 
 ## Layout
 
@@ -85,13 +91,13 @@ take the release's copies instead of building the exporter themselves.
 On every push to master that changes the art (a companion folder,
 `duo/`, `archive/`, `LICENSE`), `companions.json`, `manifest.json`,
 `poses.json` or the tools
-under `tools/`, the [release workflow](.github/workflows/release.yml)
+under `tools/`, the [release workflow](../.github/workflows/art-release.yml)
 builds on Linux and publishes a release; it can also be run by hand.
-Tags are `art-<N>`: one more than the highest `art-*` tag, starting at
-`art-1`. A commit is released once, and releases are published one at a
-time. After publishing, the workflow sends `art-released` with the tag to
-AnkiQuest-Sync, which opens a pull request in each consumer that moves its
-pin to the new release.
+Tags are `art-<N>`: one more than the highest `art-*` tag. The tags
+`art-1` to `art-23` came here with AnkiQuest-Art's history. A commit is released once, and releases are published one at a
+time. After publishing, the workflow sends `art-released` with the tag and
+this repository to AnkiQuest-Sync, which moves each consumer's pin to the
+new release.
 
 | Asset | Holds |
 |---|---|
@@ -119,8 +125,9 @@ edits it by hand.
 
 ```json
 {
-  "_about": "The AnkiQuest-Art release this repository uses. AnkiQuest-Sync updates it when Art publishes a release; don't edit it by hand.",
-  "tag": "art-12",
+  "_about": "The Art release this repository uses. AnkiQuest-Sync updates it when Art publishes a release; don't edit it by hand.",
+  "repository": "AnkiQuest/ankiquest.github.io",
+  "tag": "art-24",
   "commit": "<the Art commit the release was built from>",
   "assets": {
     "android-drawables.zip": "<sha256 hex>",
@@ -136,7 +143,9 @@ edits it by hand.
 ```
 
 Every consumer has the same file and reads only the assets it needs, from
-`https://github.com/AnkiQuest/AnkiQuest-Art/releases/download/<tag>/<asset>`.
+`https://github.com/<repository>/releases/download/<tag>/<asset>`. A pin
+without `repository` is from before the move and means
+`AnkiQuest/AnkiQuest-Art`. Consumers accept only `AnkiQuest/<name>`.
 It checks each download against the SHA-256 in the file before using it
 and caches by hash, so a build works offline after one download. A Nix
 flake reads the file with `builtins.fromJSON (builtins.readFile
@@ -144,6 +153,7 @@ flake reads the file with `builtins.fromJSON (builtins.readFile
 keeps no second copy. Before a consumer's first release, its file has
 `"tag": null` and the consumer keeps what it uses now. Consumers never
 build the exporter or take this repository as a submodule.
+The gallery here builds from the pinned release too, not from `art/`.
 
 ## The matrix
 
