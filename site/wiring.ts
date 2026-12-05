@@ -190,7 +190,7 @@ const X = {
   serverSide: 1320,
 };
 
-/** Row of the shared infrastructure band. */
+/** Earliest row of the shared infrastructure band. */
 const INFRA_ROW = 18.4;
 
 /**
@@ -316,8 +316,8 @@ export function groupsOf(map: Wiring): string[] {
 /**
  * Every node's place: LAYOUT's, or for a node it lacks, a row below the
  * lowest node of its lane, in the lane's column (in the infrastructure
- * band, the next column to the right), in order of id so the result never
- * changes.
+ * band, the next column to the right), in order of id. When a new row
+ * approaches the infrastructure band, move the whole band below it.
  */
 export function places(map: Wiring): Map<string, Place> {
   const result = new Map<string, Place>();
@@ -328,6 +328,7 @@ export function places(map: Wiring): Map<string, Place> {
     }
   }
   const missing = map.nodes.filter((node) => !result.has(node.id)).sort((a, b) => a.id.localeCompare(b.id));
+  let infraRow = INFRA_ROW;
   for (const node of missing) {
     const lane = fallbackLane(map, node);
     const taken = [...result.values()].filter((place) => place.lane === lane);
@@ -337,7 +338,14 @@ export function places(map: Wiring): Map<string, Place> {
       continue;
     }
     const lowest = Math.max(-1, ...taken.map((place) => place.row));
-    result.set(node.id, { lane, x: LANE_X[lane], row: lowest + FALLBACK_ROWS });
+    const row = lowest + FALLBACK_ROWS;
+    result.set(node.id, { lane, x: LANE_X[lane], row });
+    infraRow = Math.max(infraRow, row + FALLBACK_ROWS);
+  }
+  for (const [id, place] of result) {
+    if (place.lane === "infra" && place.row !== infraRow) {
+      result.set(id, { ...place, row: infraRow });
+    }
   }
   return result;
 }
