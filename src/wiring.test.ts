@@ -442,6 +442,24 @@ test("places gives nodes missing from LAYOUT a fixed place at the bottom of thei
   assert.deepEqual(clashes(at), []);
 });
 
+test("places moves shared infrastructure below new fork rows", () => {
+  const map: Wiring = {
+    ...MAP,
+    nodes: [
+      { id: "AnkiQuest/ankidroid-mcp", kind: "fork", label: "ankidroid-mcp", readable: true },
+      { id: "AnkiQuest/translation-fork", kind: "fork", label: "translation-fork", readable: true },
+      { id: "AnkiQuest/Hosting", kind: "repo", label: "Hosting", readable: false },
+      { id: "AnkiQuest/NewInfra", kind: "repo", label: "NewInfra", readable: true },
+    ],
+    edges: [],
+  };
+  const at = places(map);
+  const hosting = at.get("AnkiQuest/Hosting")!;
+  assert.ok(hosting.row > at.get("AnkiQuest/translation-fork")!.row);
+  assert.equal(at.get("AnkiQuest/NewInfra")!.row, hosting.row);
+  assert.deepEqual(clashes(at), []);
+});
+
 test("a module sits in its repository's lane and box, a release in its publisher's lane", () => {
   const map: Wiring = {
     generated: "2026-11-25T00:00:00Z",
