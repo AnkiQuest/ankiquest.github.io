@@ -377,14 +377,14 @@ test("the fan-out kinds start off; badges name what they would draw", () => {
   // A kind that fans out shows on its source, with the targets out of date.
   const fan: Wiring = {
     ...MAP,
-    nodes: [...MAP.nodes, { id: "AnkiQuest/AnkiQuest-Agents", kind: "repo", label: "AnkiQuest-Agents", readable: true }],
+    nodes: [...MAP.nodes, { id: "AnkiQuest/Agents", kind: "repo", label: "Agents", readable: true }],
     edges: merge([
-      { kind: "agents", from: "AnkiQuest/AnkiQuest-Agents", to: "AnkiQuest/AnkiQuest-Server", label: "AGENTS.md", status: "behind" },
-      { kind: "agents", from: "AnkiQuest/AnkiQuest-Agents", to: "AnkiQuest/Dev", label: "AGENTS.md", status: "current" },
-      { kind: "agents", from: "AnkiQuest/AnkiQuest-Agents", to: "AnkiQuest/AnkiQuest-Agents", label: "AGENTS.md", status: "behind" },
+      { kind: "agents", from: "AnkiQuest/Agents", to: "AnkiQuest/AnkiQuest-Server", label: "AGENTS.md", status: "behind" },
+      { kind: "agents", from: "AnkiQuest/Agents", to: "AnkiQuest/Dev", label: "AGENTS.md", status: "current" },
+      { kind: "agents", from: "AnkiQuest/Agents", to: "AnkiQuest/Agents", label: "AGENTS.md", status: "behind" },
     ]),
   };
-  assert.deepEqual(badge(fan, "AnkiQuest/AnkiQuest-Agents", shown), ["AGENTS.md → 2 (1 !)"]);
+  assert.deepEqual(badge(fan, "AnkiQuest/Agents", shown), ["AGENTS.md → 2 (1 !)"]);
   assert.deepEqual(badge(fan, "AnkiQuest/AnkiQuest-Server", shown), ["AGENTS.md !"]);
   assert.deepEqual(badge(fan, "AnkiQuest/Dev", shown), ["AGENTS.md"]);
 });

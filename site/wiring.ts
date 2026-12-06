@@ -253,7 +253,7 @@ export const LAYOUT: Record<string, Place> = {
 
   // Shared infrastructure, along the bottom.
   "AnkiQuest/Dev": { lane: "infra", x: X.upstream, row: INFRA_ROW },
-  "AnkiQuest/AnkiQuest-Agents": { lane: "infra", x: X.core, row: INFRA_ROW },
+  "AnkiQuest/Agents": { lane: "infra", x: X.core, row: INFRA_ROW },
   "AnkiQuest/AnkiQuest-Sync": { lane: "infra", x: X.clients, row: INFRA_ROW },
   "AnkiQuest/Hosting": { lane: "infra", x: X.clientsSide + 30, row: INFRA_ROW },
   "float3/nixos": { lane: "infra", x: X.server + 30, row: INFRA_ROW },
@@ -474,7 +474,7 @@ export function badge(map: Wiring, id: string, shown: Set<EdgeKind>): string[] {
     .flatMap((edge) => edge.facts.map((fact) => ({ ...fact, from: edge.from, to: edge.to })));
   const pieces: string[] = [];
 
-  // What the node takes, by source: AGENTS.md alone, as it always comes from AnkiQuest-Agents.
+  // What the node takes, by source: AGENTS.md alone, as it always comes from Agents.
   const into = hidden.filter((edge) => edge.to === id);
   for (const group of groupBy(into, (edge) => (edge.kind === "agents" ? "" : edge.from))) {
     const parts = groupBy(group, (edge) => edge.kind).map((edges) => `${counted(edges[0].kind, edges.length)}${marked(edges)}`);
@@ -855,7 +855,7 @@ function elements(map: Wiring, edges: WiringEdge[], filter: Filter, at: Map<stri
     };
   });
 
-  // A self-loop (AnkiQuest-Agents' own AGENTS.md) is in the table only.
+  // A self-loop (Agents' own AGENTS.md) is in the table only.
   const edgeElements = lines(
     edges.filter((edge) => edge.from !== edge.to),
     filter.kinds,
