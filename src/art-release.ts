@@ -1,8 +1,9 @@
-// Stages the AnkiQuest-Art release that ankiquest-art.json pins, so the
-// gallery builds from the pinned release instead of an Art submodule:
+// Stages the Art release that ankiquest-art.json pins, so the gallery
+// builds from the pinned release:
 //   node src/art-release.ts <stage-dir>
 // Downloads the assets the gallery reads (masters.zip, archive.zip,
-// manifest.json, poses.json, packs.json) from AnkiQuest-Art's release <tag>, checks each
+// manifest.json, poses.json, packs.json) from release <tag> of the repository
+// the pin names (AnkiQuest-Art when it names none), checks each
 // against the SHA-256 the pin records, unpacks the two zips (which hold the
 // Art tree the build walks, less docs/), and writes the pinned commit for
 // build.ts to report on the mapping page. AnkiQuest-Sync updates the pin;
@@ -21,16 +22,37 @@ const ASSETS = ["masters.zip", "archive.zip", "manifest.json", "poses.json", "pa
 /** The staging file that records the pinned Art commit. */
 export const COMMIT = "ankiquest-art-commit";
 
-type Pin = { _about: string; tag: string; commit: string; assets: Record<string, string> };
+/** The repository of a pin that names none: AnkiQuest-Art published every release before. */
+export const DEFAULT_REPOSITORY = "AnkiQuest/AnkiQuest-Art";
+
+/** `AnkiQuest/<name>`, so the pin can't point a download anywhere else. */
+const REPOSITORY = /^AnkiQuest\/[A-Za-z0-9_-][A-Za-z0-9._-]*$/;
+
+type Pin = {
+  _about: string;
+  repository?: string;
+  tag: string;
+  commit: string;
+  assets: Record<string, string>;
+};
 
 /** Reads the pin at `pinFile`. */
 export function readPin(pinFile: string): Pin {
   return JSON.parse(readFileSync(pinFile, "utf8")) as Pin;
 }
 
+/** The download URL of asset `name` of the pinned release. */
+export function releaseUrl(pin: Pin, name: string): string {
+  const repository = pin.repository ?? DEFAULT_REPOSITORY;
+  if (!REPOSITORY.test(repository)) {
+    throw new Error(`ankiquest-art.json names an invalid repository ${repository}`);
+  }
+  return `https://github.com/${repository}/releases/download/${pin.tag}/${name}`;
+}
+
 /** Downloads an asset of the pinned release and checks its SHA-256. */
 export async function asset(pin: Pin, name: string): Promise<Buffer> {
-  const url = `https://github.com/AnkiQuest/AnkiQuest-Art/releases/download/${pin.tag}/${name}`;
+  const url = releaseUrl(pin, name);
   const response = await fetch(url);
   if (!response.ok) {
     throw new Error(`${name}: HTTP ${response.status} from ${url}`);

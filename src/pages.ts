@@ -1,5 +1,5 @@
 // The gallery's pages, as HTML strings, from the art-coverage JSON with
-// AnkiQuest-Art paths (manifest.ts `localize`): the matrix (index.html),
+// Art paths (manifest.ts `localize`): the matrix (index.html),
 // one page per companion and the archive. Every picture card credits its
 // origin, author and licence from Art's manifest. Pure functions; build.ts
 // writes the files and makes the previews.
@@ -240,7 +240,7 @@ ${groups.join("\n")}
 </div>
 ${planned}
 <p>Each companion's page lists what it is missing and why, and who drew each picture: Shigeyuki's original Anki-tan art, or art AnkiQuest made. Shigeyuki's own Anki-tan page and our retired pictures are linked from the <a href="archive.html">archive</a>.</p>
-<p>To choose which picture each companion shows for each pose, icon and moment picture, use the <a href="mapping.html">mapping tool</a> and export the result for AnkiQuest-Art.</p>
+<p>To choose which picture each companion shows for each pose, icon and moment picture, use the <a href="mapping.html">mapping tool</a> and export the result for Art.</p>
 ${together}`;
   return layout(coverage, "AnkiQuest art matrix", "Every AnkiQuest companion by every pose: drawn, fallback or missing.", body);
 }
@@ -460,7 +460,7 @@ export function mappingPage(coverage: Coverage): string {
 <script type="module" src="mapping.js"></script>
 `;
   const body = `<h1>Mapping tool</h1>
-<p>Choose which picture of AnkiQuest-Art each companion shows for every slot: the poses for each streak mood, the launcher icons and the moment and notification pictures. Each row says in plain words where the apps show that slot and which framing it needs. Click a cell to pick any picture in Art: the masters, retired pictures and Shigeyuki's pack (emoji, illustrations, stickers and sprite frames). Set a slot to missing to make it show its fallback. The picker's filters stay as you leave them between cells, to work through one folder.</p>
+<p>Choose which picture of Art each companion shows for every slot: the poses for each streak mood, the launcher icons and the moment and notification pictures. Each row says in plain words where the apps show that slot and which framing it needs. Click a cell to pick any picture in Art: the masters, retired pictures and Shigeyuki's pack (emoji, illustrations, stickers and sprite frames). Set a slot to missing to make it show its fallback. The picker's filters stay as you leave them between cells, to work through one folder.</p>
 <p>The grid starts as Art's <code>manifest.json</code> maps it. Your changes stay in this page and are kept as a draft in this browser until you reset them. Nothing is saved anywhere else: export the mapping when you are done.</p>
 <p id="summary" role="status">Loading mapping.json…</p>
 <p class="legend"><span class="present">picture chosen</span> <span class="fallback">falls back to another slot</span> <span class="missing">missing: shows nothing</span> <span class="tag changed">changed</span> <span class="tag warn">! framing or other companion: a warning, not a block</span></p>
@@ -475,7 +475,7 @@ export function mappingPage(coverage: Coverage): string {
 <section id="export" aria-labelledby="export-title">
 <h2 id="export-title">Export</h2>
 <p>The export is JSON in the shape of <code>manifest.json</code>'s <code>masters</code>: one entry per companion and slot with a picture (companion, pose, kind, file, licence, origin, author), and <code>from</code> where the picture comes from <code>archive/</code> and has to be copied to <code>file</code>. Core poses left without a picture are in <code>missing</code>.</p>
-<p>What to do with it: attach the file to a pull request or issue in <a href="https://github.com/AnkiQuest/AnkiQuest-Art">AnkiQuest-Art</a>, or hand it to an agent and ask it to apply the mapping to Art. Import a file exported before to keep working on it.</p>
+<p>What to do with it: attach the file to a pull request or issue in <a href="https://github.com/AnkiQuest/ankiquest.github.io">AnkiQuest.github.io</a>, or hand it to an agent and ask it to apply the mapping to Art. Import a file exported before to keep working on it.</p>
 <p class="actions"><button type="button" id="download" class="primary">Download mapping JSON</button> <button type="button" id="copy">Copy JSON</button> <label class="file">Import a mapping <input type="file" id="import" accept="application/json,.json"></label></p>
 <p id="status" role="status" aria-live="polite"></p>
 </section>
@@ -493,8 +493,8 @@ export function mappingPage(coverage: Coverage): string {
 </div>
 <div class="picker-body">
 <div id="preview" class="preview" aria-live="polite"></div>
-<div><p id="result-count" class="muted"></p><ul id="results" class="results" aria-label="Pictures in AnkiQuest-Art"></ul><p><button type="button" id="show-others" hidden>Show more from other companions</button></p></div>
+<div><p id="result-count" class="muted"></p><ul id="results" class="results" aria-label="Pictures in Art"></ul><p><button type="button" id="show-others" hidden>Show more from other companions</button></p></div>
 </div>
 </dialog>`;
-  return layout(coverage, "AnkiQuest mapping tool", "Choose the picture each AnkiQuest companion shows for every pose, launcher icon and moment picture, and export it for AnkiQuest-Art.", body, head);
+  return layout(coverage, "AnkiQuest mapping tool", "Choose the picture each AnkiQuest companion shows for every pose, launcher icon and moment picture, and export it for Art.", body, head);
 }

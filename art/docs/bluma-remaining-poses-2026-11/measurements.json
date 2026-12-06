@@ -1,0 +1,731 @@
+{
+  "cow/achievement": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      166,
+      60,
+      1085,
+      1200
+    ],
+    "source_opacity_128_bounds": [
+      167,
+      62,
+      1084,
+      1198
+    ],
+    "master_alpha_bounds": [
+      206,
+      106,
+      1048,
+      1149
+    ],
+    "source_sha256": "fbaa3530ac6634ada7ff1702c84c2fc72700cb10d4facc6f62ba18c06bb58fbd",
+    "master_sha256": "5a3d61b68b17a6f80d85c6af19551b32842571760e11a0fb7ebbf0eed7b9b02e"
+  },
+  "cow/at_risk": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      104,
+      100,
+      1135,
+      1171
+    ],
+    "source_opacity_128_bounds": [
+      106,
+      102,
+      1133,
+      1168
+    ],
+    "master_alpha_bounds": [
+      125,
+      105,
+      1128,
+      1149
+    ],
+    "source_sha256": "28d5ffa8acf042ca2f29deefac10a4a3fdddaef7148a7f46828e68f978579d89",
+    "master_sha256": "82dd083dd4f065162e8dd79523cdf242d0739e2712fcb8855c96896532fe08fa"
+  },
+  "cow/backlog": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      124,
+      72,
+      1109,
+      1155
+    ],
+    "source_opacity_128_bounds": [
+      126,
+      74,
+      1108,
+      1152
+    ],
+    "master_alpha_bounds": [
+      152,
+      107,
+      1102,
+      1149
+    ],
+    "source_sha256": "3ad334bd44c66aebbf5b9d932a02c37df4a091dcb9299ee2f3a06a69e31f7c11",
+    "master_sha256": "986fa4f16c582055c4092f674527648b26dfe86d850b9636fecbd97ac5d33f90"
+  },
+  "cow/challenge": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      131,
+      50,
+      1099,
+      1207
+    ],
+    "source_opacity_128_bounds": [
+      132,
+      53,
+      1098,
+      1204
+    ],
+    "master_alpha_bounds": [
+      190,
+      106,
+      1063,
+      1148
+    ],
+    "source_sha256": "8227006055edbe01c964db9eec4bd9a8a45d492d0be7dfe729193fa9bcf85455",
+    "master_sha256": "8224a3a3463447c69d3aa2f6071f161c1b50066e5d166723903f2c5ac025505c"
+  },
+  "cow/challenge_lost": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      164,
+      63,
+      1088,
+      1208
+    ],
+    "source_opacity_128_bounds": [
+      165,
+      65,
+      1087,
+      1205
+    ],
+    "master_alpha_bounds": [
+      206,
+      106,
+      1048,
+      1147
+    ],
+    "source_sha256": "8ff9ad8063dbdc728d99ac17a2ad631c0f32e500d29374bc0ed1d37a7e325b5f",
+    "master_sha256": "3ce70f1620edb1e3f59aa60c48a21fe5a19182d9c6c3f25a0b1f46621208608e"
+  },
+  "cow/challenge_won": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      94,
+      36,
+      1126,
+      1217
+    ],
+    "source_opacity_128_bounds": [
+      97,
+      38,
+      1125,
+      1215
+    ],
+    "master_alpha_bounds": [
+      171,
+      105,
+      1083,
+      1149
+    ],
+    "source_sha256": "2e174c540d075380097e8043f2ccc885702a9c81df39a8e299c95f9cf67bf6e4",
+    "master_sha256": "902a8ec26eb8c16085cc163e7717da765ada48acd2948b662bf21b60d4e3cf46"
+  },
+  "cow/comeback": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      129,
+      59,
+      1131,
+      1211
+    ],
+    "source_opacity_128_bounds": [
+      130,
+      61,
+      1128,
+      1209
+    ],
+    "master_alpha_bounds": [
+      173,
+      105,
+      1081,
+      1149
+    ],
+    "source_sha256": "241828c3ab5019b0db7a740169d337cfbfb8ae7c2d9861b1a9aa7ecf709e9cf2",
+    "master_sha256": "411fc2479150c0d0bbb236e0dcd93157171942c55c4aac8cb3805be64a5500b6"
+  },
+  "cow/goal": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      123,
+      65,
+      1122,
+      1203
+    ],
+    "source_opacity_128_bounds": [
+      124,
+      66,
+      1120,
+      1200
+    ],
+    "master_alpha_bounds": [
+      169,
+      105,
+      1084,
+      1149
+    ],
+    "source_sha256": "579ea25b86461139f2cc84f405208a5450bbfb0576b52178db25b22d2175975a",
+    "master_sha256": "c2b6b0f1feaf4250b749807de5da65b0981e26a02efe1f581a0523a730cd94dc"
+  },
+  "cow/level_up": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      119,
+      37,
+      1145,
+      1199
+    ],
+    "source_opacity_128_bounds": [
+      126,
+      60,
+      1138,
+      1195
+    ],
+    "master_alpha_bounds": [
+      166,
+      105,
+      1088,
+      1149
+    ],
+    "source_sha256": "7fc759f7b0e74fa4bd9c4868060891d7cf7f13db7f142f3da2e042c108c039af",
+    "master_sha256": "67b548fc3f7d9126b2c13636b587394bea7f6dcdef347d424f521e3dd84ed905"
+  },
+  "cow/minimum": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      140,
+      63,
+      1114,
+      1187
+    ],
+    "source_opacity_128_bounds": [
+      141,
+      66,
+      1113,
+      1184
+    ],
+    "master_alpha_bounds": [
+      174,
+      105,
+      1079,
+      1149
+    ],
+    "source_sha256": "9504befcda12fb4270a20254e1afd30c35d47cd94e2cfae890a506faf8b7676c",
+    "master_sha256": "77e7ac246b66a250b4df50afc2d1510e5090702d671ffa643a9ff6a347d82741"
+  },
+  "cow/nudge": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      154,
+      56,
+      1097,
+      1201
+    ],
+    "source_opacity_128_bounds": [
+      155,
+      58,
+      1096,
+      1199
+    ],
+    "master_alpha_bounds": [
+      197,
+      106,
+      1057,
+      1149
+    ],
+    "source_sha256": "64716a7a1b28c8da79aa522cea76d53475daf8bf61f06367496ba646b2631f7a",
+    "master_sha256": "c7d255fd1a905355117de988dbb2cfb47a2db8c670fda92faf79b6611b0acf77"
+  },
+  "cow/place_1": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      133,
+      50,
+      1115,
+      1206
+    ],
+    "source_opacity_128_bounds": [
+      134,
+      53,
+      1114,
+      1204
+    ],
+    "master_alpha_bounds": [
+      183,
+      105,
+      1070,
+      1149
+    ],
+    "source_sha256": "2a97bd65195423f5b0d785a0f6e4bb482560b9945aed1ce55be5890e63db2c5a",
+    "master_sha256": "f485af74370735130fdde3e30037894522fbf11fafa06e70bf854d5c02fd85e7"
+  },
+  "cow/place_2": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      158,
+      60,
+      1049,
+      1209
+    ],
+    "source_opacity_128_bounds": [
+      159,
+      63,
+      1048,
+      1207
+    ],
+    "master_alpha_bounds": [
+      222,
+      105,
+      1032,
+      1149
+    ],
+    "source_sha256": "4bd77582f70a1bb1e0e8e3ef6d4fd230f0bfa4c3277e35ce66d34daa5cc50422",
+    "master_sha256": "9ca687470c3a7d0ec6655d12d2384332d8568d44557288a8b5ea24e6a6dc2754"
+  },
+  "cow/place_3": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      111,
+      58,
+      1078,
+      1191
+    ],
+    "source_opacity_128_bounds": [
+      112,
+      61,
+      1077,
+      1189
+    ],
+    "master_alpha_bounds": [
+      181,
+      106,
+      1072,
+      1148
+    ],
+    "source_sha256": "b46caf4c7c726f16c670241c0e88674317d6d8b4350a9c649e86891f228a9c15",
+    "master_sha256": "5c33f63ffe9c583b6d7f7064be9ec0a28b7cb503020074444e465d960e867bd2"
+  },
+  "cow/frozen_2": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      190,
+      74,
+      1046,
+      1174
+    ],
+    "source_opacity_128_bounds": [
+      192,
+      76,
+      1045,
+      1173
+    ],
+    "master_alpha_bounds": [
+      221,
+      106,
+      1033,
+      1149
+    ],
+    "source_sha256": "0f1cfe61966cd7ee75d96cc9516cd304d29c7349bcedc9f320873185d3a86831",
+    "master_sha256": "e9fabb0ae05546c8d532d47205e7a1632f74bdea53318172e97a9b12b26a024f"
+  },
+  "cow/frozen_3": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      231,
+      82,
+      1025,
+      1179
+    ],
+    "source_opacity_128_bounds": [
+      233,
+      83,
+      1022,
+      1176
+    ],
+    "master_alpha_bounds": [
+      250,
+      105,
+      1005,
+      1149
+    ],
+    "source_sha256": "8d657c67556c2fbefedf5429495c474b4090404427c987f14053eee497e2e2cd",
+    "master_sha256": "01dd08a453bcce77083bf1cf1fe50d1803e9351ea383957fc2d12540b9193f02"
+  },
+  "cow/streak_hot": {
+    "variant": "d",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      86,
+      39,
+      1146,
+      1206
+    ],
+    "source_opacity_128_bounds": [
+      89,
+      42,
+      1143,
+      1204
+    ],
+    "master_alpha_bounds": [
+      153,
+      105,
+      1101,
+      1149
+    ],
+    "source_sha256": "ed587098e73faf3c63e9202de3c4ae108d5db0b94ec2f728d83f1692fca62292",
+    "master_sha256": "b82ba42af916bd2035355faa05dfe9fd1e5377927b024ce1ee4d7337637ef7d8"
+  },
+  "cow/streak_blazing": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      41,
+      40,
+      1213,
+      1199
+    ],
+    "source_opacity_128_bounds": [
+      43,
+      43,
+      1211,
+      1196
+    ],
+    "master_alpha_bounds": [
+      105,
+      111,
+      1149,
+      1143
+    ],
+    "source_sha256": "67b1402bae0e45cb0c02243f75a44ad5ddd4d7ad86def17764a448f45014ddc6",
+    "master_sha256": "48bbb083258cd0d2949e40355321bffd1f4d469dadded595095692920a1d41c1"
+  },
+  "cow/streak_legend": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      49,
+      33,
+      1203,
+      1171
+    ],
+    "source_opacity_128_bounds": [
+      51,
+      35,
+      1201,
+      1169
+    ],
+    "master_alpha_bounds": [
+      106,
+      113,
+      1149,
+      1142
+    ],
+    "source_sha256": "5cd0ed76d3119b9d21fe06fca297d9e41905c80035362eb5f7776b1651f924ea",
+    "master_sha256": "735c6edeeb092e3ecc0dd4b3587e7a3eeee4c04d559f25b7521590379039311b"
+  },
+  "cow/streak_milestone": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      59,
+      37,
+      1182,
+      1186
+    ],
+    "source_opacity_128_bounds": [
+      62,
+      40,
+      1179,
+      1183
+    ],
+    "master_alpha_bounds": [
+      117,
+      105,
+      1137,
+      1149
+    ],
+    "source_sha256": "297e0b16faad1acc57f8984f10d28ac4cca286b114f889140e63b3eb3ac076c1",
+    "master_sha256": "dccf2ddf87ca873a52c74235683ede9b99504dd6a1864adb68a6427c286cb7cc"
+  },
+  "cow/abandoned": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      113,
+      300,
+      1146,
+      1054
+    ],
+    "source_opacity_128_bounds": [
+      116,
+      303,
+      1143,
+      1051
+    ],
+    "master_alpha_bounds": [
+      110,
+      250,
+      1143,
+      1004
+    ],
+    "source_sha256": "2af899eb124d11f6eaacb46c809006c44219fc79bbea818d63e24c9168fb205e",
+    "master_sha256": "35638b7d814929c20ec4189213d0a3eab30f33e2ab2843a68f0f67354c302d40"
+  },
+  "cow/dead": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      40,
+      304,
+      1194,
+      1001
+    ],
+    "source_opacity_128_bounds": [
+      42,
+      305,
+      1191,
+      998
+    ],
+    "master_alpha_bounds": [
+      106,
+      311,
+      1148,
+      942
+    ],
+    "source_sha256": "4f0a5b1b01d45c712cec4ec617602a4686c90f65c9636d96972fdb4ab3935c53",
+    "master_sha256": "fdeaf8e44381dad4aa6bbbdcba963ee882246956482929517e506533da6d651d"
+  },
+  "cow/welcome": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      157,
+      58,
+      1125,
+      1203
+    ],
+    "source_opacity_128_bounds": [
+      158,
+      61,
+      1124,
+      1200
+    ],
+    "master_alpha_bounds": [
+      185,
+      106,
+      1068,
+      1149
+    ],
+    "source_sha256": "b30778c35f7b1ee2be8995d5546b4ce6b65f9f4d12855b068343e13ba08d9374",
+    "master_sha256": "2b05c931298420f1bdd8bf01bde3afdfff6c74358fabf48cf269244921b624b9"
+  },
+  "cow/review": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      155,
+      87,
+      1084,
+      1176
+    ],
+    "source_opacity_128_bounds": [
+      156,
+      90,
+      1083,
+      1173
+    ],
+    "master_alpha_bounds": [
+      181,
+      106,
+      1072,
+      1149
+    ],
+    "source_sha256": "ebef57b27e9bcef97f1cd7597df8f0b2d3f4a2bc466cc526ac99361a35d59587",
+    "master_sha256": "a6d81b9e2acd05d1bcfb4cc330dc7d00bfbf452b3b6733707ecde8677d6f1ac0"
+  },
+  "cow/hurt": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      152,
+      76,
+      1113,
+      1170
+    ],
+    "source_opacity_128_bounds": [
+      153,
+      78,
+      1112,
+      1167
+    ],
+    "master_alpha_bounds": [
+      168,
+      106,
+      1085,
+      1147
+    ],
+    "source_sha256": "4a23deeb5b8ba6506362f67e47bce5707b183425a4eea148e0e4dec934a793f0",
+    "master_sha256": "283514988f127bd8c86414ea55aa540e028eb815d2a536d36fae89b79773f18a"
+  },
+  "cow/leech_defeated": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      166,
+      53,
+      1110,
+      1208
+    ],
+    "source_opacity_128_bounds": [
+      167,
+      55,
+      1109,
+      1205
+    ],
+    "master_alpha_bounds": [
+      200,
+      105,
+      1053,
+      1149
+    ],
+    "source_sha256": "4d0706f872348f4c2a20ed46e403b02762a1b63cbf59b481526a82d8b483ba57",
+    "master_sha256": "0755844a2e783c12b0c781215e26590f8bb535f04c0fc0c7232d84ccbc10c942"
+  },
+  "cow/winner": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      97,
+      55,
+      1155,
+      1201
+    ],
+    "source_opacity_128_bounds": [
+      98,
+      57,
+      1152,
+      1198
+    ],
+    "master_alpha_bounds": [
+      145,
+      106,
+      1109,
+      1149
+    ],
+    "source_sha256": "069266f91440ea2ba5ad6058cf02228added4dc1bd4dda6cdc4bf69659bced16",
+    "master_sha256": "42eb293088d48d52be321c9373e9648115de900c71c680bf0e76b695686d66a3"
+  }
+}

@@ -1,4 +1,4 @@
-// Builds the gallery from an AnkiQuest-Server checkout and an AnkiQuest-Art
+// Builds the gallery from an AnkiQuest-Server checkout and an Art
 // tree (a checkout, or the pinned release staged by src/art-release.ts):
 //   node src/build.ts <server-checkout> <art-checkout> <out-dir> [coverage.json]
 // Builds the art matrix from the pinned data alone (src/matrix.ts), or reads

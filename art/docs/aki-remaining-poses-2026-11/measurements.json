@@ -1,0 +1,29 @@
+{
+  "aki/hurt": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      74,
+      152,
+      1079,
+      1141
+    ],
+    "source_opacity_128_bounds": [
+      77,
+      154,
+      1078,
+      1140
+    ],
+    "master_alpha_bounds": [
+      124,
+      132,
+      1129,
+      1121
+    ],
+    "source_sha256": "97f291044307049b718615c27700fd4e1a82db9b48a3be0fe703a6ffca53e837",
+    "master_sha256": "3dbe306cd57abb34eb65f72737b2219dfb7082941ccd92e724e58395c9089e81"
+  }
+}
