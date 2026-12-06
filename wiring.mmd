@@ -1,7 +1,7 @@
 %% AnkiQuest wiring: how every AnkiQuest repository, upstream and package feeds the others.
 %% Generated from wiring.json (written by src/wiring.ts) by src/wiring-mermaid.ts in
 %% AnkiQuest/AnkiQuest.github.io; regenerated daily. Do not edit.
-%% Data of 2026-12-04 (wiring.json generated 2026-12-04T21:50:52.566Z).
+%% Data of 2026-12-05 (wiring.json generated 2026-12-05T13:45:49.524Z).
 %% Interactive page: https://ankiquest.github.io/wiring.html
 %% Arrows point the way code or data flows; one edge per pair of nodes, naming every kind of
 %% link between them ("watched + Cargo pin"), then the pinned commit or version and N behind,
@@ -17,11 +17,13 @@ flowchart LR
       ankimcp_ankidroid_mcp(["ankimcp/ankidroid-mcp"])
     end
     subgraph src_ankitects["ankitects"]
+      ankitects_anki_core_i18n(["ankitects/anki-core-i18n"])
+      ankitects_anki_desktop_ftl(["ankitects/anki-desktop-ftl"])
       ankitects_anki(["ankitects/anki"])
     end
     subgraph src_JSchoreels["JSchoreels"]
-      JSchoreels_fsrs_rs(["JSchoreels/fsrs-rs"])
       JSchoreels_anki(["JSchoreels/anki"])
+      JSchoreels_anki_core_i18n(["JSchoreels/anki-core-i18n"])
     end
     subgraph src_KamWithK["KamWithK"]
       KamWithK_AnkiconnectAndroid(["KamWithK/AnkiconnectAndroid"])
@@ -32,7 +34,6 @@ flowchart LR
     subgraph src_Pedrubik2000["Pedrubik2000"]
       Pedrubik2000_kuma3_anki_core(["Pedrubik2000/kuma3-anki-core"])
       Pedrubik2000_kuma3_anki_backend(["Pedrubik2000/kuma3-anki-backend"])
-      Pedrubik2000_kuma3_anki_app(["Pedrubik2000/kuma3-anki-app"])
     end
     subgraph src_sypianski["sypianski"]
       sypianski_garmanki(["sypianski/garmanki"])
@@ -85,29 +86,33 @@ flowchart LR
   AnkiQuest_Sync -->|"upstream merge: main merged by the sync job, e96e6a4"| ankidroid_mcp
   ankitects_anki -->|"sync job"| AnkiQuest_Sync
   AnkiQuest_Sync -->|"upstream merge: main merged by the sync job, f2016e0, 5 behind"| AnkiQuest_Anki
+  ankitects_anki_core_i18n -->|"sync job"| AnkiQuest_Sync
+  AnkiQuest_Sync -->|"upstream merge: main merged by the sync job, ba68c6e"| anki_core_i18n
+  ankitects_anki_desktop_ftl -->|"sync job"| AnkiQuest_Sync
+  AnkiQuest_Sync -->|"upstream merge: main merged by the sync job, 1ad6444"| anki_desktop_ftl
   KamWithK_AnkiconnectAndroid -->|"sync job"| AnkiQuest_Sync
   AnkiQuest_Sync -->|"upstream merge: master merged by the sync job, 93ee1a1"| AnkiconnectAndroid
   sypianski_garmanki -->|"sync job"| AnkiQuest_Sync
   AnkiQuest_Sync -->|"upstream merge: master merged by the sync job, d9f8521"| garmanki
   JSchoreels_anki -->|"sync job"| AnkiQuest_Sync
-  AnkiQuest_Sync -->|"watched: main merged by the sync job, bfc5b05, 852 behind"| AnkiQuest_Anki
-  JSchoreels_fsrs_rs -->|"sync job"| AnkiQuest_Sync
-  AnkiQuest_Sync -->|"watched + Cargo pin, 4d829b6"| AnkiQuest_Anki
+  AnkiQuest_Sync -->|"watched: main, ported by hand, unknown"| AnkiQuest_Anki
+  JSchoreels_anki_core_i18n -->|"sync job"| AnkiQuest_Sync
+  AnkiQuest_Sync -->|"watched: fsrs7-i18n merged by the sync job, 9e62ec7, 15 behind"| anki_core_i18n
   open_spaced_repetition_fsrs_rs -->|"sync job"| AnkiQuest_Sync
-  AnkiQuest_Sync -->|"watched: main, ported by hand, 9fb0392, 3 behind"| AnkiQuest_Anki
-  Pedrubik2000_kuma3_anki_app -->|"sync job"| AnkiQuest_Sync
-  AnkiQuest_Sync -->|"watched: rwkv, ported by hand, 617683a, 37 behind"| AnkiQuest_Android
+  AnkiQuest_Sync -->|"watched + Cargo pin, e5d5a43"| AnkiQuest_Anki
   Pedrubik2000_kuma3_anki_backend -->|"sync job"| AnkiQuest_Sync
   AnkiQuest_Sync -->|"watched: rwkv merged by the sync job, 721a3f9, 1 behind"| Anki_Android_Backend
   Pedrubik2000_kuma3_anki_core -->|"sync job"| AnkiQuest_Sync
-  AnkiQuest_Sync -->|"watched: rwkv merged by the sync job, bfc5b05, 1154 behind"| AnkiQuest_Anki
-  AnkiQuest_Anki -->|"submodule + Cargo pin, d9b9adf, 6 behind"| Anki_Android_Backend
+  AnkiQuest_Sync -->|"watched: rwkv, ported by hand, unknown"| AnkiQuest_Anki
+  AnkiQuest_Anki -->|"submodule + Cargo pin, d9b9adf, 9 behind"| Anki_Android_Backend
   Hosting -->|"submodule"| float3_nixos
-  other_upstream_dependencies -->|"submodule (4) + Cargo pin (2), submodule 4992570, 132 behind; submodule 8a58eb9, 30 behind; submodule 57f2b6d; submodule 0c95589; Cargo pin 2c7c081; Cargo pin bb930b8, 108 behind"| AnkiQuest_Anki
+  ankitects_anki_core_i18n -->|"submodule: ftl/core-repo, 4992570, 132 behind"| AnkiQuest_Anki
+  ankitects_anki_desktop_ftl -->|"submodule: ftl/qt-repo, 8a58eb9, 30 behind"| AnkiQuest_Anki
+  other_upstream_dependencies -->|"submodule (2) + Cargo pin (2), submodule 57f2b6d; submodule 0c95589; Cargo pin 2c7c081; Cargo pin bb930b8, 108 behind"| AnkiQuest_Anki
   AnkiQuest_Art -->|"art release pin: art-22, art-22"| AnkiQuest_Android
-  AnkiQuest_Art -->|"art release pin: art-22, art-22"| AnkiQuest_Desktop
+  AnkiQuest_Art -->|"art release pin: art-23, art-23"| AnkiQuest_Desktop
   AnkiQuest_Art -->|"art release pin: art-22, art-22"| AnkiQuest_Server
-  AnkiQuest_Art -->|"art release pin: art-22, art-22"| AnkiQuest_github_io
+  AnkiQuest_Art -->|"art release pin: art-23, art-23"| AnkiQuest_github_io
   release_ankiquest_rules -.->|"rules release: planned"| AnkiQuest_Desktop
   maven_org_ankiquest -->|"Maven: ankiquest-android-backend-testing, ankiquest-backend-android, ankiquest-backend-core, 0.1.77-anki26.09.4-ankiquest.8, out of date, latest 0.1.77-anki26.09.4-ankiquest.7"| AnkiQuest_Android
   Anki_Android_Backend -->|"publishes: ankiquest-backend-android, ankiquest-android-backend-testing, ankiquest-backend-core, 0.1.77-anki26.09.4-ankiquest.9, out of date, latest 0.1.77-anki26.09.4-ankiquest.7"| maven_org_ankiquest
@@ -119,9 +124,9 @@ flowchart LR
   AnkiQuest_Server -->|"runtime: HTTPS API"| AnkiQuest_Android
   AnkiQuest_Server -->|"runtime: HTTPS API"| AnkiQuest_Desktop
   AnkiQuest_Server -.->|"runtime: HTTPS API"| module_AnkiQuest_Lite
-  linkStyle 1,5,9,15,19,21,23,25,26,28,34,35 stroke:#ea580c,stroke-width:3px
+  linkStyle 1,5,9,21,25,28,30,31,32,38,39 stroke:#ea580c,stroke-width:3px
   classDef behind stroke:#ea580c,stroke-width:3px
-  class AnkiQuest_Android,AnkiQuest_Anki,Anki_Android_Backend,maven_org_ankiquest behind
+  class AnkiQuest_Android,AnkiQuest_Anki,Anki_Android_Backend,anki_core_i18n,maven_org_ankiquest behind
   classDef planned stroke-dasharray:6 4
   class module_AnkiQuest_Lite planned
   classDef private stroke-dasharray:2 3
@@ -194,8 +199,8 @@ flowchart LR
 %%   agents | AnkiQuest/AnkiQuest-Agents -> AnkiQuest/AnkiQuest-Sync | AGENTS.md | matches
 %%   checkout | AnkiQuest/AnkiQuest-Server -> AnkiQuest/AnkiQuest.github.io | checked out by pages.yml | -
 %%   agents | AnkiQuest/AnkiQuest-Agents -> AnkiQuest/Anki-Android-Backend | AGENTS.md | matches
-%%   agents | AnkiQuest/AnkiQuest-Agents -> AnkiQuest/anki-core-i18n | AGENTS.md | differs, out of date
-%%   agents | AnkiQuest/AnkiQuest-Agents -> AnkiQuest/anki-desktop-ftl | AGENTS.md | differs, out of date
+%%   agents | AnkiQuest/AnkiQuest-Agents -> AnkiQuest/anki-core-i18n | AGENTS.md | matches
+%%   agents | AnkiQuest/AnkiQuest-Agents -> AnkiQuest/anki-desktop-ftl | AGENTS.md | matches
 %%   agents | AnkiQuest/AnkiQuest-Agents -> AnkiQuest/AnkiconnectAndroid | AGENTS.md | matches
 %%   agents | AnkiQuest/AnkiQuest-Agents -> AnkiQuest/ankidroid-mcp | AGENTS.md | differs, out of date
 %%   agents | AnkiQuest/AnkiQuest-Agents -> AnkiQuest/AnkiQuest-Agents | AGENTS.md | matches
