@@ -4,7 +4,7 @@
 // It reads each repository's default branch with git (see wiring-git.ts):
 // submodules, flake inputs, Cargo and Gradle dependencies, published
 // artifacts, workflows used from other repositories, pinned AnkiQuest-Server
-// commits, AGENTS.md against AnkiQuest-Agents, forks against their
+// commits, AGENTS.md against Agents, forks against their
 // upstreams (AnkiQuest-Sync's forks.json) and watched sources (watched.json).
 // What it cannot read is marked unknown and listed in `notes`.
 
@@ -43,7 +43,7 @@ import { central, openPulls, repoInfo } from "./wiring-web.ts";
 /** The organisation every AnkiQuest repository lives in. */
 const ORG = "AnkiQuest";
 
-const AGENTS = `${ORG}/AnkiQuest-Agents`;
+const AGENTS = `${ORG}/Agents`;
 const SYNC = `${ORG}/AnkiQuest-Sync`;
 const SERVER = `${ORG}/AnkiQuest-Server`;
 const ANDROID = `${ORG}/AnkiQuest-Android`;
@@ -296,7 +296,7 @@ class Collector {
     this.edges.push(edge);
   }
 
-  /** The repository nodes: AnkiQuest-Agents' table and the extra repositories. */
+  /** The repository nodes: Agents' table and the extra repositories. */
   private async repos(): Promise<void> {
     const shared = this.clones.read(AGENTS, "shared.md");
     if (shared === undefined) {
@@ -766,7 +766,7 @@ class Collector {
     return undefined;
   }
 
-  /** Each repository's AGENTS.md against the one AnkiQuest-Sync generates from AnkiQuest-Agents. */
+  /** Each repository's AGENTS.md against the one AnkiQuest-Sync generates from Agents. */
   private async agents(): Promise<void> {
     const shared = this.clones.read(AGENTS, "shared.md") ?? "";
     const targets = agentsTargets(this.clones.read(SYNC, ".github/workflows/agents.yml") ?? "");
@@ -791,7 +791,7 @@ class Collector {
       const pull = (await openPulls(row.repo, `${ORG}:agents-sync`))?.[0];
       const problems = [
         listed ? undefined : "not in AnkiQuest-Sync's TARGETS",
-        entry === undefined ? "no AGENTS.md" : entry.mode === SYMLINK ? "AGENTS.md is a symlink" : actual === expected ? undefined : "differs from AnkiQuest-Agents",
+        entry === undefined ? "no AGENTS.md" : entry.mode === SYMLINK ? "AGENTS.md is a symlink" : actual === expected ? undefined : "differs from Agents",
         pull ? `open: ${pull.url}` : undefined,
       ].filter(Boolean);
       const current = listed && actual === expected;
