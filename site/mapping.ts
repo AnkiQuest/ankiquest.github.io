@@ -1,9 +1,9 @@
 // The mapping page: every slot (pose, launcher icon, moment picture) by
 // every companion, showing the picture mapped to it, the fallback it shows
 // or "missing". A click on a cell opens a picker of every picture in
-// AnkiQuest-Art. Changes stay in the page, are kept as a draft in this
+// Art. Changes stay in the page, are kept as a draft in this
 // browser, are listed against manifest.json, and export as JSON in the
-// shape of manifest.json's masters for an agent to apply to AnkiQuest-Art.
+// shape of manifest.json's masters for an agent to apply to Art.
 // build.ts strips the types into mapping.js. The helpers above main() are
 // pure, so the tests import this file in Node.
 
@@ -39,7 +39,7 @@ export interface Export {
 
 /** Where an exported mapping says what to do with it. */
 const ABOUT =
-  "A companion mapping from the AnkiQuest gallery's mapping page. masters replaces manifest.json's masters in AnkiQuest-Art and missing its missing list. An entry with from copies that archive picture to file (a new master); every other file is already in Art. framing is given where Art records it. art is the Art commit the mapping was made on.";
+  "A companion mapping from the AnkiQuest gallery's mapping page. masters replaces manifest.json's masters in Art and missing its missing list. An entry with from copies that archive picture to file (a new master); every other file is already in Art. framing is given where Art records it. art is the Art commit the mapping was made on.";
 
 /** The issue that tracks missing core poses. */
 const MISSING_ISSUE = "https://github.com/AnkiQuest/AnkiQuest-Server/issues/57";
@@ -189,7 +189,7 @@ export function exportMapping(data: MappingData, current: Mapping): Export {
       }
       const picture = data.pictures.find((entry) => entry.path === choice.file);
       if (picture === undefined) {
-        throw new Error(`${choice.file} is not in AnkiQuest-Art`);
+        throw new Error(`${choice.file} is not in Art`);
       }
       const archived = picture.path.startsWith(ARCHIVE);
       masters.push({
@@ -243,7 +243,7 @@ export function importMapping(data: MappingData, text: string): { mapping: Mappi
       }
       const file = entry.from ?? entry.file;
       if (!data.pictures.some((picture) => picture.path === file)) {
-        problems.push(`${id}: ${file} is not in AnkiQuest-Art; kept as manifest.json maps it`);
+        problems.push(`${id}: ${file} is not in Art; kept as manifest.json maps it`);
         mapping.set(id, base.get(id) ?? { state: "missing" });
         continue;
       }
@@ -379,7 +379,7 @@ async function main(): Promise<void> {
     const draft = readDraft(base, load());
     if (draft !== null) {
       current = draft.mapping;
-      const older = draft.art !== null && draft.art !== data.art ? " It was made on another AnkiQuest-Art commit; check it against the grid." : "";
+      const older = draft.art !== null && draft.art !== data.art ? " It was made on another Art commit; check it against the grid." : "";
       status.textContent = `Your draft from this browser is loaded.${older}`;
     }
   } catch {
@@ -674,7 +674,7 @@ ${warnings.map((text) => `<p class="warn">! ${esc(text)} You can still use it.</
     input.value = "";
   });
 
-  $("#summary").textContent = `${data.slots.length} slots, ${data.companions.length} companions, ${data.pictures.length} pictures in AnkiQuest-Art${data.art === null ? "" : ` at ${data.art.slice(0, 7)}`}.`;
+  $("#summary").textContent = `${data.slots.length} slots, ${data.companions.length} companions, ${data.pictures.length} pictures in Art${data.art === null ? "" : ` at ${data.art.slice(0, 7)}`}.`;
   render();
 }
 

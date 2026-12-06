@@ -1,0 +1,488 @@
+{
+  "ankilope/achievement": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      122,
+      67,
+      1124,
+      1192
+    ],
+    "source_opacity_128_bounds": [
+      123,
+      70,
+      1123,
+      1190
+    ],
+    "master_alpha_bounds": [
+      162,
+      105,
+      1092,
+      1149
+    ],
+    "source_sha256": "a8e292292dc3cedf37a07e0015d6ce82b366ea7f7b43d8af32b0597621a14abf",
+    "master_sha256": "d44bb4d9ec62ae7169299e6943038a156f69fe26d5bdc2f384f6448dc7ce69bc"
+  },
+  "ankilope/at_risk": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      110,
+      109,
+      1181,
+      1154
+    ],
+    "source_opacity_128_bounds": [
+      112,
+      110,
+      1179,
+      1151
+    ],
+    "master_alpha_bounds": [
+      106,
+      117,
+      1149,
+      1136
+    ],
+    "source_sha256": "4768785e24957cfe178c5c9726dbb5fefc721eaf2215e7e954deb10141b33ff7",
+    "master_sha256": "d9edb52a72fc06bee284f9e5dd5faef012bd464dfd3692dd334f6101501a6145"
+  },
+  "ankilope/comeback": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      171,
+      80,
+      1124,
+      1190
+    ],
+    "source_opacity_128_bounds": [
+      172,
+      82,
+      1122,
+      1187
+    ],
+    "master_alpha_bounds": [
+      179,
+      106,
+      1074,
+      1148
+    ],
+    "source_sha256": "e53d11763a3351f0a5434125283e392c27227dd77fc0339064900dc2d267f9b4",
+    "master_sha256": "eb403826ced3a94ef654ec002316c2fee6dd7011e7944c3ba3272dbcca53b6c9"
+  },
+  "ankilope/goal": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      151,
+      29,
+      1080,
+      1227
+    ],
+    "source_opacity_128_bounds": [
+      152,
+      31,
+      1079,
+      1225
+    ],
+    "master_alpha_bounds": [
+      222,
+      106,
+      1032,
+      1149
+    ],
+    "source_sha256": "40877dffdb85398f6dda30081e3c1db658d7366651b4e60603d3286c244ae99c",
+    "master_sha256": "95ca6febdc72309bb0b69222e131244147057a54104a7a1cc21e321fb72bdf43"
+  },
+  "ankilope/level_up": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      94,
+      52,
+      1116,
+      1202
+    ],
+    "source_opacity_128_bounds": [
+      97,
+      55,
+      1115,
+      1199
+    ],
+    "master_alpha_bounds": [
+      164,
+      105,
+      1091,
+      1149
+    ],
+    "source_sha256": "54464ac4759123df5ce509a3e1a7208cddc9e0f5511b7d1dd0362bef2b5dd42a",
+    "master_sha256": "be4c63b559366d8202ba695cc30d3d9d098e2ac5d36041ad128329cadd4cbc57"
+  },
+  "ankilope/minimum": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      210,
+      70,
+      1121,
+      1169
+    ],
+    "source_opacity_128_bounds": [
+      211,
+      73,
+      1118,
+      1166
+    ],
+    "master_alpha_bounds": [
+      194,
+      105,
+      1058,
+      1149
+    ],
+    "source_sha256": "b0d530cc3701fd93142eaca1659ccab923657d3615bbbfe49bc0cac737fdbd53",
+    "master_sha256": "567fc5b81466b389001ee50efdbd0ba0d32d2a3512ec2c75211477052d1c976b"
+  },
+  "ankilope/frozen_2": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      127,
+      33,
+      1153,
+      1222
+    ],
+    "source_opacity_128_bounds": [
+      128,
+      35,
+      1150,
+      1221
+    ],
+    "master_alpha_bounds": [
+      176,
+      105,
+      1077,
+      1149
+    ],
+    "source_sha256": "3f33a09777336094c46930ebf5faa0da2b775ceb4f04d11339564ce5b2928659",
+    "master_sha256": "40c9f66f841af6bd5e7e146991edbd224b694f6dfb91d85ba9e86234e0e7ded8"
+  },
+  "ankilope/frozen_3": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      191,
+      17,
+      1109,
+      1219
+    ],
+    "source_opacity_128_bounds": [
+      192,
+      19,
+      1107,
+      1213
+    ],
+    "master_alpha_bounds": [
+      228,
+      106,
+      1025,
+      1149
+    ],
+    "source_sha256": "7b5bde9201925b4ecaca0904c2de0185b6f300c2015b591ac5dbde3f81f4a914",
+    "master_sha256": "1e5169f355e022d940ce000ecf62a7b0b55894f37119f99263fc1bb4cacae6fc"
+  },
+  "ankilope/streak_hot": {
+    "variant": "c",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      148,
+      43,
+      1109,
+      1219
+    ],
+    "source_opacity_128_bounds": [
+      149,
+      46,
+      1107,
+      1216
+    ],
+    "master_alpha_bounds": [
+      200,
+      105,
+      1053,
+      1149
+    ],
+    "source_sha256": "8b4c7ee1947447b4fe7944df8e3aca7f8ed3ecac2b011ee32bfe0a46641ce01b",
+    "master_sha256": "5c02cd5d560e4d74c59b4fd86d9a518c473c7bb4aa260c25cc435886825708a1"
+  },
+  "ankilope/streak_blazing": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      97,
+      74,
+      1171,
+      1196
+    ],
+    "source_opacity_128_bounds": [
+      98,
+      77,
+      1168,
+      1193
+    ],
+    "master_alpha_bounds": [
+      127,
+      107,
+      1126,
+      1147
+    ],
+    "source_sha256": "6c398c8971be50b0331237cccf68e08acc6060bc919b373d159adad577cf28e4",
+    "master_sha256": "f0b576532f371181a575527145ed72e807da73f38fc76dfff4a04290daf73009"
+  },
+  "ankilope/streak_legend": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      25,
+      13,
+      1224,
+      1222
+    ],
+    "source_opacity_128_bounds": [
+      26,
+      22,
+      1222,
+      1217
+    ],
+    "master_alpha_bounds": [
+      109,
+      105,
+      1143,
+      1149
+    ],
+    "source_sha256": "a8b552877b4aa3f8b12635640e09a1708e1e8691ecfa5d22f0136ab1ab11288f",
+    "master_sha256": "b6eadbcd1290278adb29446746af234ae01cb42a507472eac4a9e013f3db5b13"
+  },
+  "ankilope/streak_milestone": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      76,
+      68,
+      1157,
+      1197
+    ],
+    "source_opacity_128_bounds": [
+      78,
+      71,
+      1155,
+      1195
+    ],
+    "master_alpha_bounds": [
+      127,
+      105,
+      1127,
+      1149
+    ],
+    "source_sha256": "04c9a9044e505a0d53d4089659acc59b87de66cc4c3d0f912e461f0d55aa6c88",
+    "master_sha256": "9276b60532fc2196e663a2b0f898e2e634afdaa16a2f8ff8fc8da25326fe660a"
+  },
+  "ankilope/abandoned": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      43,
+      138,
+      1211,
+      1124
+    ],
+    "source_opacity_128_bounds": [
+      46,
+      139,
+      1209,
+      1123
+    ],
+    "master_alpha_bounds": [
+      105,
+      186,
+      1149,
+      1067
+    ],
+    "source_sha256": "d7e9ad63bf5fda0721b7cb124a8abc4da4bc58ca7bd42cf31dade6860605ee29",
+    "master_sha256": "f407db9259d7dbbd7bf63c1cfe31cfa4974b8b2c31c4efdb06d7717062e303b4"
+  },
+  "ankilope/dead": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      17,
+      167,
+      1223,
+      1056
+    ],
+    "source_opacity_128_bounds": [
+      19,
+      168,
+      1221,
+      1055
+    ],
+    "master_alpha_bounds": [
+      105,
+      242,
+      1149,
+      1012
+    ],
+    "source_sha256": "a34bcb110ea8a226e36abbc6841d146381562ad89b77e1a6a31a66e1e3664ff6",
+    "master_sha256": "78531628e1db015078e9a967896da0e78f7502171e58852a264df6d2ea73347d"
+  },
+  "ankilope/review": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      192,
+      25,
+      1097,
+      1226
+    ],
+    "source_opacity_128_bounds": [
+      193,
+      28,
+      1095,
+      1224
+    ],
+    "master_alpha_bounds": [
+      233,
+      106,
+      1020,
+      1149
+    ],
+    "source_sha256": "47bdff660b090396f99f99fc5a180c7f07ebab2b3a1ceb7ec1c3232cfeb1a9c3",
+    "master_sha256": "e60ca2ea11f8ab2b81d2c01b227d2602191286572e0d159aa043b8daf6ce79d7"
+  },
+  "ankilope/hurt": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      161,
+      71,
+      1092,
+      1185
+    ],
+    "source_opacity_128_bounds": [
+      162,
+      73,
+      1091,
+      1183
+    ],
+    "master_alpha_bounds": [
+      191,
+      106,
+      1063,
+      1149
+    ],
+    "source_sha256": "ed70f6f0ac120b27c164198d58c0be30c6bc52721e1ae75b5e849b392358f17c",
+    "master_sha256": "4c78bb95e0b2e740cf04bfa6db4dc72389eaf930e61587fd4db22ad52e1d1b7a"
+  },
+  "ankilope/leech_defeated": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      226,
+      30,
+      1051,
+      1225
+    ],
+    "source_opacity_128_bounds": [
+      228,
+      31,
+      1049,
+      1222
+    ],
+    "master_alpha_bounds": [
+      266,
+      105,
+      987,
+      1149
+    ],
+    "source_sha256": "b8f00edc6dbb3b0e53ed25e613781a9fd8897843953dbcea17bfcdd614cd2358",
+    "master_sha256": "5ce4951ba3f872af3d8e482371cb87db9262026891101801488bd16b33f7ba42"
+  },
+  "ankilope/winner": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      188,
+      53,
+      1088,
+      1209
+    ],
+    "source_opacity_128_bounds": [
+      189,
+      55,
+      1086,
+      1206
+    ],
+    "master_alpha_bounds": [
+      220,
+      106,
+      1033,
+      1148
+    ],
+    "source_sha256": "5be37de3e59d1cca3ce1c6639b8a7892e7a35c408e4d83a0133528f1dfb4638b",
+    "master_sha256": "7dfcacd527fb0686678f172f1b35f830b7388cdb9d5b271d4b0648be7a5b10ca"
+  }
+}

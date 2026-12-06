@@ -1,0 +1,2651 @@
+{
+  "_about": "Every master in this repository: one entry per companion and pose; several poses may name the same file. A picture is outside archive/ only if something uses it: a pose, a launcher icon or an exported moment picture. kind is core or extension for poses in poses.json, picture for other per-companion art (moment, notification and icon pictures). origin is shigeyuki for a file of Shigeyuki's Anki-tan asset pack v1.0, unchanged (pack is its path in the pack), derivative for art AnkiQuest made from his Anki-tan, ankiquest for AnkiQuest's own companions; author is who to credit. framing is full_body, bust (head and shoulders or waist up) or headshot (the head only); face and the launcher icons are headshots and every other master is full_body (AGENTS.md, Companion art), checked with use by tools/art-check. shared lists pictures of more than one companion. missing lists the core poses a companion has no master for yet, tracked in AnkiQuest-Server#57; extensions without a master show their fallback and are not listed. archive lists what archive/ holds, which is never exported: retired pictures one by one, with the master that replaced them and, where known, the source commit and path they came from, and the rest of Shigeyuki's pack by folder.",
+  "masters": [
+    {
+      "companion": "aki",
+      "pose": "abandoned",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "aki/abandoned.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "achievement",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "aki/achievement.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "asleep",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "aki/asleep.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "at_risk",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "aki/at_risk.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "backlog",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "aki/backlog.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "challenge",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "aki/challenge.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "challenge_lost",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "aki/challenge_lost.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "challenge_won",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "aki/challenge_won.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "comeback",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "aki/comeback.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "dead",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "aki/dead.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "deck_conquered",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "aki/deck_conquered.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "face",
+      "kind": "core",
+      "framing": "headshot",
+      "file": "aki/face.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "freeze",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "aki/freeze.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "freeze_used",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "aki/frozen.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "frozen",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "aki/frozen.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "goal",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "aki/goal.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "happy",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "aki/happy.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "hopeful",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "aki/hopeful.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "hurt",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "aki/hurt.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "icon_frozen",
+      "kind": "picture",
+      "framing": "headshot",
+      "file": "aki/icon_frozen.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "icon_happy",
+      "kind": "picture",
+      "framing": "headshot",
+      "file": "aki/icon_happy.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "icon_sleepy",
+      "kind": "picture",
+      "framing": "headshot",
+      "file": "aki/icon_sleepy.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "icon_worried",
+      "kind": "picture",
+      "framing": "headshot",
+      "file": "aki/icon_worried.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "leech_defeated",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "aki/leech_defeated.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "level_up",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "aki/level_up.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "minimum",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "aki/minimum.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "neglected",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "aki/neglected.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "nudge",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "aki/nudge.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "place_1",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "aki/place_1.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "place_2",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "aki/place_2.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "place_3",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "aki/place_3.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "review",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "aki/review.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "sad",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "aki/sad.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "streak",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "aki/streak.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "streak_blazing",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "aki/streak_blazing.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "streak_hot",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "aki/streak_hot.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "streak_legend",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "aki/streak_legend.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "streak_milestone",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "aki/streak_milestone.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "welcome",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "aki/welcome.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "winner",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "aki/winner.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "achievement",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "anki-tan/achievement.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "at_risk",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "anki-tan/at_risk.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "backlog",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "anki-tan/backlog.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "challenge",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "anki-tan/challenge.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "challenge_lost",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "anki-tan/challenge_lost.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "challenge_won",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "anki-tan/challenge_won.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "comeback",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "anki-tan/comeback.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "goal",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "anki-tan/goal.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "level_up",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "anki-tan/level_up.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "minimum",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "anki-tan/minimum.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "nudge",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "anki-tan/nudge.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "place_1",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "anki-tan/place_1.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "place_2",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "anki-tan/place_2.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "place_3",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "anki-tan/place_3.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "streak_legend",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/streak_legend.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "streak_milestone",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/streak_milestone.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "dead",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/dead.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "review",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/review.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "hurt",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/hurt.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "leech_defeated",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/leech_defeated.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "winner",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/winner.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "abandoned",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/abandoned.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "AnkiQuest, after Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "asleep",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "anki-tan/asleep.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "AnkiQuest, after Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "deck_conquered",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "anki-tan/deck_conquered.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "AnkiQuest, after Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "face",
+      "kind": "core",
+      "framing": "headshot",
+      "file": "anki-tan/chibi/face.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "shigeyuki",
+      "author": "Shigeyuki",
+      "pack": "emoji/Ankitan_00_smile.png"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "freeze",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "anki-tan/freeze.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "AnkiQuest, after Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "freeze_used",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "anki-tan/frozen.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "AnkiQuest, after Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "frozen",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "anki-tan/frozen.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "AnkiQuest, after Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "frozen_2",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/frozen_2.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "AnkiQuest, after Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "frozen_3",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/frozen_3.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "AnkiQuest, after Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "happy",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "anki-tan/happy.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "AnkiQuest, after Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "hopeful",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "anki-tan/hopeful.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "shigeyuki",
+      "author": "Shigeyuki",
+      "pack": "sticker/ankitan_lets_study.png"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "icon_frozen",
+      "kind": "picture",
+      "framing": "headshot",
+      "file": "anki-tan/icon_frozen.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "AnkiQuest, after Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "icon_happy",
+      "kind": "picture",
+      "framing": "headshot",
+      "file": "anki-tan/icon_happy.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "shigeyuki",
+      "author": "Shigeyuki",
+      "pack": "emoji/Ankitan_09_fire_eyes.png"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "icon_sleepy",
+      "kind": "picture",
+      "framing": "headshot",
+      "file": "anki-tan/icon_sleepy.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "shigeyuki",
+      "author": "Shigeyuki",
+      "pack": "emoji/Ankitan_35_sleeping.png"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "icon_worried",
+      "kind": "picture",
+      "framing": "headshot",
+      "file": "anki-tan/icon_worried.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "shigeyuki",
+      "author": "Shigeyuki",
+      "pack": "emoji/Ankitan_02_cry.png"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "neglected",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "anki-tan/neglected.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "AnkiQuest, after Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "sad",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "anki-tan/sad.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "AnkiQuest, after Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "streak",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "anki-tan/streak.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "AnkiQuest, after Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "streak_blazing",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/streak_blazing.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "AnkiQuest, after Shigeyuki"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "streak_hot",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/streak_hot.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "AnkiQuest, after Shigeyuki"
+    },
+    {
+      "companion": "anki_tan_chibi",
+      "pose": "asleep",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "anki-tan/chibi/asleep.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "shigeyuki",
+      "author": "Shigeyuki",
+      "pack": "sprite/idle/anki-tan_idle_0013.png"
+    },
+    {
+      "companion": "anki_tan_chibi",
+      "pose": "dead",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/chibi/asleep.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "shigeyuki",
+      "author": "Shigeyuki",
+      "pack": "sprite/idle/anki-tan_idle_0013.png"
+    },
+    {
+      "companion": "anki_tan_chibi",
+      "pose": "face",
+      "kind": "core",
+      "framing": "headshot",
+      "file": "anki-tan/chibi/face.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "shigeyuki",
+      "author": "Shigeyuki",
+      "pack": "emoji/Ankitan_00_smile.png"
+    },
+    {
+      "companion": "anki_tan_chibi",
+      "pose": "frozen",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "anki-tan/chibi/frozen.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "AnkiQuest, after Shigeyuki"
+    },
+    {
+      "companion": "anki_tan_chibi",
+      "pose": "happy",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "anki-tan/chibi/happy.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "shigeyuki",
+      "author": "Shigeyuki",
+      "pack": "sprite/hello/anki-tan-hello_0006.png"
+    },
+    {
+      "companion": "anki_tan_chibi",
+      "pose": "hopeful",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "anki-tan/chibi/asleep.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "shigeyuki",
+      "author": "Shigeyuki",
+      "pack": "sprite/idle/anki-tan_idle_0013.png"
+    },
+    {
+      "companion": "anki_tan_chibi",
+      "pose": "hurt",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/chibi/asleep.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "shigeyuki",
+      "author": "Shigeyuki",
+      "pack": "sprite/idle/anki-tan_idle_0013.png"
+    },
+    {
+      "companion": "anki_tan_chibi",
+      "pose": "neglected",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "anki-tan/chibi/asleep.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "shigeyuki",
+      "author": "Shigeyuki",
+      "pack": "sprite/idle/anki-tan_idle_0013.png"
+    },
+    {
+      "companion": "anki_tan_chibi",
+      "pose": "sad",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "anki-tan/chibi/asleep.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "shigeyuki",
+      "author": "Shigeyuki",
+      "pack": "sprite/idle/anki-tan_idle_0013.png"
+    },
+    {
+      "companion": "anki_tan_chibi",
+      "pose": "streak",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "anki-tan/chibi/asleep.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "shigeyuki",
+      "author": "Shigeyuki",
+      "pack": "sprite/idle/anki-tan_idle_0013.png"
+    },
+    {
+      "companion": "anki_tan_chibi",
+      "pose": "streak_legend",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/chibi/asleep.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "shigeyuki",
+      "author": "Shigeyuki",
+      "pack": "sprite/idle/anki-tan_idle_0013.png"
+    },
+    {
+      "companion": "anki_tan_chibi",
+      "pose": "streak_milestone",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/chibi/asleep.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "shigeyuki",
+      "author": "Shigeyuki",
+      "pack": "sprite/idle/anki-tan_idle_0013.png"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "achievement",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "ankilope/achievement.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "at_risk",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "ankilope/at_risk.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "comeback",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "ankilope/comeback.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "goal",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "ankilope/goal.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "level_up",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "ankilope/level_up.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "minimum",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "ankilope/minimum.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "frozen_2",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "ankilope/frozen_2.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "frozen_3",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "ankilope/frozen_3.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "streak_hot",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "ankilope/streak_hot.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "streak_blazing",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "ankilope/streak_blazing.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "streak_legend",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "ankilope/streak_legend.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "streak_milestone",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "ankilope/streak_milestone.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "abandoned",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "ankilope/abandoned.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "dead",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "ankilope/dead.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "review",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "ankilope/review.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "hurt",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "ankilope/hurt.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "leech_defeated",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "ankilope/leech_defeated.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "winner",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "ankilope/winner.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "asleep",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "ankilope/asleep.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "backlog",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "ankilope/backlog.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "challenge",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "ankilope/challenge.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "challenge_lost",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "ankilope/challenge_lost.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "challenge_won",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "ankilope/challenge_won.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "deck_conquered",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "ankilope/deck_conquered.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "face",
+      "kind": "core",
+      "framing": "headshot",
+      "file": "ankilope/face.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "freeze",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "ankilope/freeze.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "freeze_used",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "ankilope/frozen.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "frozen",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "ankilope/frozen.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "happy",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "ankilope/happy.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "hopeful",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "ankilope/hopeful.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "icon_frozen",
+      "kind": "picture",
+      "framing": "headshot",
+      "file": "ankilope/icon_frozen.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "neglected",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "ankilope/neglected.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "nudge",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "ankilope/nudge.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "place_1",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "ankilope/place_1.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "place_2",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "ankilope/place_2.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "place_3",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "ankilope/place_3.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "sad",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "ankilope/sad.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "streak",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "ankilope/streak.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "study",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "ankilope/study.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "welcome",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "ankilope/welcome.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "icon_happy",
+      "kind": "picture",
+      "framing": "headshot",
+      "file": "ankilope/icon_happy.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "icon_sleepy",
+      "kind": "picture",
+      "framing": "headshot",
+      "file": "ankilope/icon_sleepy.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "ankilope",
+      "pose": "icon_worried",
+      "kind": "picture",
+      "framing": "headshot",
+      "file": "ankilope/icon_worried.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "achievement",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "bluma/achievement.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "at_risk",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "bluma/at_risk.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "backlog",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "bluma/backlog.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "challenge",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "bluma/challenge.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "challenge_lost",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "bluma/challenge_lost.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "challenge_won",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "bluma/challenge_won.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "comeback",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "bluma/comeback.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "goal",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "bluma/goal.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "level_up",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "bluma/level_up.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "minimum",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "bluma/minimum.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "nudge",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "bluma/nudge.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "place_1",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "bluma/place_1.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "place_2",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "bluma/place_2.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "place_3",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "bluma/place_3.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "frozen_2",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "bluma/frozen_2.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "frozen_3",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "bluma/frozen_3.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "streak_hot",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "bluma/streak_hot.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "streak_blazing",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "bluma/streak_blazing.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "streak_legend",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "bluma/streak_legend.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "streak_milestone",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "bluma/streak_milestone.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "abandoned",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "bluma/abandoned.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "dead",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "bluma/dead.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "welcome",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "bluma/welcome.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "review",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "bluma/review.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "hurt",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "bluma/hurt.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "leech_defeated",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "bluma/leech_defeated.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "winner",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "bluma/winner.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "asleep",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "bluma/asleep.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "deck_conquered",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "bluma/deck_conquered.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "face",
+      "kind": "core",
+      "framing": "headshot",
+      "file": "bluma/face.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "freeze",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "bluma/freeze.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "freeze_used",
+      "kind": "picture",
+      "framing": "full_body",
+      "file": "bluma/frozen.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "frozen",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "bluma/frozen.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "happy",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "bluma/happy.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "hopeful",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "bluma/hopeful.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "icon_frozen",
+      "kind": "picture",
+      "framing": "headshot",
+      "file": "bluma/icon_frozen.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "neglected",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "bluma/neglected.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "sad",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "bluma/sad.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "streak",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "bluma/streak.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "icon_happy",
+      "kind": "picture",
+      "framing": "headshot",
+      "file": "bluma/icon_happy.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "icon_sleepy",
+      "kind": "picture",
+      "framing": "headshot",
+      "file": "bluma/icon_sleepy.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "bluma",
+      "pose": "icon_worried",
+      "kind": "picture",
+      "framing": "headshot",
+      "file": "bluma/icon_worried.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "frozen_2",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "aki/frozen_2.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "aki",
+      "pose": "frozen_3",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "aki/frozen_3.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "anki_tan",
+      "pose": "welcome",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/hopeful.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "shigeyuki",
+      "author": "Shigeyuki",
+      "pack": "sticker/ankitan_lets_study.png"
+    }
+  ],
+  "shared": [
+    {
+      "name": "friends",
+      "shows": [
+        "aki",
+        "ankilope"
+      ],
+      "framing": "full_body",
+      "file": "duo/friends.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    }
+  ],
+  "missing": [
+    {
+      "companion": "quest_chan",
+      "pose": "face",
+      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
+    },
+    {
+      "companion": "quest_chan",
+      "pose": "asleep",
+      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
+    },
+    {
+      "companion": "quest_chan",
+      "pose": "happy",
+      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
+    },
+    {
+      "companion": "quest_chan",
+      "pose": "streak",
+      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
+    },
+    {
+      "companion": "quest_chan",
+      "pose": "sad",
+      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
+    },
+    {
+      "companion": "quest_chan",
+      "pose": "hopeful",
+      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
+    },
+    {
+      "companion": "quest_chan",
+      "pose": "frozen",
+      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
+    },
+    {
+      "companion": "quest_chan",
+      "pose": "neglected",
+      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
+    },
+    {
+      "companion": "quest_chan_chibi",
+      "pose": "face",
+      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
+    },
+    {
+      "companion": "quest_chan_chibi",
+      "pose": "asleep",
+      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
+    },
+    {
+      "companion": "quest_chan_chibi",
+      "pose": "happy",
+      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
+    },
+    {
+      "companion": "quest_chan_chibi",
+      "pose": "streak",
+      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
+    },
+    {
+      "companion": "quest_chan_chibi",
+      "pose": "sad",
+      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
+    },
+    {
+      "companion": "quest_chan_chibi",
+      "pose": "hopeful",
+      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
+    },
+    {
+      "companion": "quest_chan_chibi",
+      "pose": "frozen",
+      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
+    },
+    {
+      "companion": "quest_chan_chibi",
+      "pose": "neglected",
+      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
+    },
+    {
+      "companion": "leech_kun",
+      "pose": "face",
+      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
+    },
+    {
+      "companion": "leech_kun",
+      "pose": "asleep",
+      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
+    },
+    {
+      "companion": "leech_kun",
+      "pose": "happy",
+      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
+    },
+    {
+      "companion": "leech_kun",
+      "pose": "streak",
+      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
+    },
+    {
+      "companion": "leech_kun",
+      "pose": "sad",
+      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
+    },
+    {
+      "companion": "leech_kun",
+      "pose": "hopeful",
+      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
+    },
+    {
+      "companion": "leech_kun",
+      "pose": "frozen",
+      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
+    },
+    {
+      "companion": "leech_kun",
+      "pose": "neglected",
+      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
+    }
+  ],
+  "archive": {
+    "retired": [
+      {
+        "companion": "anki_tan",
+        "pose": "neglected",
+        "file": "archive/anki-tan/retired/neglected-three-blue-stars.png",
+        "replaced_by": "anki-tan/neglected.png",
+        "note": "All three headband stars lit; the master has one unlit star.",
+        "origin": "derivative",
+        "author": "AnkiQuest, after Shigeyuki",
+        "licence": "CC-BY-SA-4.0"
+      },
+      {
+        "companion": "aki",
+        "pose": "welcome",
+        "file": "archive/aki/retired/welcome-shadow.png",
+        "replaced_by": "aki/welcome.png",
+        "note": "First welcome pose, with a ground shadow; the shadow was removed.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Server",
+          "commit": "9bc339ddde0797f60c47cba5b219e44ce3e75066",
+          "path": "static/aki/welcome.png",
+          "replaced_in": "43629f6867543ec5270f8c95068f3cb35e899ddb"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "review",
+        "file": "archive/aki/retired/review-before-pose-fix.png",
+        "replaced_by": "aki/review.png",
+        "note": "First review pose, before the study pose was corrected.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Server",
+          "commit": "9bc339ddde0797f60c47cba5b219e44ce3e75066",
+          "path": "static/aki/review.png",
+          "replaced_in": "43629f6867543ec5270f8c95068f3cb35e899ddb"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "at_risk",
+        "file": "archive/aki/retired/at_risk-small-hourglass.png",
+        "replaced_by": "aki/at_risk.png",
+        "note": "First at-risk pose, with a small hourglass that was not visible at widget size.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Server",
+          "commit": "43629f6867543ec5270f8c95068f3cb35e899ddb",
+          "path": "static/aki/at_risk.png",
+          "replaced_in": "8fe3d77790db90b69675d4266cfd8eeb9240a02a"
+        }
+      },
+      {
+        "companion": "ankilope",
+        "pose": "happy",
+        "file": "archive/ankilope/retired/happy-tight-framing.png",
+        "replaced_by": "ankilope/happy.png",
+        "note": "First celebrate pose, with the ears and feet at the edge; the input of the generated reframing.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Server",
+          "commit": "9ebe1ebd72714dacabcb3c5ecbca91b8d88789d4",
+          "path": "static/ankilope/celebrate.png",
+          "replaced_in": "10f8c020519ca6a1aba52742f9d205d34ac18590"
+        }
+      },
+      {
+        "companion": "anki_tan_chibi",
+        "pose": "frozen",
+        "file": "archive/anki-tan/retired/chibi-frozen-bust.png",
+        "replaced_by": "anki-tan/chibi/asleep.png",
+        "note": "Head and shoulders in a blanket; poses other than face are full body.",
+        "origin": "derivative",
+        "author": "AnkiQuest, after Shigeyuki",
+        "licence": "CC-BY-SA-4.0"
+      },
+      {
+        "companion": "aki",
+        "pose": "happy",
+        "file": "archive/aki/addon/aki_celebrate-5017d3a0.png",
+        "replaced_by": "aki/happy.png",
+        "note": "Hand-made add-on copy from before export-addon-art; no master exports to these bytes.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Desktop",
+          "commit": "ea524bd7adb1740863a9a3d5f10038d6d451ecb8",
+          "path": "addon/art/aki_celebrate.png",
+          "replaced_in": "587fa3f52e5dc8ba52e02faadb0032010428be75"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "face",
+        "file": "archive/aki/addon/aki_face-e7ab7876.png",
+        "replaced_by": "aki/face.png",
+        "note": "Hand-made add-on copy from before export-addon-art; no master exports to these bytes.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Desktop",
+          "commit": "ecfe8806a1e2a8e3807eeea06bbd49c69b3ad4b0",
+          "path": "addon/aki_face.png",
+          "replaced_in": "587fa3f52e5dc8ba52e02faadb0032010428be75"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "freeze",
+        "file": "archive/aki/addon/aki_freeze-c3640637.png",
+        "replaced_by": "aki/frozen.png",
+        "note": "Hand-made add-on copy from before export-addon-art; no master exports to these bytes.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Desktop",
+          "commit": "ea524bd7adb1740863a9a3d5f10038d6d451ecb8",
+          "path": "addon/art/aki_freeze.png",
+          "replaced_in": "587fa3f52e5dc8ba52e02faadb0032010428be75"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "hopeful",
+        "file": "archive/aki/addon/aki_hopeful-600724bf.png",
+        "replaced_by": "aki/hopeful.png",
+        "note": "Hand-made add-on copy from before export-addon-art; no master exports to these bytes.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Desktop",
+          "commit": "ea6ef8df29b5845a1432981e663807d2e24efe39",
+          "path": "addon/art/aki_hopeful.png",
+          "replaced_in": "de913797ec65bef454eb940a00aaa695e76aef71"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "review",
+        "file": "archive/aki/addon/aki_review-763f5fa4.png",
+        "replaced_by": "aki/review.png",
+        "note": "Hand-made add-on copy from before export-addon-art; no master exports to these bytes.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Desktop",
+          "commit": "8fe3d77790db90b69675d4266cfd8eeb9240a02a",
+          "path": "addon/art/aki_review.png",
+          "replaced_in": "587fa3f52e5dc8ba52e02faadb0032010428be75"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "streak",
+        "file": "archive/aki/addon/aki_streak-bfb9293c.png",
+        "replaced_by": "aki/streak.png",
+        "note": "Hand-made add-on copy from before export-addon-art; no master exports to these bytes.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Desktop",
+          "commit": "ea524bd7adb1740863a9a3d5f10038d6d451ecb8",
+          "path": "addon/art/aki_streak.png",
+          "replaced_in": "587fa3f52e5dc8ba52e02faadb0032010428be75"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "welcome",
+        "file": "archive/aki/addon/aki_welcome-6eedf264.png",
+        "replaced_by": "aki/welcome.png",
+        "note": "Hand-made add-on copy from before export-addon-art; no master exports to these bytes.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Desktop",
+          "commit": "8fe3d77790db90b69675d4266cfd8eeb9240a02a",
+          "path": "addon/art/aki_welcome.png",
+          "replaced_in": "587fa3f52e5dc8ba52e02faadb0032010428be75"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "winner",
+        "file": "archive/aki/addon/aki_winner-354b5519.png",
+        "replaced_by": "aki/winner.png",
+        "note": "Hand-made add-on copy from before export-addon-art; no master exports to these bytes.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Desktop",
+          "commit": "ea524bd7adb1740863a9a3d5f10038d6d451ecb8",
+          "path": "addon/art/aki_winner.png",
+          "replaced_in": "587fa3f52e5dc8ba52e02faadb0032010428be75"
+        }
+      },
+      {
+        "companion": "ankilope",
+        "pose": "happy",
+        "file": "archive/ankilope/addon/ankilope_celebrate-fc3ddf49.png",
+        "replaced_by": "ankilope/happy.png",
+        "note": "Hand-made add-on copy from before export-addon-art; no master exports to these bytes.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Desktop",
+          "commit": "10f8c020519ca6a1aba52742f9d205d34ac18590",
+          "path": "addon/art/ankilope_celebrate.png",
+          "replaced_in": "587fa3f52e5dc8ba52e02faadb0032010428be75"
+        }
+      },
+      {
+        "companion": "ankilope",
+        "pose": "face",
+        "file": "archive/ankilope/addon/ankilope_face-9d4dbb66.png",
+        "replaced_by": "ankilope/face.png",
+        "note": "Hand-made add-on copy from before export-addon-art; no master exports to these bytes.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Desktop",
+          "commit": "ecfe8806a1e2a8e3807eeea06bbd49c69b3ad4b0",
+          "path": "addon/ankilope_face.png",
+          "replaced_in": "587fa3f52e5dc8ba52e02faadb0032010428be75"
+        }
+      },
+      {
+        "companion": "ankilope",
+        "pose": "study",
+        "file": "archive/ankilope/addon/ankilope_study-277abb2e.png",
+        "replaced_by": "ankilope/study.png",
+        "note": "Hand-made add-on copy from before export-addon-art; no master exports to these bytes.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Desktop",
+          "commit": "ea524bd7adb1740863a9a3d5f10038d6d451ecb8",
+          "path": "addon/art/ankilope_study.png",
+          "replaced_in": "587fa3f52e5dc8ba52e02faadb0032010428be75"
+        }
+      },
+      {
+        "companion": "ankilope",
+        "pose": "welcome",
+        "file": "archive/ankilope/addon/ankilope_welcome-2fe2d900.png",
+        "replaced_by": "ankilope/welcome.png",
+        "note": "Hand-made add-on copy from before export-addon-art; no master exports to these bytes.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Desktop",
+          "commit": "ea524bd7adb1740863a9a3d5f10038d6d451ecb8",
+          "path": "addon/art/ankilope_welcome.png",
+          "replaced_in": "587fa3f52e5dc8ba52e02faadb0032010428be75"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "challenge",
+        "file": "archive/aki/found/dd47bd54-d107-433f-833d-d56ec59a5ff3.png",
+        "replaced_by": "aki/challenge.png",
+        "note": "Unused candidate 11 of the 24 posted in AnkiQuest-Desktop#88: holds up a card, the other paw held out. Not made a master in AnkiQuest-Desktop#126.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "url": "https://github.com/user-attachments/assets/dd47bd54-d107-433f-833d-d56ec59a5ff3"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "backlog",
+        "file": "archive/aki/found/bf730fe4-6d14-4df4-9080-06417f9a506b.png",
+        "replaced_by": "aki/backlog.png",
+        "note": "Unused candidate 14 of the 24 posted in AnkiQuest-Desktop#88: sits with a small stack of cards, eyes wide. Not made a master in AnkiQuest-Desktop#126.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "url": "https://github.com/user-attachments/assets/bf730fe4-6d14-4df4-9080-06417f9a506b"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "level_up",
+        "file": "archive/aki/found/16d0ce86-b688-44bc-a908-7f2163a67842.png",
+        "replaced_by": "aki/level_up.png",
+        "note": "Unused candidate 15 of the 24 posted in AnkiQuest-Desktop#88: raises a big gold star. Not made a master in AnkiQuest-Desktop#126.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "url": "https://github.com/user-attachments/assets/16d0ce86-b688-44bc-a908-7f2163a67842"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "streak_milestone",
+        "file": "archive/aki/found/f5815743-e7e7-485d-863e-eff54a558cbe.png",
+        "replaced_by": "aki/streak_milestone.png",
+        "note": "Unused candidate 17 of the 24 posted in AnkiQuest-Desktop#88: star flag with smaller flames than the master. Not made a master in AnkiQuest-Desktop#126.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "url": "https://github.com/user-attachments/assets/f5815743-e7e7-485d-863e-eff54a558cbe"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "icon_frozen",
+        "file": "archive/aki/found/25279d13-88cd-413e-b3ad-9c8d72ff9739.png",
+        "replaced_by": "aki/icon_frozen.png",
+        "note": "Unused candidate 18 of the 24 posted in AnkiQuest-Desktop#88: laughing face with frosted ears. Not made a master in AnkiQuest-Desktop#126.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "url": "https://github.com/user-attachments/assets/25279d13-88cd-413e-b3ad-9c8d72ff9739"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "level_up",
+        "file": "archive/aki/found/f2e298ec-2d21-4791-a0b4-b40b0cfed6eb.png",
+        "replaced_by": "aki/level_up.png",
+        "note": "Unused candidate 19 of the 24 posted in AnkiQuest-Desktop#88: steps out of a glowing gold arch with a card. Not made a master in AnkiQuest-Desktop#126.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "url": "https://github.com/user-attachments/assets/f2e298ec-2d21-4791-a0b4-b40b0cfed6eb"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "nudge",
+        "file": "archive/aki/found/11c246ae-128d-4470-aeeb-e47a403c1505.png",
+        "replaced_by": "aki/nudge.png",
+        "note": "Unused candidate 20 of the 24 posted in AnkiQuest-Desktop#88: waves while holding a card. Not made a master in AnkiQuest-Desktop#126.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "url": "https://github.com/user-attachments/assets/11c246ae-128d-4470-aeeb-e47a403c1505"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "challenge_won",
+        "file": "archive/aki/found/680aaf59-95ae-4d80-b6d0-6469162e4545.png",
+        "replaced_by": "aki/challenge_won.png",
+        "note": "Unused candidate 24 of the 24 posted in AnkiQuest-Desktop#88: purple star flag with confetti; a pale haze covers the canvas. Not made a master in AnkiQuest-Desktop#126.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "url": "https://github.com/user-attachments/assets/680aaf59-95ae-4d80-b6d0-6469162e4545"
+        }
+      },
+      {
+        "companion": "anki_tan",
+        "pose": "face",
+        "file": "archive/anki-tan/retired/face-tile-cut.png",
+        "replaced_by": "anki-tan/chibi/face.png",
+        "note": "The pack's app icon with the rounded tile, its frame and the green grid cut away; her face is now the chibi's face.",
+        "origin": "derivative",
+        "author": "AnkiQuest, after Shigeyuki",
+        "licence": "CC-BY-SA-4.0"
+      },
+      {
+        "companion": "anki_tan",
+        "pose": "asleep",
+        "file": "archive/anki-tan/addon/anki_tan_sleeping.png",
+        "replaced_by": "anki-tan/asleep.png",
+        "note": "Hand-made add-on copy from before export-addon-art; no master exports to these bytes.",
+        "origin": "derivative",
+        "author": "AnkiQuest, after Shigeyuki",
+        "licence": "CC-BY-SA-4.0",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Server",
+          "commit": "bc3acc9402ba9384b55da23eab3c848b00a3db04",
+          "path": "static/archive/anki-tan/addon/anki_tan_sleeping.png"
+        }
+      },
+      {
+        "companion": "anki_tan",
+        "pose": "neglected",
+        "file": "archive/anki-tan/addon/anki_tan_neglected-three-blue-stars.png",
+        "replaced_by": "anki-tan/neglected.png",
+        "note": "Hand-made add-on copy from before export-addon-art; no master exports to these bytes.",
+        "origin": "derivative",
+        "author": "AnkiQuest, after Shigeyuki",
+        "licence": "CC-BY-SA-4.0",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Server",
+          "commit": "bc3acc9402ba9384b55da23eab3c848b00a3db04",
+          "path": "static/archive/anki-tan/addon/anki_tan_neglected-three-blue-stars.png"
+        }
+      },
+      {
+        "companion": "bluma",
+        "pose": "happy",
+        "file": "archive/bluma/addon/bluma_celebrate.png",
+        "replaced_by": "bluma/happy.png",
+        "note": "Hand-made add-on copy from before export-addon-art; no master exports to these bytes.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Server",
+          "commit": "bc3acc9402ba9384b55da23eab3c848b00a3db04",
+          "path": "static/archive/cow/addon/bluma_celebrate.png"
+        }
+      },
+      {
+        "companion": "bluma",
+        "pose": "asleep",
+        "file": "archive/bluma/addon/bluma_sleeping.png",
+        "replaced_by": "bluma/asleep.png",
+        "note": "Hand-made add-on copy from before export-addon-art; no master exports to these bytes.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Server",
+          "commit": "bc3acc9402ba9384b55da23eab3c848b00a3db04",
+          "path": "static/archive/cow/addon/bluma_sleeping.png"
+        }
+      },
+      {
+        "companion": "ankilope",
+        "pose": "happy",
+        "file": "archive/ankilope/cards/ankilope-celebrate.png",
+        "replaced_by": "ankilope/happy.png",
+        "note": "Hand-made share card from before the cards were exported; no master exports to these bytes.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Server",
+          "commit": "bc3acc9402ba9384b55da23eab3c848b00a3db04",
+          "path": "assets/cards/ankilope-celebrate.png"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "happy",
+        "file": "archive/aki/cards/aki-celebrate.png",
+        "replaced_by": "aki/happy.png",
+        "note": "Hand-made share card from before the cards were exported; no master exports to these bytes.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Server",
+          "commit": "bc3acc9402ba9384b55da23eab3c848b00a3db04",
+          "path": "assets/cards/aki-celebrate.png"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "frozen",
+        "file": "archive/aki/cards/aki-freeze.png",
+        "replaced_by": "aki/frozen.png",
+        "note": "Hand-made share card from before the cards were exported; no master exports to these bytes.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Server",
+          "commit": "bc3acc9402ba9384b55da23eab3c848b00a3db04",
+          "path": "assets/cards/aki-freeze.png"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "streak",
+        "file": "archive/aki/cards/aki-streak.png",
+        "replaced_by": "aki/streak.png",
+        "note": "Hand-made share card from before the cards were exported; no master exports to these bytes.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Server",
+          "commit": "bc3acc9402ba9384b55da23eab3c848b00a3db04",
+          "path": "assets/cards/aki-streak.png"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "winner",
+        "file": "archive/aki/cards/aki-winner.png",
+        "replaced_by": "aki/winner.png",
+        "note": "Hand-made share card from before the cards were exported; no master exports to these bytes.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Server",
+          "commit": "bc3acc9402ba9384b55da23eab3c848b00a3db04",
+          "path": "assets/cards/aki-winner.png"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "asleep",
+        "file": "archive/aki/addon/aki_sleeping-0e33f204.png",
+        "replaced_by": "aki/asleep.png",
+        "note": "Hand-made add-on copy from before export-addon-art; no master exports to these bytes.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Desktop",
+          "commit": "9b200320d0636b9372529f24d41adc95f02bb2be",
+          "path": "assets/retired/addon/art/aki_sleeping-0e33f204.png"
+        }
+      },
+      {
+        "companion": "ankilope",
+        "pose": "asleep",
+        "file": "archive/ankilope/addon/ankilope_sleeping-b22abcc4.png",
+        "replaced_by": "ankilope/asleep.png",
+        "note": "Hand-made add-on copy from before export-addon-art; no master exports to these bytes.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Desktop",
+          "commit": "9b200320d0636b9372529f24d41adc95f02bb2be",
+          "path": "assets/retired/addon/art/ankilope_sleeping-b22abcc4.png"
+        }
+      },
+      {
+        "companion": "anki_tan",
+        "pose": "icon",
+        "file": "archive/anki-tan-pack/icon.png",
+        "replaced_by": "anki-tan/chibi/face.png",
+        "note": "The pack's app icon; its rounded tile and green grid do not match the rest of her set, so her launcher icon shows her face through the icons chain's fallback.",
+        "origin": "shigeyuki",
+        "author": "Shigeyuki",
+        "licence": "CC-BY-SA-4.0",
+        "pack": "icon.png"
+      },
+      {
+        "companion": "ankilope",
+        "pose": "freeze_used",
+        "file": "archive/ankilope/retired/freeze-used.png",
+        "replaced_by": "ankilope/frozen.png",
+        "note": "Former first-open picture after a freeze. The first frozen day now supplies this picture.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later"
+      },
+      {
+        "companion": "bluma",
+        "pose": "freeze_used",
+        "file": "archive/bluma/retired/freeze-used.png",
+        "replaced_by": "bluma/frozen.png",
+        "note": "Former first-open picture after a freeze. The first frozen day now supplies this picture.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later"
+      },
+      {
+        "companion": "anki_tan",
+        "pose": "freeze_used",
+        "file": "archive/anki-tan/retired/freeze-used.png",
+        "replaced_by": "anki-tan/frozen.png",
+        "note": "Former first-open picture after a freeze. The first frozen day now supplies this picture.",
+        "origin": "derivative",
+        "author": "AnkiQuest, after Shigeyuki",
+        "licence": "CC-BY-SA-4.0"
+      },
+      {
+        "companion": "aki",
+        "pose": "comeback",
+        "file": "archive/aki/retired/comeback-before-alpha-cleanup.png",
+        "replaced_by": "aki/comeback.png",
+        "note": "Original master used in the before-and-after comparison for the alpha cleanup.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Desktop",
+          "commit": "9aaeeb9b93a08078b70d1c6fb3161de1fd13cf06",
+          "path": "static/aki/comeback.png"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "freeze_used",
+        "file": "archive/aki/retired/freeze_used-before-alpha-cleanup.png",
+        "replaced_by": "aki/frozen.png",
+        "note": "Original master used in the before-and-after comparison for the alpha cleanup.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Desktop",
+          "commit": "9aaeeb9b93a08078b70d1c6fb3161de1fd13cf06",
+          "path": "static/aki/freeze_used.png"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "streak_hot",
+        "file": "archive/aki/retired/streak_hot-before-alpha-cleanup.png",
+        "replaced_by": "aki/streak_hot.png",
+        "note": "Original master used in the before-and-after comparison for the alpha cleanup.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Desktop",
+          "commit": "9aaeeb9b93a08078b70d1c6fb3161de1fd13cf06",
+          "path": "static/aki/streak_hot.png"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "streak_blazing",
+        "file": "archive/aki/retired/streak_blazing-before-alpha-cleanup.png",
+        "replaced_by": "aki/streak_blazing.png",
+        "note": "Original master used in the before-and-after comparison for the alpha cleanup.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Desktop",
+          "commit": "9aaeeb9b93a08078b70d1c6fb3161de1fd13cf06",
+          "path": "static/aki/streak_blazing.png"
+        }
+      },
+      {
+        "companion": "aki",
+        "pose": "streak_legend",
+        "file": "archive/aki/retired/streak_legend-before-alpha-cleanup.png",
+        "replaced_by": "aki/streak_legend.png",
+        "note": "Original master used in the before-and-after comparison for the alpha cleanup.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later",
+        "source": {
+          "repo": "AnkiQuest/AnkiQuest-Desktop",
+          "commit": "9aaeeb9b93a08078b70d1c6fb3161de1fd13cf06",
+          "path": "static/aki/streak_legend.png"
+        }
+      }
+    ],
+    "pack": {
+      "companion": "anki_tan",
+      "folder": "archive/anki-tan-pack/",
+      "origin": "shigeyuki",
+      "author": "Shigeyuki",
+      "licence": "CC-BY-SA-4.0",
+      "source": "https://shigeyukey.github.io/shige-addons-wiki/Anki-tan.html"
+    }
+  }
+}
