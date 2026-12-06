@@ -1,0 +1,569 @@
+{
+  "anki_tan/achievement": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      195,
+      0,
+      1041,
+      1254
+    ],
+    "source_opacity_128_bounds": [
+      196,
+      6,
+      1038,
+      1248
+    ],
+    "master_alpha_bounds": [
+      275,
+      105,
+      979,
+      1149
+    ],
+    "source_sha256": "3784cde5766a16225013d5bf2f90b861f48eb314b9b468dc335818b03c8a6946",
+    "master_sha256": "6c333d972c8101a435dc94710630356998942769712e62acbc0a8cee8c051cd0"
+  },
+  "anki_tan/at_risk": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      231,
+      13,
+      1073,
+      1225
+    ],
+    "source_opacity_128_bounds": [
+      232,
+      14,
+      1072,
+      1223
+    ],
+    "master_alpha_bounds": [
+      264,
+      105,
+      989,
+      1149
+    ],
+    "source_sha256": "68bfac3919a0faf8a9f72659394f5d15f20ccc8d4d66f09ceb290de6edf94ebd",
+    "master_sha256": "15d47f40c521a648b980e5e3eec20b1793889aac88c0070b249ccd3c10e71021"
+  },
+  "anki_tan/backlog": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      116,
+      50,
+      1156,
+      1097
+    ],
+    "source_opacity_128_bounds": [
+      119,
+      51,
+      1155,
+      1096
+    ],
+    "master_alpha_bounds": [
+      108,
+      105,
+      1145,
+      1149
+    ],
+    "source_sha256": "074b2cb6c439105c74bedf780188ebdfb5b4521202ab21f69c99e91433fbc16e",
+    "master_sha256": "0e0416416c66bde1d9d2460b4dcf5d12884d51b4e7521412baca78738f1e0c3c"
+  },
+  "anki_tan/challenge": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      341,
+      9,
+      915,
+      1243
+    ],
+    "source_opacity_128_bounds": [
+      344,
+      10,
+      914,
+      1242
+    ],
+    "master_alpha_bounds": [
+      384,
+      105,
+      870,
+      1149
+    ],
+    "source_sha256": "c4f8c63f33dce6094ed18ca0c13ccc69f2d40220ca7fa84aa10050c0f9cc7683",
+    "master_sha256": "b94e4701b7eac55af0ce23c0eaf7cabf4d1fdb6eac39580b3db14bc4d5164975"
+  },
+  "anki_tan/challenge_lost": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      390,
+      13,
+      861,
+      1243
+    ],
+    "source_opacity_128_bounds": [
+      391,
+      13,
+      860,
+      1243
+    ],
+    "master_alpha_bounds": [
+      427,
+      105,
+      827,
+      1149
+    ],
+    "source_sha256": "4a38f5bdbb0145f5fab6d38ddf5af612d918b1b385ee88b60c1fb1d8be04a18d",
+    "master_sha256": "9009e677a165f7e53fa80790b7722858029834dce68f8cf0898770d2852bea82"
+  },
+  "anki_tan/challenge_won": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      232,
+      0,
+      980,
+      1229
+    ],
+    "source_opacity_128_bounds": [
+      248,
+      15,
+      975,
+      1227
+    ],
+    "master_alpha_bounds": [
+      309,
+      105,
+      944,
+      1149
+    ],
+    "source_sha256": "c2b32ddfc431cd58225e51fecdcf1bbd700ac0f3f79f5da9912f79423f1013fb",
+    "master_sha256": "8a0be1c38af5bbadefb7e03d1e0298c08e830af1d5c45e366b01572911a80d29"
+  },
+  "anki_tan/comeback": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      264,
+      11,
+      1033,
+      1231
+    ],
+    "source_opacity_128_bounds": [
+      266,
+      12,
+      1032,
+      1228
+    ],
+    "master_alpha_bounds": [
+      298,
+      105,
+      956,
+      1149
+    ],
+    "source_sha256": "6f848b16bc2b28382b7347e4decabf548588c2e0305b96c0ed9344a24127d79f",
+    "master_sha256": "a05bebad27115e2ff35ca97c22699bd1caac05d5d86cbbb0c09c421c192d9415"
+  },
+  "anki_tan/goal": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      333,
+      12,
+      925,
+      1228
+    ],
+    "source_opacity_128_bounds": [
+      336,
+      13,
+      924,
+      1225
+    ],
+    "master_alpha_bounds": [
+      373,
+      105,
+      881,
+      1149
+    ],
+    "source_sha256": "373685d25fccc8182847b74d5d6bdbbe7d0cacfecd3f7b32ef31502d4856f056",
+    "master_sha256": "1447f3720cd9ed25776fa4b032166f0e491567020d614a22a38083f953a98fd9"
+  },
+  "anki_tan/level_up": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      121,
+      0,
+      1120,
+      1237
+    ],
+    "source_opacity_128_bounds": [
+      149,
+      13,
+      1116,
+      1230
+    ],
+    "master_alpha_bounds": [
+      205,
+      105,
+      1048,
+      1149
+    ],
+    "source_sha256": "df6da308925e8cefb234033bb3748b243c4060d9c65a780d14c03fb0d8f713ee",
+    "master_sha256": "b6fb9ad5ef6064b44f897a852af8e02ff348ee7528cce09cd65122df3a18fde3"
+  },
+  "anki_tan/minimum": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      234,
+      10,
+      1015,
+      1227
+    ],
+    "source_opacity_128_bounds": [
+      236,
+      11,
+      1013,
+      1225
+    ],
+    "master_alpha_bounds": [
+      292,
+      105,
+      962,
+      1149
+    ],
+    "source_sha256": "33148cf45a4cdfacc625cba678a039748063a060523ca76de27ce9c4a93f3a46",
+    "master_sha256": "d8757ac1700c8fd9d6c91085332c45fe9fee198bccc0361a446dfba64d99b93b"
+  },
+  "anki_tan/nudge": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      288,
+      13,
+      961,
+      1231
+    ],
+    "source_opacity_128_bounds": [
+      289,
+      14,
+      958,
+      1228
+    ],
+    "master_alpha_bounds": [
+      338,
+      105,
+      915,
+      1149
+    ],
+    "source_sha256": "af711b3448ed9a78b80ddde4326c25764a1c0c545f02108aa3ba94c3713e44b0",
+    "master_sha256": "f678bb0e73240b7da62e1d299a52e290371eadcd075726abdb1344c618bc2fc3"
+  },
+  "anki_tan/place_1": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      340,
+      11,
+      873,
+      1241
+    ],
+    "source_opacity_128_bounds": [
+      341,
+      12,
+      871,
+      1238
+    ],
+    "master_alpha_bounds": [
+      401,
+      105,
+      853,
+      1149
+    ],
+    "source_sha256": "4ed989609831998de2fc8ebaa3de9b189c5f61e9df8e921a4f5e850d17a01303",
+    "master_sha256": "630398d0707ef0ce1dd84f269f60643e598475d64ccbbd226654992d240f9851"
+  },
+  "anki_tan/place_2": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      351,
+      15,
+      881,
+      1236
+    ],
+    "source_opacity_128_bounds": [
+      352,
+      16,
+      880,
+      1234
+    ],
+    "master_alpha_bounds": [
+      400,
+      105,
+      853,
+      1149
+    ],
+    "source_sha256": "0285dc2cc4176f1d485ec4a67eee01639c02f9d135b4cce1c942842b007424f6",
+    "master_sha256": "25129afd7cda842cdd67fd9fc2f3a45c1da978b667d689efe18d940c41db03ca"
+  },
+  "anki_tan/place_3": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      248,
+      0,
+      972,
+      1244
+    ],
+    "source_opacity_128_bounds": [
+      251,
+      24,
+      963,
+      1240
+    ],
+    "master_alpha_bounds": [
+      323,
+      105,
+      931,
+      1149
+    ],
+    "source_sha256": "c7f0adafa0d11d3cbd99dead8e3319d70b0cc37e894aee65889fddc274f38eb0",
+    "master_sha256": "ef2bf414fe7b38ae2c96c5813dbb1ee15da67f2c58879289f8399e7186359f74"
+  },
+  "anki_tan/streak_legend": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      37,
+      15,
+      1203,
+      1223
+    ],
+    "source_opacity_128_bounds": [
+      39,
+      19,
+      1201,
+      1221
+    ],
+    "master_alpha_bounds": [
+      123,
+      105,
+      1131,
+      1148
+    ],
+    "source_sha256": "3dcb1140b32a4fbb8041e835149a8ceecd936b34eeed98732b1cb99e500528a4",
+    "master_sha256": "85ea69e9dc1d3be0a1c2f38325c9dfe4eb2a1ad06e9e7d095ffa42d37613c943"
+  },
+  "anki_tan/streak_milestone": {
+    "variant": "c",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      16,
+      5,
+      1234,
+      1230
+    ],
+    "source_opacity_128_bounds": [
+      17,
+      8,
+      1230,
+      1227
+    ],
+    "master_alpha_bounds": [
+      108,
+      105,
+      1146,
+      1149
+    ],
+    "source_sha256": "ed2fd4e183016ecbb6026d467b2de5275ac0bada17f7cb52b56c532998958e6f",
+    "master_sha256": "26a9ea13b1140a5e04b8a5895fa6a79fb95707af983f1c886203f2adefb4bd86"
+  },
+  "anki_tan/dead": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      116,
+      24,
+      1218,
+      1252
+    ],
+    "source_opacity_128_bounds": [
+      119,
+      25,
+      1215,
+      1250
+    ],
+    "master_alpha_bounds": [
+      159,
+      105,
+      1095,
+      1149
+    ],
+    "source_sha256": "255b8ddae0a68d720405a36e0c7e4bf129d792e219b4395662df62f72e4dc553",
+    "master_sha256": "e05ad191419a069fa43eec91e8c7cf883c1a7dd4131d9ebd7971036391418ec0"
+  },
+  "anki_tan/review": {
+    "variant": "a",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      284,
+      20,
+      1002,
+      1228
+    ],
+    "source_opacity_128_bounds": [
+      287,
+      22,
+      1000,
+      1227
+    ],
+    "master_alpha_bounds": [
+      316,
+      105,
+      937,
+      1149
+    ],
+    "source_sha256": "3d0e1fddbe56ae86d1f96fa1774f90bf6ec3af1d10ce7e81243a09270bb32749",
+    "master_sha256": "b8f2e11771957e47c8d0fd793d76c37bfab91cf81dea09ed6c5433b79579d7c0"
+  },
+  "anki_tan/hurt": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      197,
+      31,
+      1042,
+      1238
+    ],
+    "source_opacity_128_bounds": [
+      198,
+      32,
+      1040,
+      1237
+    ],
+    "master_alpha_bounds": [
+      261,
+      105,
+      992,
+      1149
+    ],
+    "source_sha256": "3027da7f6ae7aadf37e1dbff48f40f86985e8cd8c2acaa54fa56b06e1e029028",
+    "master_sha256": "55db747d7c398072bc183f0b34740dd03a85363a2d409668dccec0caed68d750"
+  },
+  "anki_tan/leech_defeated": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      333,
+      0,
+      901,
+      1231
+    ],
+    "source_opacity_128_bounds": [
+      359,
+      14,
+      875,
+      1229
+    ],
+    "master_alpha_bounds": [
+      386,
+      105,
+      868,
+      1149
+    ],
+    "source_sha256": "70b36a46acc1ddfe6caa84767d11d19e142df2252fd42041d17375b099db4e4a",
+    "master_sha256": "4e5e3472f5f04a9c7700428aa4074d582940635e28e1f9e1d3a2838ee0100ecb"
+  },
+  "anki_tan/winner": {
+    "variant": "b",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_opacity_5_bounds": [
+      303,
+      14,
+      938,
+      1221
+    ],
+    "source_opacity_128_bounds": [
+      306,
+      15,
+      937,
+      1220
+    ],
+    "master_alpha_bounds": [
+      352,
+      105,
+      901,
+      1149
+    ],
+    "source_sha256": "a8d09bfe6efebc6e6c930a98c33ad1b7b6688f8104e62039190921a709f20b69",
+    "master_sha256": "de35e8a6a3858387519b4d96075ce389aa89a87c645f8588d0e81f01a0fcde58"
+  }
+}

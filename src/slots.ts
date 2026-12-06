@@ -1,5 +1,5 @@
 // The slots of the mapping page: every pose, launcher icon and picture a
-// companion can have, from AnkiQuest-Art's poses.json, plus
+// companion can have, from Art's poses.json, plus
 // the monochrome launcher icon the Server's exporter makes
 // (crates/xtask/src/art.rs), each with a plain-words note on where the apps
 // show it. The streak moods that show each pose come from
@@ -26,7 +26,7 @@ export interface MoodList {
 /** The monochrome launcher icon: not in the pose list; the exporter makes it from a master's line art. */
 export const MONO = "icon_mono";
 
-/** The slots that show the head only (AGENTS.md in AnkiQuest-Art); every other slot shows the full body. */
+/** The slots that show the head only (AGENTS.md in Art); every other slot shows the full body. */
 const HEADSHOTS = /^(face|icon(_.*)?)$/;
 
 /** What each streak mood means, in plain words. */
