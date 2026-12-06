@@ -19,21 +19,23 @@ icons. The masters:
 | asleep | generated | `chibi/asleep.png` |
 | happy | generated | `chibi/happy.png`: pack `sprite/hello/anki-tan-hello_0006.png` (waving) |
 | streak | generated | `chibi/asleep.png` |
-| streak_hot | [generated](../docs/anki-tan-fire-2026-11-26/README.md) | falls back |
-| streak_blazing | [generated](../docs/anki-tan-fire-2026-11-26/README.md) | falls back |
+| streak_hot | [generated](../docs/anki-tan-fire-2026-11-26/README.md) | `chibi/streak_hot.png` |
+| streak_blazing | [generated](../docs/anki-tan-fire-2026-11-26/README.md) | `chibi/streak_blazing.png` |
 | sad | generated | `chibi/asleep.png` |
 | hopeful | pack `sticker/ankitan_lets_study.png` | `chibi/asleep.png` |
 | frozen | generated | [Generation record](../docs/chibi-frozen-2026-11/README.md) |
-| frozen_2 | [generated](../docs/anki-tan-freeze-2026-11-26/README.md) | falls back |
-| frozen_3 | [generated](../docs/anki-tan-freeze-2026-11-26/README.md) | falls back |
+| frozen_2 | [generated](../docs/anki-tan-freeze-2026-11-26/README.md) | `chibi/frozen_2.png` |
+| frozen_3 | [generated](../docs/anki-tan-freeze-2026-11-26/README.md) | `chibi/frozen_3.png` |
 | neglected | generated | `chibi/asleep.png` |
-| abandoned | [generated](../docs/anki-tan-away-2026-11-26/README.md) | falls back |
-| welcome | `hopeful.png` | falls back |
-| review | [Generation record](../docs/anki-tan-remaining-poses-2026-11/README.md) | falls back |
+| abandoned | [generated](../docs/anki-tan-away-2026-11-26/README.md) | `chibi/abandoned.png` |
+| welcome | `hopeful.png` | `chibi/welcome.png` |
+| review | [Generation record](../docs/anki-tan-remaining-poses-2026-11/README.md) | `chibi/review.png` |
 | streak_legend | [Generation record](../docs/anki-tan-remaining-poses-2026-11/README.md) | `chibi/asleep.png` |
 | streak_milestone | [Generation record](../docs/anki-tan-remaining-poses-2026-11/README.md) | `chibi/asleep.png` |
 | hurt | [Generation record](../docs/anki-tan-remaining-poses-2026-11/README.md) | `chibi/asleep.png` |
 | dead | [Generation record](../docs/anki-tan-remaining-poses-2026-11/README.md) | `chibi/asleep.png` |
+| leech_defeated | `leech_defeated.png` | `chibi/leech_defeated.png` |
+| winner | `winner.png` | `chibi/winner.png` |
 
 `chibi/asleep.png` is pack `sprite/idle/anki-tan_idle_0013.png`, the
 neutral standing chibi; `manifest.json` names it for each of those poses.
@@ -51,7 +53,8 @@ Anki-tan's launcher icons (AnkiQuest-Art exports them as
 
 The monochrome launcher icon is made from `chibi/face.png`.
 
-Anki-tan's extensions show their fallbacks until drawn.
+See the [chibi extension pose record](../docs/chibi-extensions-2026-12/README.md)
+for the nine new full-body drawings.
 
 ## Face
 
