@@ -1827,6 +1827,166 @@
       "origin": "shigeyuki",
       "author": "Shigeyuki",
       "pack": "sticker/ankitan_lets_study.png"
+    },
+    {
+      "companion": "quest_chan",
+      "pose": "asleep",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "quest-chan/asleep.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "quest_chan",
+      "pose": "face",
+      "kind": "core",
+      "framing": "headshot",
+      "file": "quest-chan/face.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "quest_chan",
+      "pose": "frozen",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "quest-chan/frozen.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "quest_chan",
+      "pose": "happy",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "quest-chan/happy.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "quest_chan",
+      "pose": "hopeful",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "quest-chan/hopeful.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "quest_chan",
+      "pose": "neglected",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "quest-chan/neglected.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "quest_chan",
+      "pose": "sad",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "quest-chan/sad.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "quest_chan",
+      "pose": "streak",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "quest-chan/streak.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "quest_chan_chibi",
+      "pose": "asleep",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "quest-chan/chibi/asleep.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "quest_chan_chibi",
+      "pose": "face",
+      "kind": "core",
+      "framing": "headshot",
+      "file": "quest-chan/chibi/face.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "quest_chan_chibi",
+      "pose": "frozen",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "quest-chan/chibi/frozen.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "quest_chan_chibi",
+      "pose": "happy",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "quest-chan/chibi/happy.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "quest_chan_chibi",
+      "pose": "hopeful",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "quest-chan/chibi/hopeful.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "quest_chan_chibi",
+      "pose": "neglected",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "quest-chan/chibi/neglected.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "quest_chan_chibi",
+      "pose": "sad",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "quest-chan/chibi/sad.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
+    },
+    {
+      "companion": "quest_chan_chibi",
+      "pose": "streak",
+      "kind": "core",
+      "framing": "full_body",
+      "file": "quest-chan/chibi/streak.png",
+      "licence": "AGPL-3.0-or-later",
+      "origin": "ankiquest",
+      "author": "AnkiQuest"
     }
   ],
   "shared": [
@@ -1844,86 +2004,6 @@
     }
   ],
   "missing": [
-    {
-      "companion": "quest_chan",
-      "pose": "face",
-      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
-    },
-    {
-      "companion": "quest_chan",
-      "pose": "asleep",
-      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
-    },
-    {
-      "companion": "quest_chan",
-      "pose": "happy",
-      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
-    },
-    {
-      "companion": "quest_chan",
-      "pose": "streak",
-      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
-    },
-    {
-      "companion": "quest_chan",
-      "pose": "sad",
-      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
-    },
-    {
-      "companion": "quest_chan",
-      "pose": "hopeful",
-      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
-    },
-    {
-      "companion": "quest_chan",
-      "pose": "frozen",
-      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
-    },
-    {
-      "companion": "quest_chan",
-      "pose": "neglected",
-      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
-    },
-    {
-      "companion": "quest_chan_chibi",
-      "pose": "face",
-      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
-    },
-    {
-      "companion": "quest_chan_chibi",
-      "pose": "asleep",
-      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
-    },
-    {
-      "companion": "quest_chan_chibi",
-      "pose": "happy",
-      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
-    },
-    {
-      "companion": "quest_chan_chibi",
-      "pose": "streak",
-      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
-    },
-    {
-      "companion": "quest_chan_chibi",
-      "pose": "sad",
-      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
-    },
-    {
-      "companion": "quest_chan_chibi",
-      "pose": "hopeful",
-      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
-    },
-    {
-      "companion": "quest_chan_chibi",
-      "pose": "frozen",
-      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
-    },
-    {
-      "companion": "quest_chan_chibi",
-      "pose": "neglected",
-      "issue": "https://github.com/AnkiQuest/AnkiQuest-Art/issues/15"
-    },
     {
       "companion": "leech_kun",
       "pose": "face",
@@ -2637,6 +2717,226 @@
           "commit": "9aaeeb9b93a08078b70d1c6fb3161de1fd13cf06",
           "path": "static/aki/streak_legend.png"
         }
+      },
+      {
+        "companion": "quest_chan",
+        "pose": "face",
+        "file": "archive/quest-chan/first-design/face.png",
+        "replaced_by": "quest-chan/face.png",
+        "note": "The initial high-bun design, before Quest-chan received squared glasses and freckles.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later"
+      },
+      {
+        "companion": "quest_chan",
+        "pose": "happy",
+        "file": "archive/quest-chan/first-design/happy.png",
+        "replaced_by": "quest-chan/happy.png",
+        "note": "The initial high-bun design, before Quest-chan received squared glasses and freckles.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later"
+      },
+      {
+        "companion": "quest_chan",
+        "pose": "asleep",
+        "file": "archive/quest-chan/first-design/asleep.png",
+        "replaced_by": "quest-chan/asleep.png",
+        "note": "The initial high-bun design, before Quest-chan received squared glasses and freckles.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later"
+      },
+      {
+        "companion": "quest_chan",
+        "pose": "streak",
+        "file": "archive/quest-chan/first-design/streak.png",
+        "replaced_by": "quest-chan/streak.png",
+        "note": "The initial high-bun design, before Quest-chan received squared glasses and freckles.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later"
+      },
+      {
+        "companion": "quest_chan",
+        "pose": "sad",
+        "file": "archive/quest-chan/first-design/sad.png",
+        "replaced_by": "quest-chan/sad.png",
+        "note": "The initial high-bun design, before Quest-chan received squared glasses and freckles.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later"
+      },
+      {
+        "companion": "quest_chan",
+        "pose": "hopeful",
+        "file": "archive/quest-chan/first-design/hopeful.png",
+        "replaced_by": "quest-chan/hopeful.png",
+        "note": "The initial high-bun design, before Quest-chan received squared glasses and freckles.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later"
+      },
+      {
+        "companion": "quest_chan",
+        "pose": "frozen",
+        "file": "archive/quest-chan/first-design/frozen.png",
+        "replaced_by": "quest-chan/frozen.png",
+        "note": "The initial high-bun design, before Quest-chan received squared glasses and freckles.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later"
+      },
+      {
+        "companion": "quest_chan",
+        "pose": "neglected",
+        "file": "archive/quest-chan/first-design/neglected.png",
+        "replaced_by": "quest-chan/neglected.png",
+        "note": "The initial high-bun design, before Quest-chan received squared glasses and freckles.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later"
+      },
+      {
+        "companion": "quest_chan_chibi",
+        "pose": "face",
+        "file": "archive/quest-chan/chibi/first-design/face.png",
+        "replaced_by": "quest-chan/chibi/face.png",
+        "note": "The initial high-bun design, before Quest-chan received squared glasses and freckles.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later"
+      },
+      {
+        "companion": "quest_chan_chibi",
+        "pose": "happy",
+        "file": "archive/quest-chan/chibi/first-design/happy.png",
+        "replaced_by": "quest-chan/chibi/happy.png",
+        "note": "The initial high-bun design, before Quest-chan received squared glasses and freckles.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later"
+      },
+      {
+        "companion": "quest_chan_chibi",
+        "pose": "asleep",
+        "file": "archive/quest-chan/chibi/first-design/asleep.png",
+        "replaced_by": "quest-chan/chibi/asleep.png",
+        "note": "The initial high-bun design, before Quest-chan received squared glasses and freckles.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later"
+      },
+      {
+        "companion": "quest_chan_chibi",
+        "pose": "streak",
+        "file": "archive/quest-chan/chibi/first-design/streak.png",
+        "replaced_by": "quest-chan/chibi/streak.png",
+        "note": "The initial high-bun design, before Quest-chan received squared glasses and freckles.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later"
+      },
+      {
+        "companion": "quest_chan_chibi",
+        "pose": "sad",
+        "file": "archive/quest-chan/chibi/first-design/sad.png",
+        "replaced_by": "quest-chan/chibi/sad.png",
+        "note": "The initial high-bun design, before Quest-chan received squared glasses and freckles.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later"
+      },
+      {
+        "companion": "quest_chan_chibi",
+        "pose": "hopeful",
+        "file": "archive/quest-chan/chibi/first-design/hopeful.png",
+        "replaced_by": "quest-chan/chibi/hopeful.png",
+        "note": "The initial high-bun design, before Quest-chan received squared glasses and freckles.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later"
+      },
+      {
+        "companion": "quest_chan_chibi",
+        "pose": "frozen",
+        "file": "archive/quest-chan/chibi/first-design/frozen.png",
+        "replaced_by": "quest-chan/chibi/frozen.png",
+        "note": "The initial high-bun design, before Quest-chan received squared glasses and freckles.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later"
+      },
+      {
+        "companion": "quest_chan_chibi",
+        "pose": "neglected",
+        "file": "archive/quest-chan/chibi/first-design/neglected.png",
+        "replaced_by": "quest-chan/chibi/neglected.png",
+        "note": "The initial high-bun design, before Quest-chan received squared glasses and freckles.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later"
+      },
+      {
+        "companion": "quest_chan",
+        "pose": "face",
+        "file": "archive/quest-chan/found/short-bob.png",
+        "replaced_by": "quest-chan/face.png",
+        "note": "Full-size face study with a short bob.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later"
+      },
+      {
+        "companion": "quest_chan",
+        "pose": "face",
+        "file": "archive/quest-chan/found/high-bun-source.png",
+        "replaced_by": "quest-chan/face.png",
+        "note": "Full-size high-bun headshot used before framing the first face master.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later"
+      },
+      {
+        "companion": "quest_chan",
+        "pose": "happy",
+        "file": "archive/quest-chan/found/standing-wave.png",
+        "replaced_by": "quest-chan/happy.png",
+        "note": "Standing-wave outfit study, shown alongside the walking wave.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later"
+      },
+      {
+        "companion": "quest_chan_chibi",
+        "pose": "face",
+        "file": "archive/quest-chan/found/chibi-open-smile.png",
+        "replaced_by": "quest-chan/chibi/face.png",
+        "note": "First chibi face study with an open smile.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later"
+      },
+      {
+        "companion": "quest_chan",
+        "pose": "face",
+        "file": "archive/quest-chan/found/round-frames.png",
+        "replaced_by": "quest-chan/face.png",
+        "note": "Headshot study with round glasses and freckles.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later"
+      },
+      {
+        "companion": "quest_chan",
+        "pose": "face",
+        "file": "archive/quest-chan/found/squared-frames.png",
+        "replaced_by": "quest-chan/face.png",
+        "note": "Headshot study with squared glasses, freckles and anime shading.",
+        "origin": "ankiquest",
+        "author": "AnkiQuest",
+        "licence": "AGPL-3.0-or-later"
       }
     ],
     "pack": {
