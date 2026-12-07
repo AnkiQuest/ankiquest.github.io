@@ -82,7 +82,7 @@ test("flakeInputs reads the root's github and git inputs, not follows", () => {
     },
   };
   assert.deepEqual(flakeInputs(JSON.stringify(lock)), [
-    { input: "ankiquest-dev", repo: "AnkiQuest/Dev", rev: "a".repeat(40), ref: undefined },
+    { input: "ankiquest-dev", repo: "AnkiQuest/Infra", rev: "a".repeat(40), ref: undefined },
     { input: "nixpkgs", repo: "nixos/nixpkgs", rev: "b".repeat(40), ref: "nixos-unstable", url: "https://github.com/nixos/nixpkgs?shallow=1" },
   ]);
 });
@@ -90,19 +90,19 @@ test("flakeInputs reads the root's github and git inputs, not follows", () => {
 test("workflowUses finds reusable workflows and actions, skipping comments and local ones", () => {
   const text = `jobs:
   labels:
-    uses: AnkiQuest/Dev/.github/workflows/labels.yml@master
-  # uses: AnkiQuest/Dev/.github/workflows/banner.yml@master
+    uses: AnkiQuest/Infra/.github/workflows/labels.yml@master
+  # uses: AnkiQuest/Infra/.github/workflows/banner.yml@master
   scan:
     steps:
-      - uses: AnkiQuest/Dev/.github/actions/conflict-scan@master
+      - uses: AnkiQuest/Infra/.github/actions/conflict-scan@master
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/robolectric-sdk-cache
 `;
   assert.deepEqual(
     workflowUses(text).filter((use) => use.repo.startsWith("AnkiQuest/")),
     [
-      { repo: "AnkiQuest/Dev", path: ".github/workflows/labels.yml", ref: "master", line: 3 },
-      { repo: "AnkiQuest/Dev", path: ".github/actions/conflict-scan", ref: "master", line: 7 },
+      { repo: "AnkiQuest/Infra", path: ".github/workflows/labels.yml", ref: "master", line: 3 },
+      { repo: "AnkiQuest/Infra", path: ".github/actions/conflict-scan", ref: "master", line: 7 },
     ],
   );
   assert.equal(workflowUses(text).length, 2);
@@ -274,13 +274,13 @@ const MAP: Wiring = {
   generated: "2026-11-21T00:00:00Z",
   notes: [],
   nodes: [
-    { id: "AnkiQuest/Dev", kind: "repo", label: "Dev", readable: true },
+    { id: "AnkiQuest/Infra", kind: "repo", label: "Dev", readable: true },
     { id: "AnkiQuest/AnkiQuest-Server", kind: "repo", label: "AnkiQuest-Server", readable: true },
     { id: "AnkiQuest/AnkiQuest-Art", kind: "repo", label: "AnkiQuest-Art", readable: true, planned: true },
   ],
   edges: merge([
-    { kind: "flake", from: "AnkiQuest/Dev", to: "AnkiQuest/AnkiQuest-Server", label: "ankiquest-dev", behind: 4, status: "behind" },
-    { kind: "workflow", from: "AnkiQuest/Dev", to: "AnkiQuest/AnkiQuest-Server", label: "labels.yml@master", status: "current" },
+    { kind: "flake", from: "AnkiQuest/Infra", to: "AnkiQuest/AnkiQuest-Server", label: "ankiquest-dev", behind: 4, status: "behind" },
+    { kind: "workflow", from: "AnkiQuest/Infra", to: "AnkiQuest/AnkiQuest-Server", label: "labels.yml@master", status: "current" },
     { kind: "art", from: "AnkiQuest/AnkiQuest-Art", to: "AnkiQuest/AnkiQuest-Server", label: "planned", status: "planned" },
   ]),
 };
@@ -380,13 +380,13 @@ test("the fan-out kinds start off; badges name what they would draw", () => {
     nodes: [...MAP.nodes, { id: "AnkiQuest/Agents", kind: "repo", label: "Agents", readable: true }],
     edges: merge([
       { kind: "agents", from: "AnkiQuest/Agents", to: "AnkiQuest/AnkiQuest-Server", label: "AGENTS.md", status: "behind" },
-      { kind: "agents", from: "AnkiQuest/Agents", to: "AnkiQuest/Dev", label: "AGENTS.md", status: "current" },
+      { kind: "agents", from: "AnkiQuest/Agents", to: "AnkiQuest/Infra", label: "AGENTS.md", status: "current" },
       { kind: "agents", from: "AnkiQuest/Agents", to: "AnkiQuest/Agents", label: "AGENTS.md", status: "behind" },
     ]),
   };
   assert.deepEqual(badge(fan, "AnkiQuest/Agents", shown), ["AGENTS.md → 2 (1 !)"]);
   assert.deepEqual(badge(fan, "AnkiQuest/AnkiQuest-Server", shown), ["AGENTS.md !"]);
-  assert.deepEqual(badge(fan, "AnkiQuest/Dev", shown), ["AGENTS.md"]);
+  assert.deepEqual(badge(fan, "AnkiQuest/Infra", shown), ["AGENTS.md"]);
 });
 
 /** Whether two placed nodes are closer than a row on the same column. */
@@ -421,7 +421,7 @@ test("places gives nodes missing from LAYOUT a fixed place at the bottom of thei
       { id: "AnkiQuest/AnkiQuest-Anki", kind: "fork", label: "AnkiQuest-Anki", readable: true },
       { id: "AnkiQuest/AnkiQuest-New", kind: "repo", label: "AnkiQuest-New", readable: true },
       { id: "AnkiQuest/AnkiQuest-Newer", kind: "repo", label: "AnkiQuest-Newer", readable: true },
-      { id: "AnkiQuest/Dev", kind: "repo", label: "Dev", readable: true },
+      { id: "AnkiQuest/Infra", kind: "repo", label: "Dev", readable: true },
       { id: "someone/upstream", kind: "external", label: "someone/upstream", readable: true },
       { id: "maven:org.example", kind: "package", label: "org.example", readable: true },
     ],
@@ -437,7 +437,7 @@ test("places gives nodes missing from LAYOUT a fixed place at the bottom of thei
   // New repositories join the infrastructure band in order of id, each to the right of the last.
   const [first, second] = [at.get("AnkiQuest/AnkiQuest-New")!, at.get("AnkiQuest/AnkiQuest-Newer")!];
   assert.equal(first.lane, "infra");
-  assert.ok(first.x > LAYOUT["AnkiQuest/Dev"].x && second.x > first.x);
+  assert.ok(first.x > LAYOUT["AnkiQuest/Infra"].x && second.x > first.x);
   assert.deepEqual(places(map), at);
   assert.deepEqual(clashes(at), []);
 });
