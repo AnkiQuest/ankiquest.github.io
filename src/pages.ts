@@ -4,6 +4,7 @@
 // origin, author and licence from Art's manifest. Pure functions; build.ts
 // writes the files and makes the previews.
 
+import { forkUrl, nightlyUrl, upstreamUrl, type App } from "./apps.ts";
 import { drawn, type Cell, type Companion, type Coverage, type Licence } from "./coverage.ts";
 import { licence as licenceOf, originName, type PackEntry, type Picture, type RetiredEntry, type SharedEntry } from "./manifest.ts";
 
@@ -11,7 +12,7 @@ import { licence as licenceOf, originName, type PackEntry, type Picture, type Re
 export const FILES = "files";
 
 /** Pages with fixed names; a companion id must not take one. */
-const FIXED = new Set(["index", "archive", "wiring", "mapping"]);
+const FIXED = new Set(["index", "archive", "wiring", "mapping", "apps"]);
 
 /** The issues that track the drawings still needed, by kind. */
 const ISSUES: Record<string, number> = {
@@ -135,7 +136,7 @@ function img(image: Image, alt: string): string {
 /** The page frame: head (with `head` added), the navigation and `body`. */
 function layout(coverage: Coverage, title: string, description: string, body: string, head = ""): string {
   const companions = coverage.companions.map((c) => `<a href="${esc(pageName(c))}">${esc(c.name)}</a>`);
-  const links = [`<a href="index.html">Matrix</a>`, ...companions, `<a href="archive.html">Archive</a>`, `<a href="mapping.html">Mapping</a>`, `<a href="wiring.html">Wiring</a>`];
+  const links = [`<a href="index.html">Matrix</a>`, ...companions, `<a href="archive.html">Archive</a>`, `<a href="mapping.html">Mapping</a>`, `<a href="apps.html">Apps</a>`, `<a href="wiring.html">Wiring</a>`];
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -497,4 +498,32 @@ export function mappingPage(coverage: Coverage): string {
 </div>
 </dialog>`;
   return layout(coverage, "AnkiQuest mapping tool", "Choose the picture each AnkiQuest companion shows for every pose, launcher icon and moment picture, and export it for Art.", body, head);
+}
+
+/** Escapes text and shows its `code` spans as code. */
+function withCode(text: string): string {
+  return esc(text).replace(/`([^`]+)`/g, "<code>$1</code>");
+}
+
+/** The apps that work with AnkiQuest, from AnkiQuest/Infra (apps.ts). */
+export function appsPage(coverage: Coverage, apps: App[]): string {
+  const rows = apps.map((app) => `<tr>
+<th scope="row"><a href="${esc(forkUrl(app))}">${esc(app.name)}</a></th>
+<td>${withCode(app.purpose)}</td>
+<td><a href="${esc(nightlyUrl(app))}">Nightly</a></td>
+<td><a href="${esc(upstreamUrl(app))}">${esc(app.upstream)}</a></td>
+</tr>`);
+  const table = apps.length === 0
+    ? "<p>This build had no AnkiQuest/Infra checkout, so it lists no apps.</p>"
+    : `<table>
+<thead><tr><th scope="col">App</th><th scope="col">What it does</th><th scope="col">Download</th><th scope="col">Upstream</th></tr></thead>
+<tbody>
+${rows.join("\n")}
+</tbody>
+</table>`;
+  const body = `<h1>Apps that work with AnkiQuest</h1>
+<p>AnkiQuest keeps forks of these AnkiDroid companion apps. Each fork works with AnkiQuest as well as AnkiDroid, and lets you choose when both are installed. The list follows <a href="https://github.com/AnkiQuest/Infra">AnkiQuest/Infra</a> and is rebuilt every day.</p>
+<p>Nightly is a debug build of the fork's <code>master</code>, for testing. Releases come from upstream.</p>
+${table}`;
+  return layout(coverage, "Apps that work with AnkiQuest", "AnkiDroid companion apps forked by AnkiQuest to work with AnkiQuest as well as AnkiDroid.", body);
 }
