@@ -32,6 +32,12 @@ const UNLOCKS = "tests/fixtures/companion_unlock.json";
 /** The `status` the unlock fixture gives a companion players can have. */
 const LIVE = "live";
 
+/**
+ * Server companion IDs that Art calls by another name. The server still calls Bluma `cow`; Art
+ * renamed her `bluma` in art-23. Drop the entry once the server's fixtures say `bluma`.
+ */
+const SERVER_IDS = new Map([["cow", "bluma"]]);
+
 /** The kinds of item, in report order; the first three are the core set. */
 const KINDS: Kind[] = [
   { kind: "core_mood", core: true },
@@ -129,7 +135,8 @@ function stages(server: string): Map<string, Stage> {
   };
   const found = new Map<string, Stage>([[STARTER, "live"]]);
   for (const entry of unlock.companions) {
-    found.set(entry.companion, entry.status === LIVE ? "live" : "planned");
+    const id = SERVER_IDS.get(entry.companion) ?? entry.companion;
+    found.set(id, entry.status === LIVE ? "live" : "planned");
   }
   return found;
 }

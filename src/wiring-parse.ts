@@ -1,6 +1,6 @@
 // Parsers for the files the wiring map reads: .gitmodules, flake.lock,
 // Gradle version catalogs and build files, Cargo.toml, GitHub workflows,
-// Maven metadata, AnkiQuest-Sync's workflows and AnkiQuest-Agents' table.
+// Maven metadata, AnkiQuest-Sync's workflows and Agents' table.
 // Pure functions of the file text, so the tests need no network.
 
 /** One `[submodule]` entry of a .gitmodules file. */
@@ -374,7 +374,7 @@ export function watched(text: string): Watched[] {
   return JSON.parse(text) as Watched[];
 }
 
-/** A row of the "Repositories" table in AnkiQuest-Agents' shared.md. */
+/** A row of the "Repositories" table in Agents' shared.md. */
 export interface RepoRow {
   repo: string;
   upstream?: string;

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T21:50:52.566Z",
+  "generated": "2026-12-06T19:17:26.528Z",
   "nodes": [
     {
       "id": "AnkiQuest/AnkiQuest-Server",
@@ -7,9 +7,9 @@
       "label": "AnkiQuest-Server",
       "readable": true,
       "url": "https://github.com/AnkiQuest/AnkiQuest-Server",
-      "purpose": "The server (Rust), its web pages (TypeScript), the API examples, the shared fixtures and the pose masters.",
+      "purpose": "The server (Rust), its web pages (TypeScript), the API examples and the shared fixtures.",
       "private": false,
-      "head": "be59a0d5790177b8f45d82997f2a07f01f0d4f7c"
+      "head": "8ea421a6f2eb27504c0a8ae91d96f614faf4ca23"
     },
     {
       "id": "AnkiQuest/AnkiQuest-Desktop",
@@ -19,7 +19,7 @@
       "url": "https://github.com/AnkiQuest/AnkiQuest-Desktop",
       "purpose": "The Anki desktop add-on (Python).",
       "private": false,
-      "head": "c66ed4c69d13fbba10345d2edbfa4b1661e7c831"
+      "head": "9033dc56b730faadaf7b27beb6f632ee88fd1c8c"
     },
     {
       "id": "AnkiQuest/AnkiQuest-Android",
@@ -29,7 +29,7 @@
       "url": "https://github.com/AnkiQuest/AnkiQuest-Android",
       "purpose": "The Android app (Kotlin): AnkiDroid with AnkiQuest added, and AnkiQuest Lite for stock AnkiDroid users (coming).",
       "private": false,
-      "head": "4f7c9001da0116fd159b578c63dd27391fe5d738"
+      "head": "495914f6468be5b62e6f6cef49e23545786f72ba"
     },
     {
       "id": "AnkiQuest/AnkiQuest-Anki",
@@ -39,7 +39,7 @@
       "url": "https://github.com/AnkiQuest/AnkiQuest-Anki",
       "purpose": "Anki's core for the Android app: upstream plus RWKV and FSRS-7.",
       "private": false,
-      "head": "e60f2d911dd7acff871a8c128236f3fcaeb15753"
+      "head": "3df5ec499739dcb01ca690c54dac17d45801f1c8"
     },
     {
       "id": "AnkiQuest/anki-core-i18n",
@@ -49,7 +49,7 @@
       "url": "https://github.com/AnkiQuest/anki-core-i18n",
       "purpose": "Anki's core strings, AnkiQuest-Anki's `ftl/core-repo`: upstream plus JSchoreels' FSRS-7 and RWKV strings.",
       "private": false,
-      "head": "9ae35852a7d2322611982fd61f62452cc1a952c0"
+      "head": "b96fcf56879053f03e3947a0cdd0869d2eae2ff2"
     },
     {
       "id": "AnkiQuest/anki-desktop-ftl",
@@ -59,7 +59,7 @@
       "url": "https://github.com/AnkiQuest/anki-desktop-ftl",
       "purpose": "Anki's desktop strings, AnkiQuest-Anki's `ftl/qt-repo`.",
       "private": false,
-      "head": "eb993f08f3c1f76a90f8d60e9bbeb64fabe12af6"
+      "head": "c7147eaa2c4eff2e3954578e3b0509c6089b5b3e"
     },
     {
       "id": "AnkiQuest/Anki-Android-Backend",
@@ -69,7 +69,7 @@
       "url": "https://github.com/AnkiQuest/Anki-Android-Backend",
       "purpose": "The app's Rust backend, built from AnkiQuest-Anki; published to Maven Central.",
       "private": false,
-      "head": "4e1a5c52827b3bccf71f3c383bad0f742c266fd0"
+      "head": "785be6da1bae4cc3dabb9c369d6c83e06edeed83"
     },
     {
       "id": "AnkiQuest/garmanki",
@@ -79,7 +79,7 @@
       "url": "https://github.com/AnkiQuest/garmanki",
       "purpose": "Garmin watch app and its Android companion.",
       "private": false,
-      "head": "570d324af1428250ac7e7b4dbb530d7f07e6482c"
+      "head": "ba79567005cba7dc866774dfbe09b14d30de5a44"
     },
     {
       "id": "AnkiQuest/ankidroid-mcp",
@@ -89,7 +89,7 @@
       "url": "https://github.com/AnkiQuest/ankidroid-mcp",
       "purpose": "MCP server on Android for AnkiDroid and AnkiQuest.",
       "private": false,
-      "head": "8e0a9c317ab70a41345d45c80b7c1af306043661"
+      "head": "a717af407b91beef260ee4aa4da85a65394643eb"
     },
     {
       "id": "AnkiQuest/AnkiconnectAndroid",
@@ -99,7 +99,7 @@
       "url": "https://github.com/AnkiQuest/AnkiconnectAndroid",
       "purpose": "AnkiConnect on Android for AnkiDroid and AnkiQuest.",
       "private": false,
-      "head": "4f54f1e020b38589b62161d527ed6d8398f87c17"
+      "head": "5803b4075b85f574afb57a6dce3ea5325a3a403a"
     },
     {
       "id": "AnkiQuest/Dev",
@@ -109,7 +109,7 @@
       "url": "https://github.com/AnkiQuest/Dev",
       "purpose": "The development environment: dev shells, toolchain pins, shared workflows and label set, NixOS on WSL, NixOS and nix-darwin modules, Windows and dev container setup.",
       "private": false,
-      "head": "0010ca0fd7a0d6216545c557df4e2fe45b1a6916"
+      "head": "7c725fed2be259b78fea947074849f91fd9041ff"
     },
     {
       "id": "AnkiQuest/Hosting",
@@ -128,17 +128,17 @@
       "url": "https://github.com/AnkiQuest/AnkiQuest-Sync",
       "purpose": "Scheduled jobs: fork sync, watched sources, `AGENTS.md` distribution.",
       "private": false,
-      "head": "fbb83051dd32dfc771ba4c591d01a95b04b9f0f8"
+      "head": "17364b8c2b5e0ac46a9378829ae089e382ef153e"
     },
     {
-      "id": "AnkiQuest/AnkiQuest-Agents",
+      "id": "AnkiQuest/Agents",
       "kind": "repo",
-      "label": "AnkiQuest-Agents",
+      "label": "Agents",
       "readable": true,
-      "url": "https://github.com/AnkiQuest/AnkiQuest-Agents",
+      "url": "https://github.com/AnkiQuest/Agents",
       "purpose": "The source of every `AGENTS.md`.",
       "private": false,
-      "head": "604a602e0f298f324ec25a591381de45e6bda264"
+      "head": "2e69d0567242d00f54c21f4e9e53be6657363595"
     },
     {
       "id": "AnkiQuest/AnkiQuest.github.io",
@@ -146,9 +146,9 @@
       "label": "AnkiQuest.github.io",
       "readable": true,
       "url": "https://github.com/AnkiQuest/AnkiQuest.github.io",
-      "purpose": "The art gallery (coming).",
+      "purpose": "Art: the pose masters, the archive, the exporter and the `art-<N>` releases, under `art/`. The art gallery (coming).",
       "private": false,
-      "head": "71aa9594206651f6a1ecc3c56a20cffef4fd31e3"
+      "head": "c381df466bff5a0df503a54ff9fdec9c8fc11b0d"
     },
     {
       "id": "float3/nixos",
@@ -167,7 +167,7 @@
       "url": "https://github.com/AnkiQuest/AnkiQuest-Art",
       "purpose": "The pose masters and every other companion picture, pinned as a release in each consumer's ankiquest-art.json.",
       "private": false,
-      "head": "e1773b57b655d6c6c8e991d160642d03f47dc1ee"
+      "head": "38dc90dea414fa517a06728ed62c9a026e427439"
     },
     {
       "id": "maven:org.ankiquest",
@@ -177,11 +177,25 @@
       "url": "https://central.sonatype.com/namespace/org.ankiquest"
     },
     {
-      "id": "JSchoreels/fsrs-rs",
+      "id": "ankitects/anki-core-i18n",
       "kind": "external",
-      "label": "JSchoreels/fsrs-rs",
+      "label": "ankitects/anki-core-i18n",
       "readable": true,
-      "url": "https://github.com/JSchoreels/fsrs-rs"
+      "url": "https://github.com/ankitects/anki-core-i18n"
+    },
+    {
+      "id": "ankitects/anki-desktop-ftl",
+      "kind": "external",
+      "label": "ankitects/anki-desktop-ftl",
+      "readable": true,
+      "url": "https://github.com/ankitects/anki-desktop-ftl"
+    },
+    {
+      "id": "open-spaced-repetition/fsrs-rs",
+      "kind": "external",
+      "label": "open-spaced-repetition/fsrs-rs",
+      "readable": true,
+      "url": "https://github.com/open-spaced-repetition/fsrs-rs"
     },
     {
       "id": "ankidroid/Anki-Android",
@@ -226,6 +240,20 @@
       "url": "https://github.com/KamWithK/AnkiconnectAndroid"
     },
     {
+      "id": "Pedrubik2000/kuma3-anki-backend",
+      "kind": "external",
+      "label": "Pedrubik2000/kuma3-anki-backend",
+      "readable": true,
+      "url": "https://github.com/Pedrubik2000/kuma3-anki-backend"
+    },
+    {
+      "id": "JSchoreels/anki-core-i18n",
+      "kind": "external",
+      "label": "JSchoreels/anki-core-i18n",
+      "readable": true,
+      "url": "https://github.com/JSchoreels/anki-core-i18n"
+    },
+    {
       "id": "JSchoreels/anki",
       "kind": "external",
       "label": "JSchoreels/anki",
@@ -238,27 +266,6 @@
       "label": "Pedrubik2000/kuma3-anki-core",
       "readable": true,
       "url": "https://github.com/Pedrubik2000/kuma3-anki-core"
-    },
-    {
-      "id": "Pedrubik2000/kuma3-anki-backend",
-      "kind": "external",
-      "label": "Pedrubik2000/kuma3-anki-backend",
-      "readable": true,
-      "url": "https://github.com/Pedrubik2000/kuma3-anki-backend"
-    },
-    {
-      "id": "open-spaced-repetition/fsrs-rs",
-      "kind": "external",
-      "label": "open-spaced-repetition/fsrs-rs",
-      "readable": true,
-      "url": "https://github.com/open-spaced-repetition/fsrs-rs"
-    },
-    {
-      "id": "Pedrubik2000/kuma3-anki-app",
-      "kind": "external",
-      "label": "Pedrubik2000/kuma3-anki-app",
-      "readable": true,
-      "url": "https://github.com/Pedrubik2000/kuma3-anki-app"
     },
     {
       "id": "module:AnkiQuest-Lite",
@@ -295,15 +302,15 @@
         "flake",
         "workflow"
       ],
-      "label": "flake input + reusable workflow (7), flake input dc3b0eb, 107 behind; reusable workflow master",
+      "label": "flake input + reusable workflow (7), flake input dc3b0eb, 112 behind; reusable workflow master",
       "status": "behind",
       "facts": [
         {
           "kind": "flake",
           "label": "ankiquest-dev",
           "pinned": "dc3b0eb41def26ac5ee5340b6cb0d3869acdc6fb",
-          "latest": "0010ca0fd7a0d6216545c557df4e2fe45b1a6916",
-          "behind": 107,
+          "latest": "7c725fed2be259b78fea947074849f91fd9041ff",
+          "behind": 112,
           "status": "behind",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Server/blob/HEAD/flake.lock"
         },
@@ -364,7 +371,7 @@
           "source": "https://github.com/AnkiQuest/AnkiQuest-Server/blob/HEAD/.github/workflows/ankiquest_labels.yml#L56"
         }
       ],
-      "behind": 107
+      "behind": 112
     },
     {
       "from": "AnkiQuest/Dev",
@@ -389,7 +396,7 @@
           "pinned": "master",
           "status": "current",
           "detail": "follows master",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Desktop/blob/HEAD/.github/workflows/ankiquest_labels.yml#L60"
+          "source": "https://github.com/AnkiQuest/AnkiQuest-Desktop/blob/HEAD/.github/workflows/ankiquest_labels.yml#L49"
         },
         {
           "kind": "workflow",
@@ -405,7 +412,7 @@
           "pinned": "master",
           "status": "current",
           "detail": "follows master",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Desktop/blob/HEAD/.github/workflows/ci.yml#L280"
+          "source": "https://github.com/AnkiQuest/AnkiQuest-Desktop/blob/HEAD/.github/workflows/ci.yml#L285"
         },
         {
           "kind": "workflow",
@@ -413,7 +420,7 @@
           "pinned": "master",
           "status": "current",
           "detail": "follows master",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Desktop/blob/HEAD/.github/workflows/ankiquest_labels.yml#L73"
+          "source": "https://github.com/AnkiQuest/AnkiQuest-Desktop/blob/HEAD/.github/workflows/ankiquest_labels.yml#L63"
         },
         {
           "kind": "workflow",
@@ -421,7 +428,7 @@
           "pinned": "master",
           "status": "current",
           "detail": "follows master",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Desktop/blob/HEAD/.github/workflows/ankiquest_labels.yml#L42"
+          "source": "https://github.com/AnkiQuest/AnkiQuest-Desktop/blob/HEAD/.github/workflows/ankiquest_labels.yml#L33"
         },
         {
           "kind": "workflow",
@@ -437,7 +444,7 @@
           "pinned": "master",
           "status": "current",
           "detail": "follows master",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Desktop/blob/HEAD/.github/workflows/ankiquest_labels.yml#L66"
+          "source": "https://github.com/AnkiQuest/AnkiQuest-Desktop/blob/HEAD/.github/workflows/ankiquest_labels.yml#L56"
         }
       ]
     },
@@ -448,15 +455,15 @@
         "flake",
         "workflow"
       ],
-      "label": "flake input + reusable workflow (8), flake input def791b, 26 behind; reusable workflow master",
+      "label": "flake input + reusable workflow (8), flake input def791b, 31 behind; reusable workflow master",
       "status": "behind",
       "facts": [
         {
           "kind": "flake",
           "label": "ankiquest-dev",
           "pinned": "def791bea947df80e5f9da6120a1ae77d12dfcfe",
-          "latest": "0010ca0fd7a0d6216545c557df4e2fe45b1a6916",
-          "behind": 26,
+          "latest": "7c725fed2be259b78fea947074849f91fd9041ff",
+          "behind": 31,
           "status": "behind",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Android/blob/HEAD/flake.lock"
         },
@@ -525,7 +532,7 @@
           "source": "https://github.com/AnkiQuest/AnkiQuest-Android/blob/HEAD/.github/workflows/ankiquest_labels.yml#L56"
         }
       ],
-      "behind": 26
+      "behind": 31
     },
     {
       "from": "maven:org.ankiquest",
@@ -547,24 +554,35 @@
       ]
     },
     {
-      "from": "other-upstream-dependencies",
+      "from": "ankitects/anki-core-i18n",
       "to": "AnkiQuest/AnkiQuest-Anki",
       "kinds": [
-        "submodule",
-        "cargo"
+        "submodule"
       ],
-      "label": "submodule (4) + Cargo pin (2), submodule 4992570, 132 behind; submodule 8a58eb9, 30 behind; submodule 57f2b6d; submodule 0c95589; Cargo pin 2c7c081; Cargo pin bb930b8, 108 behind",
+      "label": "submodule: ftl/core-repo, 4992570, 149 behind",
       "status": "behind",
       "facts": [
         {
           "kind": "submodule",
           "label": "ftl/core-repo",
           "pinned": "49925703d0e1c2328cae2b7f7ade286ed147976d",
-          "latest": "ba68c6e14647ae13561bdf723672a1ad0e62ccea",
-          "behind": 132,
+          "latest": "bc2dd1e438eaac7d3caad7ff61a2622dd452d710",
+          "behind": 149,
           "status": "behind",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Anki/blob/HEAD/.gitmodules"
-        },
+        }
+      ],
+      "behind": 149
+    },
+    {
+      "from": "ankitects/anki-desktop-ftl",
+      "to": "AnkiQuest/AnkiQuest-Anki",
+      "kinds": [
+        "submodule"
+      ],
+      "label": "submodule: ftl/qt-repo, 8a58eb9, 30 behind",
+      "status": "behind",
+      "facts": [
         {
           "kind": "submodule",
           "label": "ftl/qt-repo",
@@ -573,7 +591,20 @@
           "behind": 30,
           "status": "behind",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Anki/blob/HEAD/.gitmodules"
-        },
+        }
+      ],
+      "behind": 30
+    },
+    {
+      "from": "other-upstream-dependencies",
+      "to": "AnkiQuest/AnkiQuest-Anki",
+      "kinds": [
+        "submodule",
+        "cargo"
+      ],
+      "label": "submodule (2) + Cargo pin (2), submodule 57f2b6d; submodule 0c95589; Cargo pin 2c7c081; Cargo pin bb930b8, 108 behind",
+      "status": "behind",
+      "facts": [
         {
           "kind": "submodule",
           "label": "qt/installer/mac-template",
@@ -612,7 +643,8 @@
           "status": "behind",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Anki/blob/HEAD/Cargo.toml#L26"
         }
-      ]
+      ],
+      "behind": 108
     },
     {
       "from": "AnkiQuest/Dev",
@@ -621,17 +653,25 @@
         "flake",
         "workflow"
       ],
-      "label": "flake input + reusable workflow, flake input 16ac791, 94 behind; reusable workflow master",
+      "label": "flake input + reusable workflow (2), flake input 16ac791, 99 behind; reusable workflow master",
       "status": "behind",
       "facts": [
         {
           "kind": "flake",
           "label": "ankiquest-dev",
           "pinned": "16ac7913f4e1ab51bbd05c924f3384034bc09804",
-          "latest": "0010ca0fd7a0d6216545c557df4e2fe45b1a6916",
-          "behind": 94,
+          "latest": "7c725fed2be259b78fea947074849f91fd9041ff",
+          "behind": 99,
           "status": "behind",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Anki/blob/HEAD/flake.lock"
+        },
+        {
+          "kind": "workflow",
+          "label": "actions/nightly-release@master",
+          "pinned": "master",
+          "status": "current",
+          "detail": "follows master",
+          "source": "https://github.com/AnkiQuest/AnkiQuest-Anki/blob/HEAD/.github/workflows/ankiquest-nightly.yml#L52"
         },
         {
           "kind": "workflow",
@@ -642,33 +682,33 @@
           "source": "https://github.com/AnkiQuest/AnkiQuest-Anki/blob/HEAD/.github/workflows/ankiquest-zizmor.yml#L23"
         }
       ],
-      "behind": 94
+      "behind": 99
     },
     {
-      "from": "JSchoreels/fsrs-rs",
+      "from": "open-spaced-repetition/fsrs-rs",
       "to": "AnkiQuest/AnkiQuest-Anki",
       "kinds": [
         "watched",
         "cargo"
       ],
-      "label": "watched + Cargo pin, 4d829b6",
+      "label": "watched + Cargo pin, e5d5a43",
       "status": "current",
       "facts": [
         {
           "kind": "watched",
           "label": "main, Cargo pin moved by the sync job",
-          "purpose": "the fsrs-rs fork FSRS-7 depends on (Cargo.toml pins a commit)",
+          "purpose": "FSRS, with JSchoreels' FSRS-7 work merged (open-spaced-repetition/fsrs-rs#485); Cargo.toml pins a commit",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Sync/blob/HEAD/watched.json",
-          "pinned": "4d829b655310eca64362fd0b0075149ad1daa889",
-          "latest": "4d829b655310eca64362fd0b0075149ad1daa889",
+          "pinned": "e5d5a43b76df4fcc550247203ac53627d0720599",
+          "latest": "e5d5a43b76df4fcc550247203ac53627d0720599",
           "behind": 0,
           "status": "current"
         },
         {
           "kind": "cargo",
           "label": "crate fsrs",
-          "pinned": "4d829b655310eca64362fd0b0075149ad1daa889",
-          "latest": "4d829b655310eca64362fd0b0075149ad1daa889",
+          "pinned": "e5d5a43b76df4fcc550247203ac53627d0720599",
+          "latest": "e5d5a43b76df4fcc550247203ac53627d0720599",
           "behind": 0,
           "status": "current",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Anki/blob/HEAD/Cargo.toml#L34"
@@ -682,15 +722,15 @@
         "flake",
         "workflow"
       ],
-      "label": "flake input + reusable workflow, flake input def791b, 26 behind; reusable workflow master",
+      "label": "flake input + reusable workflow, flake input def791b, 31 behind; reusable workflow master",
       "status": "behind",
       "facts": [
         {
           "kind": "flake",
           "label": "ankiquest-dev",
           "pinned": "def791bea947df80e5f9da6120a1ae77d12dfcfe",
-          "latest": "0010ca0fd7a0d6216545c557df4e2fe45b1a6916",
-          "behind": 26,
+          "latest": "7c725fed2be259b78fea947074849f91fd9041ff",
+          "behind": 31,
           "status": "behind",
           "source": "https://github.com/AnkiQuest/anki-core-i18n/blob/HEAD/flake.lock"
         },
@@ -703,7 +743,7 @@
           "source": "https://github.com/AnkiQuest/anki-core-i18n/blob/HEAD/.github/workflows/ankiquest-nix.yml#L24"
         }
       ],
-      "behind": 26
+      "behind": 31
     },
     {
       "from": "AnkiQuest/Dev",
@@ -712,15 +752,15 @@
         "flake",
         "workflow"
       ],
-      "label": "flake input + reusable workflow, flake input def791b, 26 behind; reusable workflow master",
+      "label": "flake input + reusable workflow, flake input def791b, 31 behind; reusable workflow master",
       "status": "behind",
       "facts": [
         {
           "kind": "flake",
           "label": "ankiquest-dev",
           "pinned": "def791bea947df80e5f9da6120a1ae77d12dfcfe",
-          "latest": "0010ca0fd7a0d6216545c557df4e2fe45b1a6916",
-          "behind": 26,
+          "latest": "7c725fed2be259b78fea947074849f91fd9041ff",
+          "behind": 31,
           "status": "behind",
           "source": "https://github.com/AnkiQuest/anki-desktop-ftl/blob/HEAD/flake.lock"
         },
@@ -733,7 +773,7 @@
           "source": "https://github.com/AnkiQuest/anki-desktop-ftl/blob/HEAD/.github/workflows/ankiquest-nix.yml#L24"
         }
       ],
-      "behind": 26
+      "behind": 31
     },
     {
       "from": "AnkiQuest/AnkiQuest-Anki",
@@ -742,15 +782,15 @@
         "submodule",
         "cargo"
       ],
-      "label": "submodule + Cargo pin, d9b9adf, 6 behind",
+      "label": "submodule + Cargo pin, d9b9adf, 12 behind",
       "status": "behind",
       "facts": [
         {
           "kind": "submodule",
           "label": "anki",
           "pinned": "d9b9adf488a6676a5f8fc7150f771c7f4e3de2ac",
-          "latest": "e60f2d911dd7acff871a8c128236f3fcaeb15753",
-          "behind": 6,
+          "latest": "3df5ec499739dcb01ca690c54dac17d45801f1c8",
+          "behind": 12,
           "status": "behind",
           "detail": "follows master",
           "source": "https://github.com/AnkiQuest/Anki-Android-Backend/blob/HEAD/.gitmodules"
@@ -759,13 +799,13 @@
           "kind": "cargo",
           "label": "crates anki, anki_i18n, anki_io, anki_process, anki_proto, anki_proto_gen (through the anki submodule)",
           "pinned": "d9b9adf488a6676a5f8fc7150f771c7f4e3de2ac",
-          "latest": "e60f2d911dd7acff871a8c128236f3fcaeb15753",
-          "behind": 6,
+          "latest": "3df5ec499739dcb01ca690c54dac17d45801f1c8",
+          "behind": 12,
           "status": "behind",
           "source": "https://github.com/AnkiQuest/Anki-Android-Backend/blob/HEAD/build_rust/Cargo.toml#L12"
         }
       ],
-      "behind": 6
+      "behind": 12
     },
     {
       "from": "other-upstream-dependencies",
@@ -773,20 +813,20 @@
       "kinds": [
         "flake"
       ],
-      "label": "flake input: ankiquest-dev, 16ac791, 94 behind",
+      "label": "flake input: ankiquest-dev, 16ac791, 99 behind",
       "status": "behind",
       "facts": [
         {
           "kind": "flake",
           "label": "ankiquest-dev",
           "pinned": "16ac7913f4e1ab51bbd05c924f3384034bc09804",
-          "latest": "0010ca0fd7a0d6216545c557df4e2fe45b1a6916",
-          "behind": 94,
+          "latest": "7c725fed2be259b78fea947074849f91fd9041ff",
+          "behind": 99,
           "status": "behind",
           "source": "https://github.com/AnkiQuest/Anki-Android-Backend/blob/HEAD/flake.lock"
         }
       ],
-      "behind": 94
+      "behind": 99
     },
     {
       "from": "AnkiQuest/Dev",
@@ -833,15 +873,15 @@
         "flake",
         "workflow"
       ],
-      "label": "flake input + reusable workflow (4), flake input 490953a, 23 behind; reusable workflow master",
+      "label": "flake input + reusable workflow (4), flake input 490953a, 28 behind; reusable workflow master",
       "status": "behind",
       "facts": [
         {
           "kind": "flake",
           "label": "ankiquest-dev",
           "pinned": "490953a7f1c53cc2c6daa4f3e5abf7584b0e51b1",
-          "latest": "0010ca0fd7a0d6216545c557df4e2fe45b1a6916",
-          "behind": 23,
+          "latest": "7c725fed2be259b78fea947074849f91fd9041ff",
+          "behind": 28,
           "status": "behind",
           "source": "https://github.com/AnkiQuest/garmanki/blob/HEAD/flake.lock"
         },
@@ -878,7 +918,7 @@
           "source": "https://github.com/AnkiQuest/garmanki/blob/HEAD/.github/workflows/ankiquest-zizmor.yml#L25"
         }
       ],
-      "behind": 23
+      "behind": 28
     },
     {
       "from": "AnkiQuest/AnkiQuest-Android",
@@ -912,15 +952,15 @@
         "flake",
         "workflow"
       ],
-      "label": "flake input + reusable workflow (4), flake input 490953a, 23 behind; reusable workflow master",
+      "label": "flake input + reusable workflow (4), flake input 490953a, 28 behind; reusable workflow master",
       "status": "behind",
       "facts": [
         {
           "kind": "flake",
           "label": "ankiquest-dev",
           "pinned": "490953a7f1c53cc2c6daa4f3e5abf7584b0e51b1",
-          "latest": "0010ca0fd7a0d6216545c557df4e2fe45b1a6916",
-          "behind": 23,
+          "latest": "7c725fed2be259b78fea947074849f91fd9041ff",
+          "behind": 28,
           "status": "behind",
           "source": "https://github.com/AnkiQuest/ankidroid-mcp/blob/HEAD/flake.lock"
         },
@@ -957,7 +997,7 @@
           "source": "https://github.com/AnkiQuest/ankidroid-mcp/blob/HEAD/.github/workflows/ankiquest-zizmor.yml#L25"
         }
       ],
-      "behind": 23
+      "behind": 28
     },
     {
       "from": "AnkiQuest/AnkiQuest-Android",
@@ -991,15 +1031,15 @@
         "flake",
         "workflow"
       ],
-      "label": "flake input + reusable workflow (4), flake input 490953a, 23 behind; reusable workflow master",
+      "label": "flake input + reusable workflow (4), flake input 490953a, 28 behind; reusable workflow master",
       "status": "behind",
       "facts": [
         {
           "kind": "flake",
           "label": "ankiquest-dev",
           "pinned": "490953a7f1c53cc2c6daa4f3e5abf7584b0e51b1",
-          "latest": "0010ca0fd7a0d6216545c557df4e2fe45b1a6916",
-          "behind": 23,
+          "latest": "7c725fed2be259b78fea947074849f91fd9041ff",
+          "behind": 28,
           "status": "behind",
           "source": "https://github.com/AnkiQuest/AnkiconnectAndroid/blob/HEAD/flake.lock"
         },
@@ -1036,7 +1076,7 @@
           "source": "https://github.com/AnkiQuest/AnkiconnectAndroid/blob/HEAD/.github/workflows/ankiquest-zizmor.yml#L25"
         }
       ],
-      "behind": 23
+      "behind": 28
     },
     {
       "from": "ankidroid/Anki-Android",
@@ -1062,15 +1102,15 @@
         "flake",
         "workflow"
       ],
-      "label": "flake input + reusable workflow (2), flake input cae83d2, 30 behind; reusable workflow master",
+      "label": "flake input + reusable workflow (2), flake input cae83d2, 35 behind; reusable workflow master",
       "status": "behind",
       "facts": [
         {
           "kind": "flake",
           "label": "ankiquest-dev",
           "pinned": "cae83d2f6dce5908a8c7e42b75d15a466f18ae72",
-          "latest": "0010ca0fd7a0d6216545c557df4e2fe45b1a6916",
-          "behind": 30,
+          "latest": "7c725fed2be259b78fea947074849f91fd9041ff",
+          "behind": 35,
           "status": "behind",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Sync/blob/HEAD/flake.lock"
         },
@@ -1091,51 +1131,52 @@
           "source": "https://github.com/AnkiQuest/AnkiQuest-Sync/blob/HEAD/.github/workflows/check.yml#L38"
         }
       ],
-      "behind": 30
+      "behind": 35
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Agents",
+      "from": "AnkiQuest/Agents",
       "to": "AnkiQuest/AnkiQuest-Sync",
       "kinds": [
         "checkout",
         "agents"
       ],
-      "label": "CI checkout + AGENTS.md, matches",
-      "status": "current",
+      "label": "CI checkout + AGENTS.md, differs, out of date",
+      "status": "behind",
       "facts": [
         {
           "kind": "checkout",
           "label": "checked out by agents.yml, sync.yml",
           "status": "none",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Sync/blob/HEAD/.github/workflows/agents.yml#L78"
+          "source": "https://github.com/AnkiQuest/AnkiQuest-Sync/blob/HEAD/.github/workflows/agents.yml#L79"
         },
         {
           "kind": "agents",
           "label": "AGENTS.md",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/repos/AnkiQuest-Sync.md",
-          "pinned": "matches",
-          "status": "current"
+          "source": "https://github.com/AnkiQuest/Agents/blob/HEAD/repos/AnkiQuest-Sync.md",
+          "pinned": "differs",
+          "status": "behind",
+          "detail": "differs from Agents"
         }
       ]
     },
     {
       "from": "AnkiQuest/Dev",
-      "to": "AnkiQuest/AnkiQuest-Agents",
+      "to": "AnkiQuest/Agents",
       "kinds": [
         "flake",
         "workflow"
       ],
-      "label": "flake input + reusable workflow, flake input cae83d2, 30 behind; reusable workflow master",
+      "label": "flake input + reusable workflow, flake input cae83d2, 35 behind; reusable workflow master",
       "status": "behind",
       "facts": [
         {
           "kind": "flake",
           "label": "ankiquest-dev",
           "pinned": "cae83d2f6dce5908a8c7e42b75d15a466f18ae72",
-          "latest": "0010ca0fd7a0d6216545c557df4e2fe45b1a6916",
-          "behind": 30,
+          "latest": "7c725fed2be259b78fea947074849f91fd9041ff",
+          "behind": 35,
           "status": "behind",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/flake.lock"
+          "source": "https://github.com/AnkiQuest/Agents/blob/HEAD/flake.lock"
         },
         {
           "kind": "workflow",
@@ -1143,10 +1184,10 @@
           "pinned": "master",
           "status": "current",
           "detail": "follows master",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/.github/workflows/agents.yml#L31"
+          "source": "https://github.com/AnkiQuest/Agents/blob/HEAD/.github/workflows/agents.yml#L31"
         }
       ],
-      "behind": 30
+      "behind": 35
     },
     {
       "from": "AnkiQuest/Dev",
@@ -1155,17 +1196,25 @@
         "flake",
         "workflow"
       ],
-      "label": "flake input + reusable workflow, flake input 490953a, 23 behind; reusable workflow master",
+      "label": "flake input + reusable workflow (2), flake input 490953a, 28 behind; reusable workflow master",
       "status": "behind",
       "facts": [
         {
           "kind": "flake",
           "label": "ankiquest-dev",
           "pinned": "490953a7f1c53cc2c6daa4f3e5abf7584b0e51b1",
-          "latest": "0010ca0fd7a0d6216545c557df4e2fe45b1a6916",
-          "behind": 23,
+          "latest": "7c725fed2be259b78fea947074849f91fd9041ff",
+          "behind": 28,
           "status": "behind",
           "source": "https://github.com/AnkiQuest/AnkiQuest.github.io/blob/HEAD/flake.lock"
+        },
+        {
+          "kind": "workflow",
+          "label": "actions/code-changed@master",
+          "pinned": "master",
+          "status": "current",
+          "detail": "follows master",
+          "source": "https://github.com/AnkiQuest/AnkiQuest.github.io/blob/HEAD/.github/workflows/art-check.yml#L39"
         },
         {
           "kind": "workflow",
@@ -1176,7 +1225,7 @@
           "source": "https://github.com/AnkiQuest/AnkiQuest.github.io/blob/HEAD/.github/workflows/zizmor.yml#L24"
         }
       ],
-      "behind": 23
+      "behind": 28
     },
     {
       "from": "AnkiQuest/AnkiQuest-Server",
@@ -1228,21 +1277,21 @@
       "kinds": [
         "upstream"
       ],
-      "label": "upstream merge: main merged by the sync job, 295eb57, 1 behind",
+      "label": "upstream merge: main merged by the sync job, 295eb57, 2 behind",
       "status": "behind",
       "facts": [
         {
           "kind": "upstream",
           "label": "main merged by the sync job",
           "pinned": "295eb5733e3ff108f545c1952edf25e83e0a6456",
-          "latest": "c911e649203069b5ecf5c7355f1234f0403bf5c9",
-          "behind": 1,
+          "latest": "292fe1c6df8d1ccd2f1e0532b566ef4217423985",
+          "behind": 2,
           "status": "behind",
-          "detail": "1837 commits of ours on top",
+          "detail": "1844 commits of ours on top; open: https://github.com/AnkiQuest/AnkiQuest-Android/pull/632",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Sync/blob/HEAD/forks.json"
         }
       ],
-      "behind": 1
+      "behind": 2
     },
     {
       "from": "ankitects/anki",
@@ -1260,7 +1309,7 @@
           "latest": "85cbebeeb750588d82d26d1b9567da44a32881d0",
           "behind": 5,
           "status": "behind",
-          "detail": "96 commits of ours on top; open: https://github.com/AnkiQuest/AnkiQuest-Anki/pull/43",
+          "detail": "102 commits of ours on top; open: https://github.com/AnkiQuest/AnkiQuest-Anki/pull/43",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Sync/blob/HEAD/forks.json"
         }
       ],
@@ -1283,7 +1332,7 @@
           "latest": "32ff85901886565ec5921674a1465e5ebc765252",
           "behind": 0,
           "status": "current",
-          "detail": "187 commits of ours on top",
+          "detail": "189 commits of ours on top",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Sync/blob/HEAD/forks.json"
         },
         {
@@ -1332,7 +1381,7 @@
           "latest": "d9f852141ee6ac6dd7ab371b88e292e02825145b",
           "behind": 0,
           "status": "current",
-          "detail": "90 commits of ours on top",
+          "detail": "92 commits of ours on top",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Sync/blob/HEAD/forks.json"
         }
       ]
@@ -1353,7 +1402,7 @@
           "latest": "e96e6a44d75bf0246ecd72b42edfd419da8cdee1",
           "behind": 0,
           "status": "current",
-          "detail": "79 commits of ours on top",
+          "detail": "81 commits of ours on top",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Sync/blob/HEAD/forks.json"
         }
       ]
@@ -1374,56 +1423,53 @@
           "latest": "93ee1a15b5b9ac174c14eb98f96d73b49c95c9e6",
           "behind": 0,
           "status": "current",
-          "detail": "77 commits of ours on top",
+          "detail": "79 commits of ours on top",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Sync/blob/HEAD/forks.json"
         }
       ]
     },
     {
-      "from": "JSchoreels/anki",
-      "to": "AnkiQuest/AnkiQuest-Anki",
+      "from": "ankitects/anki-core-i18n",
+      "to": "AnkiQuest/anki-core-i18n",
       "kinds": [
-        "watched"
+        "upstream"
       ],
-      "label": "watched: main merged by the sync job, bfc5b05, 852 behind",
+      "label": "upstream merge: main merged by the sync job, 7d76470, 7 behind",
       "status": "behind",
       "facts": [
         {
-          "kind": "watched",
+          "kind": "upstream",
           "label": "main merged by the sync job",
-          "pinned": "bfc5b058033b58866513f0c0053dc8d8baea48ed",
-          "latest": "1218a6118bf0365e82a97ccfc1cd959782ca76a8",
-          "behind": 852,
+          "pinned": "7d76470264da2f0cfd584974169a53dd9812d99e",
+          "latest": "bc2dd1e438eaac7d3caad7ff61a2622dd452d710",
+          "behind": 7,
           "status": "behind",
-          "purpose": "FSRS-7 and the RWKV engine, carried on our master",
-          "detail": "147 commits of ours on top; open: https://github.com/AnkiQuest/AnkiQuest-Anki/pull/28",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Sync/blob/HEAD/watched.json"
+          "detail": "24 commits of ours on top",
+          "source": "https://github.com/AnkiQuest/AnkiQuest-Sync/blob/HEAD/forks.json"
         }
       ],
-      "behind": 852
+      "behind": 7
     },
     {
-      "from": "Pedrubik2000/kuma3-anki-core",
-      "to": "AnkiQuest/AnkiQuest-Anki",
+      "from": "ankitects/anki-desktop-ftl",
+      "to": "AnkiQuest/anki-desktop-ftl",
       "kinds": [
-        "watched"
+        "upstream"
       ],
-      "label": "watched: rwkv merged by the sync job, bfc5b05, 1154 behind",
-      "status": "behind",
+      "label": "upstream merge: main merged by the sync job, 1ad6444",
+      "status": "current",
       "facts": [
         {
-          "kind": "watched",
-          "label": "rwkv merged by the sync job",
-          "pinned": "bfc5b058033b58866513f0c0053dc8d8baea48ed",
-          "latest": "4bd0770ebad7d4d0c97a75aab514ae713c0421ad",
-          "behind": 1154,
-          "status": "behind",
-          "purpose": "kuma3's offline RWKV scheduler, carried on our master",
-          "detail": "147 commits of ours on top",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Sync/blob/HEAD/watched.json"
+          "kind": "upstream",
+          "label": "main merged by the sync job",
+          "pinned": "1ad6444c42ca022fbf848c667c995b96a5148fa7",
+          "latest": "1ad6444c42ca022fbf848c667c995b96a5148fa7",
+          "behind": 0,
+          "status": "current",
+          "detail": "5 commits of ours on top",
+          "source": "https://github.com/AnkiQuest/AnkiQuest-Sync/blob/HEAD/forks.json"
         }
-      ],
-      "behind": 1154
+      ]
     },
     {
       "from": "Pedrubik2000/kuma3-anki-backend",
@@ -1442,94 +1488,112 @@
           "behind": 1,
           "status": "behind",
           "purpose": "kuma3's backend wiring, carried on our master",
-          "detail": "147 commits of ours on top",
+          "detail": "149 commits of ours on top; open: https://github.com/AnkiQuest/Anki-Android-Backend/pull/33",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Sync/blob/HEAD/watched.json"
         }
       ],
       "behind": 1
     },
     {
-      "from": "open-spaced-repetition/fsrs-rs",
+      "from": "JSchoreels/anki-core-i18n",
+      "to": "AnkiQuest/anki-core-i18n",
+      "kinds": [
+        "watched"
+      ],
+      "label": "watched: fsrs7-i18n merged by the sync job, 9a2a5fd",
+      "status": "current",
+      "facts": [
+        {
+          "kind": "watched",
+          "label": "fsrs7-i18n merged by the sync job",
+          "pinned": "9a2a5fd8259102c336008eecc8f9a3dad0380e20",
+          "latest": "9a2a5fd8259102c336008eecc8f9a3dad0380e20",
+          "behind": 0,
+          "status": "current",
+          "purpose": "the strings of JSchoreels' FSRS-7 and RWKV work, carried on our master",
+          "detail": "211 commits of ours on top",
+          "source": "https://github.com/AnkiQuest/AnkiQuest-Sync/blob/HEAD/watched.json"
+        }
+      ]
+    },
+    {
+      "from": "JSchoreels/anki",
       "to": "AnkiQuest/AnkiQuest-Anki",
       "kinds": [
         "watched"
       ],
-      "label": "watched: main, ported by hand, 9fb0392, 3 behind",
-      "status": "behind",
+      "label": "watched: main, ported by hand, unknown",
+      "status": "unknown",
       "facts": [
         {
           "kind": "watched",
           "label": "main, ported by hand",
-          "purpose": "upstream of JSchoreels/fsrs-rs; its changes reach us once JSchoreels/fsrs-rs takes them",
+          "purpose": "Review complete filtered FSRS-7 and RWKV source histories while excluding non-redistributable model files.",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Sync/blob/HEAD/watched.json",
-          "pinned": "9fb03928d8c8fd84f5b9df2b2f6ddc631e6cae81",
-          "latest": "e5d5a43b76df4fcc550247203ac53627d0720599",
-          "behind": 3,
-          "status": "behind"
+          "latest": "0afd90e6d15b0b0bb91f8f52c0de46206f42e6fe",
+          "status": "unknown"
         }
-      ],
-      "behind": 3
+      ]
     },
     {
-      "from": "Pedrubik2000/kuma3-anki-app",
-      "to": "AnkiQuest/AnkiQuest-Android",
+      "from": "Pedrubik2000/kuma3-anki-core",
+      "to": "AnkiQuest/AnkiQuest-Anki",
       "kinds": [
         "watched"
       ],
-      "label": "watched: rwkv, ported by hand, 617683a, 37 behind",
-      "status": "behind",
+      "label": "watched: rwkv, ported by hand, unknown",
+      "status": "unknown",
       "facts": [
         {
           "kind": "watched",
           "label": "rwkv, ported by hand",
-          "purpose": "kuma3's app side of RWKV (RwkvOffline.kt, deck options), ported by hand: it is a different app",
+          "purpose": "Review the offline scheduler's complete filtered source history while excluding non-redistributable model files.",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Sync/blob/HEAD/watched.json",
-          "pinned": "617683ad03ac8ae661763ccf98733277f753f3d2",
-          "latest": "a895e350f9e3b88be5f75e91a89d6699dfce8058",
-          "behind": 37,
-          "status": "behind"
+          "latest": "4bd0770ebad7d4d0c97a75aab514ae713c0421ad",
+          "status": "unknown"
         }
-      ],
-      "behind": 37
+      ]
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Agents",
+      "from": "AnkiQuest/Agents",
       "to": "AnkiQuest/AnkiQuest-Server",
       "kinds": [
         "agents"
       ],
-      "label": "AGENTS.md, matches",
-      "status": "current",
+      "label": "AGENTS.md, differs, out of date",
+      "status": "behind",
       "facts": [
         {
           "kind": "agents",
           "label": "AGENTS.md",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/repos/AnkiQuest-Server.md",
-          "pinned": "matches",
-          "status": "current"
+          "source": "https://github.com/AnkiQuest/Agents/blob/HEAD/repos/AnkiQuest-Server.md",
+          "pinned": "differs",
+          "status": "behind",
+          "detail": "differs from Agents"
         }
       ]
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Agents",
+      "from": "AnkiQuest/Agents",
       "to": "AnkiQuest/AnkiQuest-Desktop",
       "kinds": [
         "agents"
       ],
-      "label": "AGENTS.md, matches",
-      "status": "current",
+      "label": "AGENTS.md, differs, out of date",
+      "status": "behind",
       "facts": [
         {
           "kind": "agents",
           "label": "AGENTS.md",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/repos/AnkiQuest-Desktop.md",
-          "pinned": "matches",
-          "status": "current"
+          "source": "https://github.com/AnkiQuest/Agents/blob/HEAD/repos/AnkiQuest-Desktop.md",
+          "pinned": "differs",
+          "status": "behind",
+          "detail": "differs from Agents"
         }
       ]
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Agents",
+      "from": "AnkiQuest/Agents",
       "to": "AnkiQuest/AnkiQuest-Android",
       "kinds": [
         "agents"
@@ -1540,15 +1604,15 @@
         {
           "kind": "agents",
           "label": "AGENTS.md",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/repos/AnkiQuest-Android.md",
+          "source": "https://github.com/AnkiQuest/Agents/blob/HEAD/repos/AnkiQuest-Android.md",
           "pinned": "differs",
           "status": "behind",
-          "detail": "differs from AnkiQuest-Agents"
+          "detail": "differs from Agents; open: https://github.com/AnkiQuest/AnkiQuest-Android/pull/637"
         }
       ]
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Agents",
+      "from": "AnkiQuest/Agents",
       "to": "AnkiQuest/AnkiQuest-Anki",
       "kinds": [
         "agents"
@@ -1559,15 +1623,15 @@
         {
           "kind": "agents",
           "label": "AGENTS.md",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/repos/AnkiQuest-Anki.md",
+          "source": "https://github.com/AnkiQuest/Agents/blob/HEAD/repos/AnkiQuest-Anki.md",
           "pinned": "differs",
           "status": "behind",
-          "detail": "differs from AnkiQuest-Agents"
+          "detail": "differs from Agents"
         }
       ]
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Agents",
+      "from": "AnkiQuest/Agents",
       "to": "AnkiQuest/anki-core-i18n",
       "kinds": [
         "agents"
@@ -1578,15 +1642,15 @@
         {
           "kind": "agents",
           "label": "AGENTS.md",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/repos/anki-core-i18n.md",
+          "source": "https://github.com/AnkiQuest/Agents/blob/HEAD/repos/anki-core-i18n.md",
           "pinned": "differs",
           "status": "behind",
-          "detail": "not in AnkiQuest-Sync's TARGETS; no AGENTS.md"
+          "detail": "differs from Agents"
         }
       ]
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Agents",
+      "from": "AnkiQuest/Agents",
       "to": "AnkiQuest/anki-desktop-ftl",
       "kinds": [
         "agents"
@@ -1597,33 +1661,34 @@
         {
           "kind": "agents",
           "label": "AGENTS.md",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/repos/anki-desktop-ftl.md",
+          "source": "https://github.com/AnkiQuest/Agents/blob/HEAD/repos/anki-desktop-ftl.md",
           "pinned": "differs",
           "status": "behind",
-          "detail": "not in AnkiQuest-Sync's TARGETS; no AGENTS.md"
+          "detail": "differs from Agents"
         }
       ]
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Agents",
+      "from": "AnkiQuest/Agents",
       "to": "AnkiQuest/Anki-Android-Backend",
       "kinds": [
         "agents"
       ],
-      "label": "AGENTS.md, matches",
-      "status": "current",
+      "label": "AGENTS.md, differs, out of date",
+      "status": "behind",
       "facts": [
         {
           "kind": "agents",
           "label": "AGENTS.md",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/repos/Anki-Android-Backend.md",
-          "pinned": "matches",
-          "status": "current"
+          "source": "https://github.com/AnkiQuest/Agents/blob/HEAD/repos/Anki-Android-Backend.md",
+          "pinned": "differs",
+          "status": "behind",
+          "detail": "differs from Agents"
         }
       ]
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Agents",
+      "from": "AnkiQuest/Agents",
       "to": "AnkiQuest/garmanki",
       "kinds": [
         "agents"
@@ -1634,15 +1699,15 @@
         {
           "kind": "agents",
           "label": "AGENTS.md",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/repos/garmanki.md",
+          "source": "https://github.com/AnkiQuest/Agents/blob/HEAD/repos/garmanki.md",
           "pinned": "differs",
           "status": "behind",
-          "detail": "differs from AnkiQuest-Agents"
+          "detail": "differs from Agents"
         }
       ]
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Agents",
+      "from": "AnkiQuest/Agents",
       "to": "AnkiQuest/ankidroid-mcp",
       "kinds": [
         "agents"
@@ -1653,51 +1718,53 @@
         {
           "kind": "agents",
           "label": "AGENTS.md",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/repos/ankidroid-mcp.md",
+          "source": "https://github.com/AnkiQuest/Agents/blob/HEAD/repos/ankidroid-mcp.md",
           "pinned": "differs",
           "status": "behind",
-          "detail": "differs from AnkiQuest-Agents"
+          "detail": "differs from Agents"
         }
       ]
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Agents",
+      "from": "AnkiQuest/Agents",
       "to": "AnkiQuest/AnkiconnectAndroid",
       "kinds": [
         "agents"
       ],
-      "label": "AGENTS.md, matches",
-      "status": "current",
+      "label": "AGENTS.md, differs, out of date",
+      "status": "behind",
       "facts": [
         {
           "kind": "agents",
           "label": "AGENTS.md",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/repos/AnkiconnectAndroid.md",
-          "pinned": "matches",
-          "status": "current"
+          "source": "https://github.com/AnkiQuest/Agents/blob/HEAD/repos/AnkiconnectAndroid.md",
+          "pinned": "differs",
+          "status": "behind",
+          "detail": "differs from Agents"
         }
       ]
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Agents",
+      "from": "AnkiQuest/Agents",
       "to": "AnkiQuest/Dev",
       "kinds": [
         "agents"
       ],
-      "label": "AGENTS.md, matches",
-      "status": "current",
+      "label": "AGENTS.md, differs, out of date",
+      "status": "behind",
       "facts": [
         {
           "kind": "agents",
           "label": "AGENTS.md",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/repos/Dev.md",
-          "pinned": "matches",
-          "status": "current"
+          "source": "https://github.com/AnkiQuest/Agents/blob/HEAD/repos/Dev.md",
+          "pinned": "differs",
+          "status": "behind",
+          "detail": "differs from Agents"
         }
       ]
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Agents",
+      "from": "AnkiQuest/Agents",
       "to": "AnkiQuest/Hosting",
       "kinds": [
         "agents"
@@ -1713,56 +1780,40 @@
       ]
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Agents",
-      "to": "AnkiQuest/AnkiQuest-Agents",
+      "from": "AnkiQuest/Agents",
+      "to": "AnkiQuest/Agents",
       "kinds": [
         "agents"
       ],
-      "label": "AGENTS.md, matches",
-      "status": "current",
+      "label": "AGENTS.md, differs, out of date",
+      "status": "behind",
       "facts": [
         {
           "kind": "agents",
           "label": "AGENTS.md",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/repos/AnkiQuest-Agents.md",
-          "pinned": "matches",
-          "status": "current"
+          "source": "https://github.com/AnkiQuest/Agents/blob/HEAD/repos/Agents.md",
+          "pinned": "differs",
+          "status": "behind",
+          "detail": "differs from Agents"
         }
       ]
     },
     {
-      "from": "AnkiQuest/AnkiQuest-Agents",
+      "from": "AnkiQuest/Agents",
       "to": "AnkiQuest/AnkiQuest.github.io",
       "kinds": [
         "agents"
       ],
-      "label": "AGENTS.md, matches",
-      "status": "current",
+      "label": "AGENTS.md, differs, out of date",
+      "status": "behind",
       "facts": [
         {
           "kind": "agents",
           "label": "AGENTS.md",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/repos/AnkiQuest.github.io.md",
-          "pinned": "matches",
-          "status": "current"
-        }
-      ]
-    },
-    {
-      "from": "AnkiQuest/AnkiQuest-Agents",
-      "to": "AnkiQuest/AnkiQuest-Art",
-      "kinds": [
-        "agents"
-      ],
-      "label": "AGENTS.md, matches",
-      "status": "current",
-      "facts": [
-        {
-          "kind": "agents",
-          "label": "AGENTS.md",
-          "source": "https://github.com/AnkiQuest/AnkiQuest-Agents/blob/HEAD/repos/AnkiQuest-Art.md",
-          "pinned": "matches",
-          "status": "current"
+          "source": "https://github.com/AnkiQuest/Agents/blob/HEAD/repos/AnkiQuest.github.io.md",
+          "pinned": "differs",
+          "status": "behind",
+          "detail": "differs from Agents"
         }
       ]
     },
@@ -1824,13 +1875,13 @@
       "kinds": [
         "art"
       ],
-      "label": "art release pin: art-22, art-22",
+      "label": "art release pin: art-23, art-23",
       "status": "current",
       "facts": [
         {
           "kind": "art",
-          "label": "art-22",
-          "pinned": "art-22",
+          "label": "art-23",
+          "pinned": "art-23",
           "status": "current",
           "detail": "pinned in ankiquest-art.json",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Server/blob/HEAD/ankiquest-art.json"
@@ -1843,13 +1894,13 @@
       "kinds": [
         "art"
       ],
-      "label": "art release pin: art-22, art-22",
+      "label": "art release pin: art-23, art-23",
       "status": "current",
       "facts": [
         {
           "kind": "art",
-          "label": "art-22",
-          "pinned": "art-22",
+          "label": "art-23",
+          "pinned": "art-23",
           "status": "current",
           "detail": "pinned in ankiquest-art.json",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Android/blob/HEAD/ankiquest-art.json"
@@ -1862,13 +1913,13 @@
       "kinds": [
         "art"
       ],
-      "label": "art release pin: art-22, art-22",
+      "label": "art release pin: art-23, art-23",
       "status": "current",
       "facts": [
         {
           "kind": "art",
-          "label": "art-22",
-          "pinned": "art-22",
+          "label": "art-23",
+          "pinned": "art-23",
           "status": "current",
           "detail": "pinned in ankiquest-art.json",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Desktop/blob/HEAD/ankiquest-art.json"
@@ -1881,13 +1932,13 @@
       "kinds": [
         "art"
       ],
-      "label": "art release pin: art-22, art-22",
+      "label": "art release pin: art-23, art-23",
       "status": "current",
       "facts": [
         {
           "kind": "art",
-          "label": "art-22",
-          "pinned": "art-22",
+          "label": "art-23",
+          "pinned": "art-23",
           "status": "current",
           "detail": "pinned in ankiquest-art.json",
           "source": "https://github.com/AnkiQuest/AnkiQuest.github.io/blob/HEAD/ankiquest-art.json"
@@ -2026,8 +2077,5 @@
       ]
     }
   ],
-  "notes": [
-    "AnkiQuest/anki-core-i18n: shared.md names upstream ankitects/anki-core-i18n, but forks.json does not sync it.",
-    "AnkiQuest/anki-desktop-ftl: shared.md names upstream ankitects/anki-desktop-ftl, but forks.json does not sync it."
-  ]
+  "notes": []
 }
