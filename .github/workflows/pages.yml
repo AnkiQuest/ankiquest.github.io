@@ -56,7 +56,7 @@ jobs:
           path: server
           persist-credentials: false
           sparse-checkout: tests/fixtures
-      # Node and cwebp come from the dev shell (AnkiQuest/Dev's gallery shell).
+      # Node and cwebp come from the dev shell (AnkiQuest/Infra's gallery shell).
       - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
         with:
           extra_nix_config: |
