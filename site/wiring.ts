@@ -252,7 +252,7 @@ export const LAYOUT: Record<string, Place> = {
   "AnkiQuest/AnkiQuest.github.io": { lane: "server", x: X.serverSide, row: 5.2 },
 
   // Shared infrastructure, along the bottom.
-  "AnkiQuest/Infra": { lane: "infra", x: X.upstream, row: INFRA_ROW },
+  "AnkiQuest/Dev": { lane: "infra", x: X.upstream, row: INFRA_ROW },
   "AnkiQuest/Agents": { lane: "infra", x: X.core, row: INFRA_ROW },
   "AnkiQuest/AnkiQuest-Sync": { lane: "infra", x: X.clients, row: INFRA_ROW },
   "AnkiQuest/Hosting": { lane: "infra", x: X.clientsSide + 30, row: INFRA_ROW },
@@ -429,7 +429,7 @@ export function boxSize(lines: string[]): [number, number] {
   return [longest * CHAR_WIDTH + 20, lines.length * LINE_HEIGHT + 14];
 }
 
-/** A repository's short name in a badge: AnkiQuest/Infra is "Dev". */
+/** A repository's short name in a badge: AnkiQuest/Dev is "Dev". */
 function shortName(id: string): string {
   return (id.split("/").pop() ?? id).replace(/^AnkiQuest-/, "");
 }
