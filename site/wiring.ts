@@ -246,16 +246,12 @@ export const LAYOUT: Record<string, Place> = {
   "AnkiQuest/ankidroid-mcp": { lane: "forks", x: 1100, row: 16.8 },
 
   // Server and web.
-  "AnkiQuest/AnkiQuest-Art": { lane: "server", x: X.server, row: 3.5 },
   "AnkiQuest/AnkiQuest-Server": { lane: "server", x: X.server, row: 7 },
   "release:ankiquest-rules": { lane: "server", x: X.server, row: 8.6 },
   "AnkiQuest/AnkiQuest.github.io": { lane: "server", x: X.serverSide, row: 5.2 },
 
   // Shared infrastructure, along the bottom.
-  "AnkiQuest/Dev": { lane: "infra", x: X.upstream, row: INFRA_ROW },
-  "AnkiQuest/Agents": { lane: "infra", x: X.core, row: INFRA_ROW },
-  "AnkiQuest/AnkiQuest-Sync": { lane: "infra", x: X.clients, row: INFRA_ROW },
-  "AnkiQuest/Hosting": { lane: "infra", x: X.clientsSide + 30, row: INFRA_ROW },
+  "AnkiQuest/Infra": { lane: "infra", x: X.upstream, row: INFRA_ROW },
   "float3/nixos": { lane: "infra", x: X.server + 30, row: INFRA_ROW },
 };
 
@@ -429,7 +425,7 @@ export function boxSize(lines: string[]): [number, number] {
   return [longest * CHAR_WIDTH + 20, lines.length * LINE_HEIGHT + 14];
 }
 
-/** A repository's short name in a badge: AnkiQuest/Dev is "Dev". */
+/** A repository's short name in a badge: AnkiQuest/Infra is "Infra". */
 function shortName(id: string): string {
   return (id.split("/").pop() ?? id).replace(/^AnkiQuest-/, "");
 }
@@ -465,7 +461,7 @@ function groupBy<T>(items: T[], key: (item: T) => string): T[][] {
 
 /**
  * The badge of a node: what the hidden edge kinds would draw, in words. In:
- * "Dev: flake !, 4 workflows", "AGENTS.md !". Out, for a kind that fans
+ * "Infra: flake !, 4 workflows", "AGENTS.md !". Out, for a kind that fans
  * out to two or more nodes: "AGENTS.md → 13 (12 !)".
  */
 export function badge(map: Wiring, id: string, shown: Set<EdgeKind>): string[] {
@@ -474,7 +470,7 @@ export function badge(map: Wiring, id: string, shown: Set<EdgeKind>): string[] {
     .flatMap((edge) => edge.facts.map((fact) => ({ ...fact, from: edge.from, to: edge.to })));
   const pieces: string[] = [];
 
-  // What the node takes, by source: AGENTS.md alone, as it always comes from Agents.
+  // What the node takes, by source: AGENTS.md alone, as it always comes from Infra.
   const into = hidden.filter((edge) => edge.to === id);
   for (const group of groupBy(into, (edge) => (edge.kind === "agents" ? "" : edge.from))) {
     const parts = groupBy(group, (edge) => edge.kind).map((edges) => `${counted(edges[0].kind, edges.length)}${marked(edges)}`);
@@ -855,7 +851,7 @@ function elements(map: Wiring, edges: WiringEdge[], filter: Filter, at: Map<stri
     };
   });
 
-  // A self-loop (Agents' own AGENTS.md) is in the table only.
+  // A self-loop (Infra's own AGENTS.md) is in the table only.
   const edgeElements = lines(
     edges.filter((edge) => edge.from !== edge.to),
     filter.kinds,

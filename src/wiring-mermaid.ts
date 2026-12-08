@@ -12,7 +12,7 @@
 // reusable workflows, CI checkouts, vendored code, AGENTS.md) are listed at
 // the end as comments. Private repositories are already redacted in
 // wiring.json and appear the same way here. Upstream and watched edges are
-// routed through the AnkiQuest-Sync node, which opens the pull requests that
+// routed through the AnkiQuest/Infra node, which opens the pull requests that
 // carry them, and the upstream lane groups its sources by owner.
 
 import { execFileSync } from "node:child_process";
@@ -210,7 +210,7 @@ export function mermaid(map: Wiring): string {
   // The edges, then the styles that refer to them by position. Upstream and
   // watched edges go through the sync node: the sync job opens the pull
   // request, the fork merges it.
-  const syncId = ids.get("AnkiQuest/AnkiQuest-Sync");
+  const syncId = ids.get("AnkiQuest/Infra");
   out.push("");
   const lines: { text: string; behind: boolean }[] = [];
   for (const edge of drawn) {
