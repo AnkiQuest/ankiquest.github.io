@@ -1,6 +1,8 @@
 // Builds the gallery from an AnkiQuest-Server checkout and an Art
 // tree (a checkout, or the pinned release staged by src/art-release.ts):
-//   node src/build.ts <server-checkout> <art-checkout> <out-dir> [coverage.json]
+//   node src/build.ts <server-checkout> <art-checkout> <out-dir> [coverage.json] [--infra <infra-checkout>]
+// With an AnkiQuest/Infra checkout it also lists the apps that work with
+// AnkiQuest (src/apps.ts); without one that page says so.
 // Builds the art matrix from the pinned data alone (src/matrix.ts), or reads
 // it from coverage.json when given, and who made each picture from Art's
 // manifest.json. Finds every picture the matrix shows in
@@ -17,6 +19,7 @@ import { stripTypeScriptTypes } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { apps as appsOf, INFRA_FILES, type App } from "./apps.ts";
 import { COMMIT } from "./art-release.ts";
 import { documents, files, parse, type Coverage } from "./coverage.ts";
 import { hash, localize, packUsed, pictures as artPictures, readManifest, type Manifest, type Picture } from "./manifest.ts";
@@ -24,6 +27,7 @@ import { mappingData } from "./mapping.ts";
 import { matrix } from "./matrix.ts";
 import type { PoseList } from "./slots.ts";
 import {
+  appsPage,
   archivePage,
   companionPage,
   esc,
@@ -211,7 +215,7 @@ export function copied(coverage: Coverage, known: Map<string, Picture>): string[
 }
 
 /** Builds the site into `out`, replacing what was there. */
-export function build(server: string, art: string, out: string, coverageFile?: string): void {
+export function build(server: string, art: string, out: string, coverageFile?: string, infra?: string): void {
   const data = readManifest(art);
   const known = artPictures(art, data);
   const coverage = coverageFile !== undefined
@@ -262,12 +266,24 @@ export function build(server: string, art: string, out: string, coverageFile?: s
   writeFileSync(join(out, "mapping.json"), JSON.stringify(mapping));
   writeFileSync(join(out, "mapping.html"), mappingPage(coverage));
 
+  // The apps that work with AnkiQuest, as Infra lists them.
+  writeFileSync(join(out, "apps.html"), appsPage(coverage, infraApps(infra)));
+
   // What each companion is missing, so a run shows the backlog.
   for (const companion of coverage.companions) {
     const { core, extensions } = companion.missing;
     console.log(`${companion.id}: ${core.length} core and ${extensions.length} extensions missing`);
   }
   console.log(`${coverage.companions.length} companions, ${shown.size} pictures (${archive.retired.length} retired), into ${out}`);
+}
+
+/** The apps an Infra checkout lists; none without a checkout. */
+export function infraApps(infra?: string): App[] {
+  if (infra === undefined) {
+    return [];
+  }
+  const read = (file: string) => readFileSync(join(infra, file), "utf8");
+  return appsOf(read(INFRA_FILES.forks), read(INFRA_FILES.shared));
 }
 
 /** The mapping tool's pose list: Art's poses.json. */
@@ -277,10 +293,13 @@ export function poseList(art: string): PoseList {
 
 // Run when called as a script, not when imported by the tests.
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [server, art, out, coverage] = process.argv.slice(2);
-  if (!server || !art || !out) {
-    console.error("usage: node src/build.ts <server-checkout> <art-checkout> <out-dir> [coverage.json]");
+  const args = process.argv.slice(2);
+  const at = args.indexOf("--infra");
+  const infra = at === -1 ? undefined : args.splice(at, 2)[1];
+  const [server, art, out, coverage] = args;
+  if (!server || !art || !out || (at !== -1 && !infra)) {
+    console.error("usage: node src/build.ts <server-checkout> <art-checkout> <out-dir> [coverage.json] [--infra <infra-checkout>]");
     process.exit(2);
   }
-  build(server, art, out, coverage);
+  build(server, art, out, coverage, infra);
 }
