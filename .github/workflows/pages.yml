@@ -3,7 +3,7 @@
 # Art release ankiquest-art.json pins (staged by
 # src/art-release.ts, which downloads and hash-checks the assets), and
 # deploys it to GitHub Pages. Pull requests only test and build. A daily
-# run picks up server changes; AnkiQuest-Sync bumps the Art pin.
+# run picks up server changes; AnkiQuest/Infra bumps the Art pin.
 name: pages
 
 # Docs-only changes to this repository skip the run: the build reads src/,

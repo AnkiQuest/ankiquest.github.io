@@ -9,7 +9,7 @@ Anki-tan chibi has her own column and page as a future companion.
 
 The gallery reads pack IDs and display names from Art's `packs.json`, poses and fallbacks from `poses.json`, and original pictures and credits from `manifest.json`. AnkiQuest-Server's `tests/fixtures/companion_unlock.json` lists the live and planned companions. The two sources must agree on companion IDs before a build can replace the published gallery. `src/manifest.ts` copies each picture to `files/<Art path>` and the gallery generates two WebP previews. Unlisted pictures and unknown licences fail the build.
 
-`src/art-release.ts` downloads the release pinned in `ankiquest-art.json` and verifies each file's SHA-256. It stages the pack index as `companions.json`, the catalogue name in an Art checkout. AnkiQuest-Sync updates the release pin. The daily Pages workflow picks up Server changes.
+`src/art-release.ts` downloads the release pinned in `ankiquest-art.json` and verifies each file's SHA-256. It stages the pack index as `companions.json`, the catalogue name in an Art checkout. AnkiQuest/Infra updates the release pin. The daily Pages workflow picks up Server changes.
 
 ```sh
 git clone --depth 1 --filter=blob:none --sparse https://github.com/AnkiQuest/AnkiQuest-Server server

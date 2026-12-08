@@ -3,7 +3,7 @@
 # archive, the manifests and the pin file consumers commit (art/README.md,
 # Releases). Tags are art-<N>, one more than the highest art-* tag; the
 # numbering carries on from AnkiQuest-Art, whose tags came here with its
-# history. Then asks AnkiQuest-Sync to update the consumers.
+# history. Then asks AnkiQuest/Infra to update the consumers.
 name: Art release
 
 on:
@@ -90,11 +90,11 @@ jobs:
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md" ./*
 
-      - name: Ask AnkiQuest-Sync to update the consumers
+      - name: Ask AnkiQuest/Infra to update the consumers
         if: steps.tag.outputs.tag != ''
         env:
           GH_TOKEN: ${{ secrets.FORK_SYNC_TOKEN }}
           TAG: ${{ steps.tag.outputs.tag }}
         run: |
-          gh api repos/AnkiQuest/AnkiQuest-Sync/dispatches \
+          gh api repos/AnkiQuest/Infra/dispatches \
             -f event_type=art-released -f "client_payload[tag]=$TAG"             -f "client_payload[repository]=$GITHUB_REPOSITORY"
