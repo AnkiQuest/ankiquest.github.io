@@ -21,6 +21,12 @@ flowchart LR
       ankitects_anki_desktop_ftl(["ankitects/anki-desktop-ftl"])
       ankitects_anki(["ankitects/anki"])
     end
+    subgraph src_BenoitMarchand["BenoitMarchand"]
+      BenoitMarchand_Micro_Review_for_AnkiDroid(["BenoitMarchand/Micro_Review_for_AnkiDroid"])
+    end
+    subgraph src_HuangAntimony["HuangAntimony"]
+      HuangAntimony_Hoshi_Reader_Android(["HuangAntimony/Hoshi-Reader-Android"])
+    end
     subgraph src_JSchoreels["JSchoreels"]
       JSchoreels_anki(["JSchoreels/anki"])
       JSchoreels_anki_core_i18n(["JSchoreels/anki-core-i18n"])
@@ -38,9 +44,16 @@ flowchart LR
     subgraph src_sypianski["sypianski"]
       sypianski_garmanki(["sypianski/garmanki"])
     end
+    subgraph src_TrimeraDev["TrimeraDev"]
+      TrimeraDev_AnkiBlock(["TrimeraDev/AnkiBlock"])
+    end
+    subgraph src_wlky["wlky"]
+      wlky_AnkiDroid_Wear(["wlky/AnkiDroid-Wear"])
+    end
     subgraph src_other["other"]
       other_upstream_dependencies(["Other upstream dependencies (not forked)"])
     end
+    maven_com_github_ankidroid{{"com.github.ankidroid (Maven)"}}
     other_upstream_dependencies(["Other upstream dependencies (not forked)"])
   end
   subgraph lane_core["Core"]
@@ -61,6 +74,10 @@ flowchart LR
     ankidroid_mcp[["ankidroid-mcp"]]
     anki_core_i18n[["anki-core-i18n"]]
     anki_desktop_ftl[["anki-desktop-ftl"]]
+    AnkiBlock[["AnkiBlock"]]
+    AnkiDroid_Wear[["AnkiDroid-Wear"]]
+    Hoshi_Reader_Android[["Hoshi-Reader-Android"]]
+    Micro_Review_for_AnkiDroid[["Micro_Review_for_AnkiDroid"]]
   end
   subgraph lane_server["Server and web"]
     AnkiQuest_Art["AnkiQuest-Art (planned)"]
@@ -69,10 +86,7 @@ flowchart LR
     release_ankiquest_rules>"ankiquest_rules.wasm"]
   end
   subgraph lane_infra["Shared infrastructure"]
-    Dev["Dev"]
-    Agents["Agents"]
-    AnkiQuest_Sync["AnkiQuest-Sync"]
-    Hosting["Hosting (private)"]
+    Infra["Infra"]
     float3_nixos["nixos (private)"]
   end
 
@@ -114,23 +128,30 @@ flowchart LR
   AnkiQuest_Art -->|"art release pin: art-24, art-24"| AnkiQuest_Server
   AnkiQuest_Art -->|"art release pin: art-24, art-24"| AnkiQuest_github_io
   release_ankiquest_rules -.->|"rules release: planned"| AnkiQuest_Desktop
+  maven_com_github_ankidroid -->|"Maven: Anki-Android, api-v1.1.0"| AnkiDroid_Wear
+  maven_com_github_ankidroid -->|"Maven: Anki-Android, api-v1.1.0"| Hoshi_Reader_Android
+  maven_com_github_ankidroid -->|"Maven: Anki-Android, v2.17alpha8"| Micro_Review_for_AnkiDroid
   maven_org_ankiquest -->|"Maven: ankiquest-android-backend-testing, ankiquest-backend-android, ankiquest-backend-core, 0.1.77-anki26.09.4-ankiquest.8, out of date, latest 0.1.77-anki26.09.4-ankiquest.7"| AnkiQuest_Android
+  ankidroid_Anki_Android -->|"publishes com.github.ankidroid"| maven_com_github_ankidroid
   Anki_Android_Backend -->|"publishes: ankiquest-backend-android, ankiquest-android-backend-testing, ankiquest-backend-core, 0.1.77-anki26.09.4-ankiquest.9, out of date, latest 0.1.77-anki26.09.4-ankiquest.7"| maven_org_ankiquest
   AnkiQuest_Server -->|"publishes ankiquest_rules.wasm"| release_ankiquest_rules
-  AnkiQuest_Android -->|"vendored + runtime, unknown"| ankidroid_mcp
-  AnkiQuest_Android -->|"vendored + runtime, unknown"| garmanki
+  AnkiQuest_Android -->|"vendored + runtime"| ankidroid_mcp
+  AnkiQuest_Android -->|"vendored + runtime"| garmanki
   ankidroid_Anki_Android -.->|"runtime: content provider"| module_AnkiQuest_Lite
-  AnkiQuest_Android -->|"runtime: content provider, unknown"| AnkiconnectAndroid
+  AnkiQuest_Android -->|"runtime: content provider"| AnkiBlock
+  AnkiQuest_Android -->|"runtime: content provider"| AnkiconnectAndroid
+  AnkiQuest_Android -->|"runtime: content provider"| AnkiDroid_Wear
+  AnkiQuest_Android -->|"runtime: content provider"| Micro_Review_for_AnkiDroid
   AnkiQuest_Server -->|"runtime: HTTPS API"| AnkiQuest_Android
   AnkiQuest_Server -->|"runtime: HTTPS API"| AnkiQuest_Desktop
   AnkiQuest_Server -.->|"runtime: HTTPS API"| module_AnkiQuest_Lite
-  linkStyle 1,5,9,11,25,28,30,31,32,38,39 stroke:#ea580c,stroke-width:3px
+  linkStyle 1,5,9,17,33,36,37,38,39,48,50 stroke:#ea580c,stroke-width:3px
   classDef behind stroke:#ea580c,stroke-width:3px
-  class AnkiQuest_Android,AnkiQuest_Anki,Anki_Android_Backend,anki_core_i18n,maven_org_ankiquest behind
+  class AnkiQuest_Android,AnkiQuest_Anki,Anki_Android_Backend,Hoshi_Reader_Android,maven_org_ankiquest behind
   classDef planned stroke-dasharray:6 4
   class AnkiQuest_Art,module_AnkiQuest_Lite planned
   classDef private stroke-dasharray:2 3
-  class Hosting,float3_nixos private
+  class float3_nixos private
 
 %% Not drawn, as on the page: edges only of kinds that fan out from one repository to most others.
 %%   kind | from -> to | what | pin (status)

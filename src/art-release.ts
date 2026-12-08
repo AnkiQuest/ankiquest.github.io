@@ -6,7 +6,7 @@
 // the pin names (AnkiQuest-Art when it names none), checks each
 // against the SHA-256 the pin records, unpacks the two zips (which hold the
 // Art tree the build walks, less docs/), and writes the pinned commit for
-// build.ts to report on the mapping page. AnkiQuest-Sync updates the pin;
+// build.ts to report on the mapping page. AnkiQuest/Infra updates the pin;
 // never edit ankiquest-art.json by hand.
 
 import { execFileSync } from "node:child_process";

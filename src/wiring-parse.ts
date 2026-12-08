@@ -1,6 +1,6 @@
 // Parsers for the files the wiring map reads: .gitmodules, flake.lock,
 // Gradle version catalogs and build files, Cargo.toml, GitHub workflows,
-// Maven metadata, AnkiQuest-Sync's workflows and Agents' table.
+// Maven metadata, and Infra's sync lists, workflows and agents/ table.
 // Pure functions of the file text, so the tests need no network.
 
 /** One `[submodule]` entry of a .gitmodules file. */
@@ -286,7 +286,7 @@ export function mavenLatest(xml: string): string | undefined {
   return /<release>([^<]+)<\/release>/.exec(xml)?.[1] ?? /<latest>([^<]+)<\/latest>/.exec(xml)?.[1];
 }
 
-/** Which AnkiQuest-Sync file names a source the sync job merges. */
+/** Which file of Infra's sync/ names a source the sync job merges. */
 export type SyncOrigin = "forks.json" | "watched.json";
 
 /** A source the sync job merges into a fork: an upstream, or a watched source in mode "merge". */
@@ -302,7 +302,7 @@ export interface ForkSync {
   purpose?: string;
 }
 
-/** Reads a file of AnkiQuest-Sync's default branch, or undefined. */
+/** Reads a file of Infra's sync/ on its default branch, or undefined. */
 export type SyncReader = (file: string) => string | undefined;
 
 /**
@@ -340,7 +340,7 @@ export function unsynced(table: RepoRow[], forks: ForkSync[]): string[] {
     .map((row) => `${row.repo}: shared.md names upstream ${row.upstream}, but forks.json does not sync it.`);
 }
 
-/** The repositories in the TARGETS list of AnkiQuest-Sync's agents.yml. */
+/** The repositories in the TARGETS list of Infra's agents.yml. */
 export function agentsTargets(text: string): string[] {
   const block = /TARGETS:\s*\|\s*\n(\s*\[[\s\S]*?\])/.exec(text);
   return block ? (JSON.parse(block[1]) as string[]) : [];
@@ -369,12 +369,12 @@ export interface Watched {
 /** How a watched source reaches its target. */
 export type WatchMode = "merge" | "pin" | "port";
 
-/** Parses AnkiQuest-Sync's watched.json. */
+/** Parses Infra's sync/watched.json. */
 export function watched(text: string): Watched[] {
   return JSON.parse(text) as Watched[];
 }
 
-/** A row of the "Repositories" table in Agents' shared.md. */
+/** A row of the "Repositories" table in Infra's agents/shared.md. */
 export interface RepoRow {
   repo: string;
   upstream?: string;
@@ -417,7 +417,7 @@ export function repeatedRows(markdown: string): string[] {
   return [...repeated];
 }
 
-/** The AGENTS.md AnkiQuest-Sync writes: shared.md, a blank line, the section. */
+/** The AGENTS.md Infra's agents job writes: shared.md, a blank line, the section. */
 export function agentsFile(shared: string, section: string): string {
   return `${shared}\n${section}`;
 }

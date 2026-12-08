@@ -96,7 +96,7 @@ builds on Linux and publishes a release; it can also be run by hand.
 Tags are `art-<N>`: one more than the highest `art-*` tag. The tags
 `art-1` to `art-23` came here with AnkiQuest-Art's history. A commit is released once, and releases are published one at a
 time. After publishing, the workflow sends `art-released` with the tag and
-this repository to AnkiQuest-Sync, which moves each consumer's pin to the
+this repository to AnkiQuest/Infra, which moves each consumer's pin to the
 new release.
 
 | Asset | Holds |
@@ -120,12 +120,12 @@ publishing, and the pull request check does the same.
 ### Pinning a release
 
 A consumer commits `ankiquest-art.json` at its repository root, a copy of
-the release's asset of the same name. AnkiQuest-Sync updates it; nobody
+the release's asset of the same name. AnkiQuest/Infra updates it; nobody
 edits it by hand.
 
 ```json
 {
-  "_about": "The Art release this repository uses. AnkiQuest-Sync updates it when Art publishes a release; don't edit it by hand.",
+  "_about": "The Art release this repository uses. AnkiQuest/Infra updates it when Art publishes a release; don't edit it by hand.",
   "repository": "AnkiQuest/ankiquest.github.io",
   "tag": "art-24",
   "commit": "<the Art commit the release was built from>",
