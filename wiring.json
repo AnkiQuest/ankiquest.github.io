@@ -102,11 +102,11 @@
       "head": "1f9693b1858df2067ba251a536c66d77f9006011"
     },
     {
-      "id": "AnkiQuest/Infra",
+      "id": "AnkiQuest/Dev",
       "kind": "repo",
       "label": "Dev",
       "readable": true,
-      "url": "https://github.com/AnkiQuest/Infra",
+      "url": "https://github.com/AnkiQuest/Dev",
       "purpose": "The development environment: dev shells, toolchain pins, shared workflows and label set, NixOS on WSL, NixOS and nix-darwin modules, Windows and dev container setup.",
       "private": false,
       "head": "2afb0d3ec24ead2c3fb69536d9ab06c06ef8278e"
@@ -296,7 +296,7 @@
   ],
   "edges": [
     {
-      "from": "AnkiQuest/Infra",
+      "from": "AnkiQuest/Dev",
       "to": "AnkiQuest/AnkiQuest-Server",
       "kinds": [
         "flake",
@@ -374,7 +374,7 @@
       "behind": 113
     },
     {
-      "from": "AnkiQuest/Infra",
+      "from": "AnkiQuest/Dev",
       "to": "AnkiQuest/AnkiQuest-Desktop",
       "kinds": [
         "workflow"
@@ -449,7 +449,7 @@
       ]
     },
     {
-      "from": "AnkiQuest/Infra",
+      "from": "AnkiQuest/Dev",
       "to": "AnkiQuest/AnkiQuest-Android",
       "kinds": [
         "flake",
@@ -647,7 +647,7 @@
       "behind": 108
     },
     {
-      "from": "AnkiQuest/Infra",
+      "from": "AnkiQuest/Dev",
       "to": "AnkiQuest/AnkiQuest-Anki",
       "kinds": [
         "flake",
@@ -716,7 +716,7 @@
       ]
     },
     {
-      "from": "AnkiQuest/Infra",
+      "from": "AnkiQuest/Dev",
       "to": "AnkiQuest/anki-core-i18n",
       "kinds": [
         "flake",
@@ -746,7 +746,7 @@
       "behind": 32
     },
     {
-      "from": "AnkiQuest/Infra",
+      "from": "AnkiQuest/Dev",
       "to": "AnkiQuest/anki-desktop-ftl",
       "kinds": [
         "flake",
@@ -829,7 +829,7 @@
       "behind": 100
     },
     {
-      "from": "AnkiQuest/Infra",
+      "from": "AnkiQuest/Dev",
       "to": "AnkiQuest/Anki-Android-Backend",
       "kinds": [
         "workflow"
@@ -867,7 +867,7 @@
       ]
     },
     {
-      "from": "AnkiQuest/Infra",
+      "from": "AnkiQuest/Dev",
       "to": "AnkiQuest/garmanki",
       "kinds": [
         "flake",
@@ -946,7 +946,7 @@
       ]
     },
     {
-      "from": "AnkiQuest/Infra",
+      "from": "AnkiQuest/Dev",
       "to": "AnkiQuest/ankidroid-mcp",
       "kinds": [
         "flake",
@@ -1025,7 +1025,7 @@
       ]
     },
     {
-      "from": "AnkiQuest/Infra",
+      "from": "AnkiQuest/Dev",
       "to": "AnkiQuest/AnkiconnectAndroid",
       "kinds": [
         "flake",
@@ -1096,7 +1096,7 @@
       ]
     },
     {
-      "from": "AnkiQuest/Infra",
+      "from": "AnkiQuest/Dev",
       "to": "AnkiQuest/AnkiQuest-Sync",
       "kinds": [
         "flake",
@@ -1159,7 +1159,7 @@
       ]
     },
     {
-      "from": "AnkiQuest/Infra",
+      "from": "AnkiQuest/Dev",
       "to": "AnkiQuest/Agents",
       "kinds": [
         "flake",
@@ -1189,7 +1189,7 @@
       "behind": 36
     },
     {
-      "from": "AnkiQuest/Infra",
+      "from": "AnkiQuest/Dev",
       "to": "AnkiQuest/AnkiQuest.github.io",
       "kinds": [
         "flake",
@@ -1712,7 +1712,7 @@
     },
     {
       "from": "AnkiQuest/Agents",
-      "to": "AnkiQuest/Infra",
+      "to": "AnkiQuest/Dev",
       "kinds": [
         "agents"
       ],
@@ -2008,7 +2008,7 @@
       ]
     },
     {
-      "from": "AnkiQuest/Infra",
+      "from": "AnkiQuest/Dev",
       "to": "float3/nixos",
       "kinds": [
         "flake"
@@ -2024,7 +2024,7 @@
       ]
     },
     {
-      "from": "AnkiQuest/Infra",
+      "from": "AnkiQuest/Dev",
       "to": "AnkiQuest/Hosting",
       "kinds": [
         "workflow"
