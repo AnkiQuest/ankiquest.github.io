@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08T12:44:43.132Z",
+  "generated": "2026-12-08T21:39:38.473Z",
   "nodes": [
     {
       "id": "AnkiQuest/AnkiQuest-Server",
@@ -9,7 +9,7 @@
       "url": "https://github.com/AnkiQuest/AnkiQuest-Server",
       "purpose": "The server (Rust), its web pages (TypeScript), the API examples and the shared fixtures.",
       "private": false,
-      "head": "8fa92774df2278a1b3253f02bba949c359e183e2"
+      "head": "1b8bd5241329cf53a381aaa55a9819b0f41446b3"
     },
     {
       "id": "AnkiQuest/AnkiQuest-Desktop",
@@ -19,7 +19,7 @@
       "url": "https://github.com/AnkiQuest/AnkiQuest-Desktop",
       "purpose": "The Anki desktop add-on (Python).",
       "private": false,
-      "head": "d28496c556a01879fb400987968e162a5a5a990e"
+      "head": "147129d3b2f4ab4549b07878f7d427e844752160"
     },
     {
       "id": "AnkiQuest/AnkiQuest-Android",
@@ -119,7 +119,7 @@
       "url": "https://github.com/AnkiQuest/AnkiBlock",
       "purpose": "Blocks distracting apps until the day's AnkiDroid or AnkiQuest reviews are done.",
       "private": false,
-      "head": "83c45840ecf990bb3b2fd38a80c02064328ba927"
+      "head": "b2d4d85cef39bae0752416f500ee24d9c86c0159"
     },
     {
       "id": "AnkiQuest/Hoshi-Reader-Android",
@@ -159,7 +159,7 @@
       "url": "https://github.com/AnkiQuest/AnkiQuest.github.io",
       "purpose": "Art: the pose masters, the archive, the exporter and the `art-<N>` releases, under `art/`. The art gallery (coming).",
       "private": false,
-      "head": "1de58499bb0873637a9bc18b362c6d8797408a7f"
+      "head": "dbf5908c353ff058dd50537581baef08bb254265"
     },
     {
       "id": "float3/nixos",
@@ -865,9 +865,10 @@
       "from": "AnkiQuest/AnkiQuest-Anki",
       "to": "AnkiQuest/Anki-Android-Backend",
       "kinds": [
-        "submodule"
+        "submodule",
+        "cargo"
       ],
-      "label": "submodule: anki, d9b9adf, 16 behind",
+      "label": "submodule + Cargo pin, d9b9adf, 16 behind",
       "status": "behind",
       "facts": [
         {
@@ -879,6 +880,15 @@
           "status": "behind",
           "detail": "follows master",
           "source": "https://github.com/AnkiQuest/Anki-Android-Backend/blob/HEAD/.gitmodules"
+        },
+        {
+          "kind": "cargo",
+          "label": "crates anki, anki_i18n, anki_io, anki_process, anki_proto, anki_proto_gen (through the anki submodule)",
+          "pinned": "d9b9adf488a6676a5f8fc7150f771c7f4e3de2ac",
+          "latest": "93951b4ba51f7f2a82e2ddf8b4783d3675e53750",
+          "behind": 16,
+          "status": "behind",
+          "source": "https://github.com/AnkiQuest/Anki-Android-Backend/blob/HEAD/build_rust/Cargo.toml#L12"
         }
       ],
       "behind": 16
@@ -1805,7 +1815,7 @@
           "latest": "39cb76c52da526c4a26d94468737716982568b24",
           "behind": 0,
           "status": "current",
-          "detail": "14 commits of ours on top",
+          "detail": "16 commits of ours on top",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         }
       ]
@@ -1826,7 +1836,7 @@
           "latest": "b7afa47e02b98a169368bf51f3a5d1e21c07f49a",
           "behind": 9,
           "status": "behind",
-          "detail": "5 commits of ours on top",
+          "detail": "5 commits of ours on top; open: https://github.com/AnkiQuest/Hoshi-Reader-Android/pull/3",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         }
       ],
@@ -1954,7 +1964,7 @@
           "label": "main, ported by hand",
           "purpose": "Review complete filtered FSRS-7 and RWKV source histories while excluding non-redistributable model files.",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/watched.json",
-          "latest": "eeb33543b44b880d0d800556038d4412aa3e5363",
+          "latest": "4a7997c87df07fe041db5a1e5022b978549d7512",
           "status": "unknown"
         }
       ]
@@ -2104,13 +2114,13 @@
       "kinds": [
         "art"
       ],
-      "label": "art release pin: art-25, art-25",
+      "label": "art release pin: art-26, art-26",
       "status": "current",
       "facts": [
         {
           "kind": "art",
-          "label": "art-25",
-          "pinned": "art-25",
+          "label": "art-26",
+          "pinned": "art-26",
           "status": "current",
           "detail": "pinned in ankiquest-art.json",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Server/blob/HEAD/ankiquest-art.json"
@@ -2123,13 +2133,13 @@
       "kinds": [
         "art"
       ],
-      "label": "art release pin: art-25, art-25",
+      "label": "art release pin: art-26, art-26",
       "status": "current",
       "facts": [
         {
           "kind": "art",
-          "label": "art-25",
-          "pinned": "art-25",
+          "label": "art-26",
+          "pinned": "art-26",
           "status": "current",
           "detail": "pinned in ankiquest-art.json",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Desktop/blob/HEAD/ankiquest-art.json"

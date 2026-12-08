@@ -1,7 +1,7 @@
 %% AnkiQuest wiring: how every AnkiQuest repository, upstream and package feeds the others.
 %% Generated from wiring.json (written by src/wiring.ts) by src/wiring-mermaid.ts in
 %% AnkiQuest/AnkiQuest.github.io; regenerated daily. Do not edit.
-%% Data of 2026-12-08 (wiring.json generated 2026-12-08T12:44:43.132Z).
+%% Data of 2026-12-08 (wiring.json generated 2026-12-08T21:39:38.473Z).
 %% Interactive page: https://ankiquest.github.io/wiring.html
 %% Arrows point the way code or data flows; one edge per pair of nodes, naming every kind of
 %% link between them ("watched + Cargo pin"), then the pinned commit or version and N behind,
@@ -125,14 +125,14 @@ flowchart LR
   Infra -->|"watched: rwkv merged by the sync job, 721a3f9, 4 behind"| Anki_Android_Backend
   Pedrubik2000_kuma3_anki_core -->|"sync job"| Infra
   Infra -->|"watched: rwkv, ported by hand, unknown"| AnkiQuest_Anki
-  AnkiQuest_Anki -->|"submodule: anki, d9b9adf, 16 behind"| Anki_Android_Backend
+  AnkiQuest_Anki -->|"submodule + Cargo pin, d9b9adf, 16 behind"| Anki_Android_Backend
   ankitects_anki_core_i18n -->|"submodule: ftl/core-repo, 4992570, 159 behind"| AnkiQuest_Anki
   ankitects_anki_desktop_ftl -->|"submodule: ftl/qt-repo, 8a58eb9, 30 behind"| AnkiQuest_Anki
   other_upstream_dependencies -->|"submodule (2) + Cargo pin (2), submodule 57f2b6d; submodule 0c95589; Cargo pin 2c7c081; Cargo pin bb930b8, 108 behind"| AnkiQuest_Anki
   other_upstream_dependencies -->|"submodule (2), submodule 8a2bac8; submodule a097cc4"| Hoshi_Reader_Android
   AnkiQuest_github_io -->|"art release pin: art-26, art-26"| AnkiQuest_Android
-  AnkiQuest_github_io -->|"art release pin: art-25, art-25"| AnkiQuest_Desktop
-  AnkiQuest_github_io -->|"art release pin: art-25, art-25"| AnkiQuest_Server
+  AnkiQuest_github_io -->|"art release pin: art-26, art-26"| AnkiQuest_Desktop
+  AnkiQuest_github_io -->|"art release pin: art-26, art-26"| AnkiQuest_Server
   release_ankiquest_rules -.->|"rules release: planned"| AnkiQuest_Desktop
   maven_com_github_ankidroid -->|"Maven: Anki-Android, api-v1.1.0"| AnkiDroid_Wear
   maven_com_github_ankidroid -->|"Maven: Anki-Android, api-v1.1.0"| Hoshi_Reader_Android
