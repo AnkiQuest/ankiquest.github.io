@@ -1,7 +1,7 @@
 %% AnkiQuest wiring: how every AnkiQuest repository, upstream and package feeds the others.
 %% Generated from wiring.json (written by src/wiring.ts) by src/wiring-mermaid.ts in
 %% AnkiQuest/AnkiQuest.github.io; regenerated daily. Do not edit.
-%% Data of 2026-12-09 (wiring.json generated 2026-12-09T18:25:33.452Z).
+%% Data of 2026-12-10 (wiring.json generated 2026-12-10T20:12:01.690Z).
 %% Interactive page: https://ankiquest.github.io/wiring.html
 %% Arrows point the way code or data flows; one edge per pair of nodes, naming every kind of
 %% link between them ("watched + Cargo pin"), then the pinned commit or version and N behind,
@@ -98,9 +98,9 @@ flowchart LR
   ankimcp_ankidroid_mcp -->|"sync job"| Infra
   Infra -->|"upstream merge: main merged by the sync job, e96e6a4"| ankidroid_mcp
   ankitects_anki -->|"sync job"| Infra
-  Infra -->|"upstream merge: main merged by the sync job, f2016e0, 17 behind"| AnkiQuest_Anki
+  Infra -->|"upstream merge: main merged by the sync job, f2016e0, 18 behind"| AnkiQuest_Anki
   ankitects_anki_core_i18n -->|"sync job"| Infra
-  Infra -->|"upstream merge: main merged by the sync job, 58f1dfc, 1 behind"| anki_core_i18n
+  Infra -->|"upstream merge: main merged by the sync job, 58f1dfc, 2 behind"| anki_core_i18n
   ankitects_anki_desktop_ftl -->|"sync job"| Infra
   Infra -->|"upstream merge: main merged by the sync job, 1ad6444, 1 behind"| anki_desktop_ftl
   BenoitMarchand_Micro_Review_for_AnkiDroid -->|"sync job"| Infra
@@ -126,9 +126,9 @@ flowchart LR
   Pedrubik2000_kuma3_anki_core -->|"sync job"| Infra
   Infra -->|"watched: rwkv, ported by hand, unknown"| AnkiQuest_Anki
   AnkiQuest_Anki -->|"submodule + Cargo pin, d9b9adf, 17 behind"| Anki_Android_Backend
-  ankitects_anki_core_i18n -->|"submodule: ftl/core-repo, 4992570, 160 behind"| AnkiQuest_Anki
+  ankitects_anki_core_i18n -->|"submodule: ftl/core-repo, 4992570, 161 behind"| AnkiQuest_Anki
   ankitects_anki_desktop_ftl -->|"submodule: ftl/qt-repo, 8a58eb9, 31 behind"| AnkiQuest_Anki
-  other_upstream_dependencies -->|"submodule (2) + Cargo pin (2), submodule 57f2b6d; submodule 0c95589; Cargo pin 2c7c081; Cargo pin bb930b8, 108 behind"| AnkiQuest_Anki
+  other_upstream_dependencies -->|"submodule (2) + Cargo pin (2), submodule 57f2b6d, 6 behind; submodule 0c95589, 9 behind; Cargo pin 2c7c081; Cargo pin bb930b8, 108 behind"| AnkiQuest_Anki
   other_upstream_dependencies -->|"submodule (2), submodule 8a2bac8; submodule a097cc4"| Hoshi_Reader_Android
   AnkiQuest_github_io -->|"art release pin: art-26, art-26"| AnkiQuest_Android
   AnkiQuest_github_io -->|"art release pin: art-26, art-26"| AnkiQuest_Desktop
