@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09T18:25:33.452Z",
+  "generated": "2026-12-10T20:12:01.690Z",
   "nodes": [
     {
       "id": "AnkiQuest/AnkiQuest-Server",
@@ -49,7 +49,7 @@
       "url": "https://github.com/AnkiQuest/anki-core-i18n",
       "purpose": "Anki's core strings, AnkiQuest-Anki's `ftl/core-repo`: upstream plus JSchoreels' FSRS-7 and RWKV strings.",
       "private": false,
-      "head": "eecac5fb5c446e6aad525d05ebcb534a56c5c035"
+      "head": "73cd43de0ffed8c6083add91e23492c03076019b"
     },
     {
       "id": "AnkiQuest/anki-desktop-ftl",
@@ -59,7 +59,7 @@
       "url": "https://github.com/AnkiQuest/anki-desktop-ftl",
       "purpose": "Anki's desktop strings, AnkiQuest-Anki's `ftl/qt-repo`.",
       "private": false,
-      "head": "2c31d4c459e2a0b81b58d7379e4af143c87382ba"
+      "head": "b314bd6fa6c8702f0d033282e67992e8626cff3f"
     },
     {
       "id": "AnkiQuest/Anki-Android-Backend",
@@ -129,7 +129,7 @@
       "url": "https://github.com/AnkiQuest/Hoshi-Reader-Android",
       "purpose": "Japanese EPUB reader with Yomitan lookup that mines cards into AnkiDroid or AnkiQuest.",
       "private": false,
-      "head": "741cbd4879821b7c4ec9f4a555612494e627c1aa"
+      "head": "5756d1b26634eaa3efebda89e445b374af4aec74"
     },
     {
       "id": "AnkiQuest/AnkiDroid-Wear",
@@ -159,7 +159,7 @@
       "url": "https://github.com/AnkiQuest/AnkiQuest.github.io",
       "purpose": "Art: the pose masters, the archive, the exporter and the `art-<N>` releases, under `art/`. The art gallery (coming).",
       "private": false,
-      "head": "066ba0168c3031f8b8a390eaa8b80d9c3766c6e4"
+      "head": "496ad26dc87829d7fe2243759adaea18acc6ef2e"
     },
     {
       "id": "float3/nixos",
@@ -620,20 +620,20 @@
       "kinds": [
         "submodule"
       ],
-      "label": "submodule: ftl/core-repo, 4992570, 160 behind",
+      "label": "submodule: ftl/core-repo, 4992570, 161 behind",
       "status": "behind",
       "facts": [
         {
           "kind": "submodule",
           "label": "ftl/core-repo",
           "pinned": "49925703d0e1c2328cae2b7f7ade286ed147976d",
-          "latest": "63a316b9c2ef7590104b20d1cc595a214aae5d49",
-          "behind": 160,
+          "latest": "ace62dd6c7e8829a2f89e17816f4b16b8a776a67",
+          "behind": 161,
           "status": "behind",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Anki/blob/HEAD/.gitmodules"
         }
       ],
-      "behind": 160
+      "behind": 161
     },
     {
       "from": "ankitects/anki-desktop-ftl",
@@ -663,16 +663,16 @@
         "submodule",
         "cargo"
       ],
-      "label": "submodule (2) + Cargo pin (2), submodule 57f2b6d; submodule 0c95589; Cargo pin 2c7c081; Cargo pin bb930b8, 108 behind",
+      "label": "submodule (2) + Cargo pin (2), submodule 57f2b6d, 6 behind; submodule 0c95589, 9 behind; Cargo pin 2c7c081; Cargo pin bb930b8, 108 behind",
       "status": "behind",
       "facts": [
         {
           "kind": "submodule",
           "label": "qt/installer/mac-template",
           "pinned": "57f2b6deaeeb5c2be9747a7f31d21dfcf1846d2b",
-          "latest": "57f2b6deaeeb5c2be9747a7f31d21dfcf1846d2b",
-          "behind": 0,
-          "status": "current",
+          "latest": "6b6dc72d2459a40ecd01094a7aefd346a3f41274",
+          "behind": 6,
+          "status": "behind",
           "detail": "follows anki",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Anki/blob/HEAD/.gitmodules"
         },
@@ -680,9 +680,9 @@
           "kind": "submodule",
           "label": "qt/installer/windows-template",
           "pinned": "0c95589acd343267f1254404db0c75e291ebd6ea",
-          "latest": "0c95589acd343267f1254404db0c75e291ebd6ea",
-          "behind": 0,
-          "status": "current",
+          "latest": "943d589e2ee3018ae49ac6d9e139801d7253f918",
+          "behind": 9,
+          "status": "behind",
           "detail": "follows anki",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Anki/blob/HEAD/.gitmodules"
         },
@@ -704,8 +704,7 @@
           "status": "behind",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Anki/blob/HEAD/Cargo.toml#L26"
         }
-      ],
-      "behind": 108
+      ]
     },
     {
       "from": "AnkiQuest/Infra",
@@ -1655,21 +1654,21 @@
       "kinds": [
         "upstream"
       ],
-      "label": "upstream merge: main merged by the sync job, f2016e0, 17 behind",
+      "label": "upstream merge: main merged by the sync job, f2016e0, 18 behind",
       "status": "behind",
       "facts": [
         {
           "kind": "upstream",
           "label": "main merged by the sync job",
           "pinned": "f2016e0ba7d5c693c2f9f91f75388acccf2ea159",
-          "latest": "febb91b990ff4f818ca7f7837ace47e51de2f724",
-          "behind": 17,
+          "latest": "e382ff72d5a0bdaf530f08a24ae397772d7f3d7f",
+          "behind": 18,
           "status": "behind",
           "detail": "107 commits of ours on top; open: https://github.com/AnkiQuest/AnkiQuest-Anki/pull/43",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         }
       ],
-      "behind": 17
+      "behind": 18
     },
     {
       "from": "ankidroid/Anki-Android-Backend",
@@ -1842,7 +1841,7 @@
           "latest": "b7afa47e02b98a169368bf51f3a5d1e21c07f49a",
           "behind": 9,
           "status": "behind",
-          "detail": "10 commits of ours on top; open: https://github.com/AnkiQuest/Hoshi-Reader-Android/pull/3",
+          "detail": "11 commits of ours on top; open: https://github.com/AnkiQuest/Hoshi-Reader-Android/pull/7",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         }
       ],
@@ -1875,21 +1874,21 @@
       "kinds": [
         "upstream"
       ],
-      "label": "upstream merge: main merged by the sync job, 58f1dfc, 1 behind",
+      "label": "upstream merge: main merged by the sync job, 58f1dfc, 2 behind",
       "status": "behind",
       "facts": [
         {
           "kind": "upstream",
           "label": "main merged by the sync job",
           "pinned": "58f1dfc2f24c5c85d131dc5b653cfa3375b87555",
-          "latest": "63a316b9c2ef7590104b20d1cc595a214aae5d49",
-          "behind": 1,
+          "latest": "ace62dd6c7e8829a2f89e17816f4b16b8a776a67",
+          "behind": 2,
           "status": "behind",
-          "detail": "30 commits of ours on top; open: https://github.com/AnkiQuest/anki-core-i18n/pull/6",
+          "detail": "31 commits of ours on top; open: https://github.com/AnkiQuest/anki-core-i18n/pull/7",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         }
       ],
-      "behind": 1
+      "behind": 2
     },
     {
       "from": "ankitects/anki-desktop-ftl",
@@ -1907,7 +1906,7 @@
           "latest": "5f3558dab71781816a7013efb11bb72b66cb9452",
           "behind": 1,
           "status": "behind",
-          "detail": "9 commits of ours on top; open: https://github.com/AnkiQuest/anki-desktop-ftl/pull/3",
+          "detail": "10 commits of ours on top; open: https://github.com/AnkiQuest/anki-desktop-ftl/pull/4",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         }
       ],
@@ -1953,7 +1952,7 @@
           "behind": 0,
           "status": "current",
           "purpose": "the strings of JSchoreels' FSRS-7 and RWKV work, carried on our master",
-          "detail": "234 commits of ours on top",
+          "detail": "235 commits of ours on top",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/watched.json"
         }
       ]
@@ -1972,7 +1971,7 @@
           "label": "main, ported by hand",
           "purpose": "Review complete filtered FSRS-7 and RWKV source histories while excluding non-redistributable model files.",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/watched.json",
-          "latest": "4a7997c87df07fe041db5a1e5022b978549d7512",
+          "latest": "e68b7dc67ba760457fd9bef49b7fe5a5b3ef6448",
           "status": "unknown"
         }
       ]
