@@ -1,7 +1,7 @@
 %% AnkiQuest wiring: how every AnkiQuest repository, upstream and package feeds the others.
 %% Generated from wiring.json (written by src/wiring.ts) by src/wiring-mermaid.ts in
 %% AnkiQuest/AnkiQuest.github.io; regenerated daily. Do not edit.
-%% Data of 2026-12-10 (wiring.json generated 2026-12-10T20:12:01.690Z).
+%% Data of 2026-12-11 (wiring.json generated 2026-12-11T21:25:43.642Z).
 %% Interactive page: https://ankiquest.github.io/wiring.html
 %% Arrows point the way code or data flows; one edge per pair of nodes, naming every kind of
 %% link between them ("watched + Cargo pin"), then the pinned commit or version and N behind,
@@ -90,7 +90,7 @@ flowchart LR
   end
 
   ankidroid_Anki_Android -->|"sync job"| Infra
-  Infra -->|"upstream merge: main merged by the sync job, 295eb57, 3 behind"| AnkiQuest_Android
+  Infra -->|"upstream merge: main merged by the sync job, 295eb57, 4 behind"| AnkiQuest_Android
   ankidroid_Anki_Android_Backend -->|"sync job"| Infra
   Infra -->|"upstream merge + watched, upstream merge 32ff859; watched 0.1.77-anki26.09.4"| Anki_Android_Backend
   ankidroid_Anki_Android_Backend -->|"sync job"| Infra
@@ -98,7 +98,7 @@ flowchart LR
   ankimcp_ankidroid_mcp -->|"sync job"| Infra
   Infra -->|"upstream merge: main merged by the sync job, e96e6a4"| ankidroid_mcp
   ankitects_anki -->|"sync job"| Infra
-  Infra -->|"upstream merge: main merged by the sync job, f2016e0, 18 behind"| AnkiQuest_Anki
+  Infra -->|"upstream merge: main merged by the sync job, f2016e0, 21 behind"| AnkiQuest_Anki
   ankitects_anki_core_i18n -->|"sync job"| Infra
   Infra -->|"upstream merge: main merged by the sync job, 58f1dfc, 2 behind"| anki_core_i18n
   ankitects_anki_desktop_ftl -->|"sync job"| Infra
@@ -106,7 +106,7 @@ flowchart LR
   BenoitMarchand_Micro_Review_for_AnkiDroid -->|"sync job"| Infra
   Infra -->|"upstream merge: main merged by the sync job, 1ee39b1"| Micro_Review_for_AnkiDroid
   HuangAntimony_Hoshi_Reader_Android -->|"sync job"| Infra
-  Infra -->|"upstream merge: main merged by the sync job, 4fe1e08, 9 behind"| Hoshi_Reader_Android
+  Infra -->|"upstream merge: main merged by the sync job, b7afa47"| Hoshi_Reader_Android
   KamWithK_AnkiconnectAndroid -->|"sync job"| Infra
   Infra -->|"upstream merge: master merged by the sync job, 93ee1a1"| AnkiconnectAndroid
   sypianski_garmanki -->|"sync job"| Infra
@@ -137,9 +137,9 @@ flowchart LR
   maven_com_github_ankidroid -->|"Maven: Anki-Android, api-v1.1.0"| AnkiDroid_Wear
   maven_com_github_ankidroid -->|"Maven: Anki-Android, api-v1.1.0"| Hoshi_Reader_Android
   maven_com_github_ankidroid -->|"Maven: Anki-Android, v2.17alpha8"| Micro_Review_for_AnkiDroid
-  maven_org_ankiquest -->|"Maven: ankiquest-android-backend-testing, ankiquest-backend-android, ankiquest-backend-core, 0.1.77-anki26.09.4-ankiquest.8, out of date, latest 0.1.77-anki26.09.4-ankiquest.7"| AnkiQuest_Android
+  maven_org_ankiquest -->|"Maven: ankiquest-android-backend-testing, ankiquest-backend-android, ankiquest-backend-core, 0.1.77-anki26.09.4-ankiquest.8, unknown"| AnkiQuest_Android
   ankidroid_Anki_Android -->|"publishes com.github.ankidroid"| maven_com_github_ankidroid
-  Anki_Android_Backend -->|"publishes: ankiquest-backend-android, ankiquest-android-backend-testing, ankiquest-backend-core, 0.1.77-anki26.09.4-ankiquest.9, out of date, latest 0.1.77-anki26.09.4-ankiquest.7"| maven_org_ankiquest
+  Anki_Android_Backend -->|"publishes: ankiquest-backend-android, ankiquest-android-backend-testing, ankiquest-backend-core, 0.1.77-anki26.09.4-ankiquest.9, out of date"| maven_org_ankiquest
   AnkiQuest_Server -->|"publishes ankiquest_rules.wasm"| release_ankiquest_rules
   AnkiQuest_Android -->|"vendored + runtime"| ankidroid_mcp
   AnkiQuest_Android -->|"vendored + runtime"| garmanki
@@ -148,12 +148,12 @@ flowchart LR
   AnkiQuest_Android -->|"runtime: content provider"| AnkiconnectAndroid
   AnkiQuest_Android -->|"runtime: content provider"| AnkiDroid_Wear
   AnkiQuest_Android -->|"runtime: content provider"| Micro_Review_for_AnkiDroid
-  AnkiQuest_Server -->|"runtime: HTTPS API"| AnkiQuest_Android
+  AnkiQuest_Server -->|"runtime: HTTPS API, unknown"| AnkiQuest_Android
   AnkiQuest_Server -->|"runtime: HTTPS API"| AnkiQuest_Desktop
   AnkiQuest_Server -.->|"runtime: HTTPS API"| module_AnkiQuest_Lite
-  linkStyle 1,5,9,11,13,17,33,36,37,38,39,48,50 stroke:#ea580c,stroke-width:3px
+  linkStyle 1,5,9,11,13,33,36,37,38,39,50 stroke:#ea580c,stroke-width:3px
   classDef behind stroke:#ea580c,stroke-width:3px
-  class AnkiQuest_Android,AnkiQuest_Anki,Anki_Android_Backend,Hoshi_Reader_Android,anki_core_i18n,anki_desktop_ftl,maven_org_ankiquest behind
+  class AnkiQuest_Android,AnkiQuest_Anki,Anki_Android_Backend,anki_core_i18n,anki_desktop_ftl,maven_org_ankiquest behind
   classDef planned stroke-dasharray:6 4
   class module_AnkiQuest_Lite planned
   classDef private stroke-dasharray:2 3
@@ -218,7 +218,7 @@ flowchart LR
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Server | workflows/nix-check.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Server | workflows/pr-labels.yml@master | master
 %%   agents | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Server | AGENTS.md | matches
-%%   flake | AnkiQuest/Infra -> AnkiQuest/AnkiQuest.github.io | ankiquest-dev | 490953a, 335 behind
+%%   flake | AnkiQuest/Infra -> AnkiQuest/AnkiQuest.github.io | ankiquest-dev | 9eeda35, 314 behind
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest.github.io | actions/code-changed@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest.github.io | workflows/nix-check.yml@master | master
 %%   checkout | AnkiQuest/Infra -> AnkiQuest/AnkiQuest.github.io | checked out by pages.yml | -
