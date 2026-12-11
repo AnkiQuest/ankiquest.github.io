@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10T20:12:01.690Z",
+  "generated": "2026-12-11T21:25:43.642Z",
   "nodes": [
     {
       "id": "AnkiQuest/AnkiQuest-Server",
@@ -9,7 +9,7 @@
       "url": "https://github.com/AnkiQuest/AnkiQuest-Server",
       "purpose": "The server (Rust), its web pages (TypeScript), the API examples and the shared fixtures.",
       "private": false,
-      "head": "6909540ac52e3058857a4cac02b0524c3bd86315"
+      "head": "9b025c039882cf80744f40231622eb583a60a6f3"
     },
     {
       "id": "AnkiQuest/AnkiQuest-Desktop",
@@ -29,7 +29,7 @@
       "url": "https://github.com/AnkiQuest/AnkiQuest-Android",
       "purpose": "The Android app (Kotlin): AnkiDroid with AnkiQuest added, and AnkiQuest Lite for stock AnkiDroid users (coming).",
       "private": false,
-      "head": "a8ed28caf95f85bc16e13cad4e9ec3e98510113b"
+      "head": "e1d79fa612a31e323f6f34e88f04acc27892af8f"
     },
     {
       "id": "AnkiQuest/AnkiQuest-Anki",
@@ -49,7 +49,7 @@
       "url": "https://github.com/AnkiQuest/anki-core-i18n",
       "purpose": "Anki's core strings, AnkiQuest-Anki's `ftl/core-repo`: upstream plus JSchoreels' FSRS-7 and RWKV strings.",
       "private": false,
-      "head": "73cd43de0ffed8c6083add91e23492c03076019b"
+      "head": "f4d2d09d9b5492a9d53d1df87a48cc27b0877a2e"
     },
     {
       "id": "AnkiQuest/anki-desktop-ftl",
@@ -59,7 +59,7 @@
       "url": "https://github.com/AnkiQuest/anki-desktop-ftl",
       "purpose": "Anki's desktop strings, AnkiQuest-Anki's `ftl/qt-repo`.",
       "private": false,
-      "head": "b314bd6fa6c8702f0d033282e67992e8626cff3f"
+      "head": "302989e167cc12447e2c4de156d58166cc331188"
     },
     {
       "id": "AnkiQuest/Anki-Android-Backend",
@@ -129,7 +129,7 @@
       "url": "https://github.com/AnkiQuest/Hoshi-Reader-Android",
       "purpose": "Japanese EPUB reader with Yomitan lookup that mines cards into AnkiDroid or AnkiQuest.",
       "private": false,
-      "head": "5756d1b26634eaa3efebda89e445b374af4aec74"
+      "head": "c4a6fa1f1c21d2fb665bcae3c375ae54cf493357"
     },
     {
       "id": "AnkiQuest/AnkiDroid-Wear",
@@ -159,7 +159,7 @@
       "url": "https://github.com/AnkiQuest/AnkiQuest.github.io",
       "purpose": "Art: the pose masters, the archive, the exporter and the `art-<N>` releases, under `art/`. The art gallery (coming).",
       "private": false,
-      "head": "496ad26dc87829d7fe2243759adaea18acc6ef2e"
+      "head": "ac984fd87889feb5a688187dbfb0c3955dd6f412"
     },
     {
       "id": "float3/nixos",
@@ -601,15 +601,15 @@
       "kinds": [
         "maven"
       ],
-      "label": "Maven: ankiquest-android-backend-testing, ankiquest-backend-android, ankiquest-backend-core, 0.1.77-anki26.09.4-ankiquest.8, out of date, latest 0.1.77-anki26.09.4-ankiquest.7",
-      "status": "behind",
+      "label": "Maven: ankiquest-android-backend-testing, ankiquest-backend-android, ankiquest-backend-core, 0.1.77-anki26.09.4-ankiquest.8, unknown",
+      "status": "unknown",
       "facts": [
         {
           "kind": "maven",
           "label": "ankiquest-android-backend-testing, ankiquest-backend-android, ankiquest-backend-core",
           "pinned": "0.1.77-anki26.09.4-ankiquest.8",
-          "latest": "0.1.77-anki26.09.4-ankiquest.7",
-          "status": "behind",
+          "status": "unknown",
+          "detail": "Maven Central did not answer",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Android/blob/HEAD/gradle/libs.versions.toml#L201"
         }
       ]
@@ -936,15 +936,15 @@
       "kinds": [
         "publishes"
       ],
-      "label": "publishes: ankiquest-backend-android, ankiquest-android-backend-testing, ankiquest-backend-core, 0.1.77-anki26.09.4-ankiquest.9, out of date, latest 0.1.77-anki26.09.4-ankiquest.7",
+      "label": "publishes: ankiquest-backend-android, ankiquest-android-backend-testing, ankiquest-backend-core, 0.1.77-anki26.09.4-ankiquest.9, out of date",
       "status": "behind",
       "facts": [
         {
           "kind": "publishes",
           "label": "ankiquest-backend-android, ankiquest-android-backend-testing, ankiquest-backend-core",
           "pinned": "0.1.77-anki26.09.4-ankiquest.9",
-          "latest": "0.1.77-anki26.09.4-ankiquest.7",
           "status": "behind",
+          "detail": "Maven Central did not answer",
           "source": "https://github.com/AnkiQuest/Anki-Android-Backend/blob/HEAD/gradle.properties"
         }
       ]
@@ -1565,15 +1565,15 @@
         "checkout",
         "agents"
       ],
-      "label": "flake input + reusable workflow (2) + CI checkout + AGENTS.md, flake input 490953a, 335 behind; reusable workflow master; AGENTS.md matches",
+      "label": "flake input + reusable workflow (2) + CI checkout + AGENTS.md, flake input 9eeda35, 314 behind; reusable workflow master; AGENTS.md matches",
       "status": "behind",
       "facts": [
         {
           "kind": "flake",
           "label": "ankiquest-dev",
-          "pinned": "490953a7f1c53cc2c6daa4f3e5abf7584b0e51b1",
+          "pinned": "9eeda3597d97c555280986f0122996cf34a32d10",
           "latest": "077a12072a91ba3c26af53b39877e8b292a04095",
-          "behind": 335,
+          "behind": 314,
           "status": "behind",
           "source": "https://github.com/AnkiQuest/AnkiQuest.github.io/blob/HEAD/flake.lock"
         },
@@ -1607,7 +1607,7 @@
           "status": "current"
         }
       ],
-      "behind": 335
+      "behind": 314
     },
     {
       "from": "AnkiQuest/AnkiQuest-Server",
@@ -1632,21 +1632,21 @@
       "kinds": [
         "upstream"
       ],
-      "label": "upstream merge: main merged by the sync job, 295eb57, 3 behind",
+      "label": "upstream merge: main merged by the sync job, 295eb57, 4 behind",
       "status": "behind",
       "facts": [
         {
           "kind": "upstream",
           "label": "main merged by the sync job",
           "pinned": "295eb5733e3ff108f545c1952edf25e83e0a6456",
-          "latest": "7694d955b1ed021d31e9e70d999d1302fee890cf",
-          "behind": 3,
+          "latest": "03d78f5f4bcbde91d8d239688d0b5526b7a6a4a3",
+          "behind": 4,
           "status": "behind",
-          "detail": "1860 commits of ours on top; open: https://github.com/AnkiQuest/AnkiQuest-Android/pull/632",
+          "detail": "1862 commits of ours on top; open: https://github.com/AnkiQuest/AnkiQuest-Android/pull/632",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         }
       ],
-      "behind": 3
+      "behind": 4
     },
     {
       "from": "ankitects/anki",
@@ -1654,21 +1654,21 @@
       "kinds": [
         "upstream"
       ],
-      "label": "upstream merge: main merged by the sync job, f2016e0, 18 behind",
+      "label": "upstream merge: main merged by the sync job, f2016e0, 21 behind",
       "status": "behind",
       "facts": [
         {
           "kind": "upstream",
           "label": "main merged by the sync job",
           "pinned": "f2016e0ba7d5c693c2f9f91f75388acccf2ea159",
-          "latest": "e382ff72d5a0bdaf530f08a24ae397772d7f3d7f",
-          "behind": 18,
+          "latest": "2f4046bf069d729c3ca9607769e57045b29647f1",
+          "behind": 21,
           "status": "behind",
           "detail": "107 commits of ours on top; open: https://github.com/AnkiQuest/AnkiQuest-Anki/pull/43",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         }
       ],
-      "behind": 18
+      "behind": 21
     },
     {
       "from": "ankidroid/Anki-Android-Backend",
@@ -1831,21 +1831,20 @@
       "kinds": [
         "upstream"
       ],
-      "label": "upstream merge: main merged by the sync job, 4fe1e08, 9 behind",
-      "status": "behind",
+      "label": "upstream merge: main merged by the sync job, b7afa47",
+      "status": "current",
       "facts": [
         {
           "kind": "upstream",
           "label": "main merged by the sync job",
-          "pinned": "4fe1e080b63f14542b053b8c431a29da026d7b33",
+          "pinned": "b7afa47e02b98a169368bf51f3a5d1e21c07f49a",
           "latest": "b7afa47e02b98a169368bf51f3a5d1e21c07f49a",
-          "behind": 9,
-          "status": "behind",
-          "detail": "11 commits of ours on top; open: https://github.com/AnkiQuest/Hoshi-Reader-Android/pull/7",
+          "behind": 0,
+          "status": "current",
+          "detail": "13 commits of ours on top",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         }
-      ],
-      "behind": 9
+      ]
     },
     {
       "from": "wlky/AnkiDroid-Wear",
@@ -1884,7 +1883,7 @@
           "latest": "ace62dd6c7e8829a2f89e17816f4b16b8a776a67",
           "behind": 2,
           "status": "behind",
-          "detail": "31 commits of ours on top; open: https://github.com/AnkiQuest/anki-core-i18n/pull/7",
+          "detail": "32 commits of ours on top; open: https://github.com/AnkiQuest/anki-core-i18n/pull/8",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         }
       ],
@@ -1906,7 +1905,7 @@
           "latest": "5f3558dab71781816a7013efb11bb72b66cb9452",
           "behind": 1,
           "status": "behind",
-          "detail": "10 commits of ours on top; open: https://github.com/AnkiQuest/anki-desktop-ftl/pull/4",
+          "detail": "11 commits of ours on top; open: https://github.com/AnkiQuest/anki-desktop-ftl/pull/5",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         }
       ],
@@ -1952,7 +1951,7 @@
           "behind": 0,
           "status": "current",
           "purpose": "the strings of JSchoreels' FSRS-7 and RWKV work, carried on our master",
-          "detail": "235 commits of ours on top",
+          "detail": "236 commits of ours on top",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/watched.json"
         }
       ]
@@ -2019,13 +2018,14 @@
       "kinds": [
         "runtime"
       ],
-      "label": "runtime: HTTPS API",
-      "status": "none",
+      "label": "runtime: HTTPS API, unknown",
+      "status": "unknown",
       "facts": [
         {
           "kind": "runtime",
           "label": "HTTPS API",
-          "status": "none",
+          "status": "unknown",
+          "detail": "AnkiDroid/src/main/java/com/ichi2/anki/ankiquest/AnkiquestAccount.kt not found or no longer shows it",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Android/blob/HEAD/AnkiDroid/src/main/java/com/ichi2/anki/ankiquest/AnkiquestAccount.kt"
         }
       ]
