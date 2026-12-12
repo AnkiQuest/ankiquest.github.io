@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T21:25:43.642Z",
+  "generated": "2026-12-12T20:06:11.233Z",
   "nodes": [
     {
       "id": "AnkiQuest/AnkiQuest-Server",
@@ -9,7 +9,7 @@
       "url": "https://github.com/AnkiQuest/AnkiQuest-Server",
       "purpose": "The server (Rust), its web pages (TypeScript), the API examples and the shared fixtures.",
       "private": false,
-      "head": "9b025c039882cf80744f40231622eb583a60a6f3"
+      "head": "6c85db56eec68059710ca922c869c2b5c86b5264"
     },
     {
       "id": "AnkiQuest/AnkiQuest-Desktop",
@@ -49,7 +49,7 @@
       "url": "https://github.com/AnkiQuest/anki-core-i18n",
       "purpose": "Anki's core strings, AnkiQuest-Anki's `ftl/core-repo`: upstream plus JSchoreels' FSRS-7 and RWKV strings.",
       "private": false,
-      "head": "f4d2d09d9b5492a9d53d1df87a48cc27b0877a2e"
+      "head": "946aaa9d6c430192dd6291c4053d6125eebbf6bb"
     },
     {
       "id": "AnkiQuest/anki-desktop-ftl",
@@ -59,7 +59,7 @@
       "url": "https://github.com/AnkiQuest/anki-desktop-ftl",
       "purpose": "Anki's desktop strings, AnkiQuest-Anki's `ftl/qt-repo`.",
       "private": false,
-      "head": "302989e167cc12447e2c4de156d58166cc331188"
+      "head": "9a9bf3e8fe3ac29d022d657c59f371b0fb305445"
     },
     {
       "id": "AnkiQuest/Anki-Android-Backend",
@@ -601,15 +601,15 @@
       "kinds": [
         "maven"
       ],
-      "label": "Maven: ankiquest-android-backend-testing, ankiquest-backend-android, ankiquest-backend-core, 0.1.77-anki26.09.4-ankiquest.8, unknown",
-      "status": "unknown",
+      "label": "Maven: ankiquest-android-backend-testing, ankiquest-backend-android, ankiquest-backend-core, 0.1.77-anki26.09.4-ankiquest.8, out of date, latest 0.1.77-anki26.09.4-ankiquest.7",
+      "status": "behind",
       "facts": [
         {
           "kind": "maven",
           "label": "ankiquest-android-backend-testing, ankiquest-backend-android, ankiquest-backend-core",
           "pinned": "0.1.77-anki26.09.4-ankiquest.8",
-          "status": "unknown",
-          "detail": "Maven Central did not answer",
+          "latest": "0.1.77-anki26.09.4-ankiquest.7",
+          "status": "behind",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Android/blob/HEAD/gradle/libs.versions.toml#L201"
         }
       ]
@@ -936,15 +936,15 @@
       "kinds": [
         "publishes"
       ],
-      "label": "publishes: ankiquest-backend-android, ankiquest-android-backend-testing, ankiquest-backend-core, 0.1.77-anki26.09.4-ankiquest.9, out of date",
+      "label": "publishes: ankiquest-backend-android, ankiquest-android-backend-testing, ankiquest-backend-core, 0.1.77-anki26.09.4-ankiquest.9, out of date, latest 0.1.77-anki26.09.4-ankiquest.7",
       "status": "behind",
       "facts": [
         {
           "kind": "publishes",
           "label": "ankiquest-backend-android, ankiquest-android-backend-testing, ankiquest-backend-core",
           "pinned": "0.1.77-anki26.09.4-ankiquest.9",
+          "latest": "0.1.77-anki26.09.4-ankiquest.7",
           "status": "behind",
-          "detail": "Maven Central did not answer",
           "source": "https://github.com/AnkiQuest/Anki-Android-Backend/blob/HEAD/gradle.properties"
         }
       ]
@@ -1873,21 +1873,20 @@
       "kinds": [
         "upstream"
       ],
-      "label": "upstream merge: main merged by the sync job, 58f1dfc, 2 behind",
-      "status": "behind",
+      "label": "upstream merge: main merged by the sync job, ace62dd",
+      "status": "current",
       "facts": [
         {
           "kind": "upstream",
           "label": "main merged by the sync job",
-          "pinned": "58f1dfc2f24c5c85d131dc5b653cfa3375b87555",
+          "pinned": "ace62dd6c7e8829a2f89e17816f4b16b8a776a67",
           "latest": "ace62dd6c7e8829a2f89e17816f4b16b8a776a67",
-          "behind": 2,
-          "status": "behind",
-          "detail": "32 commits of ours on top; open: https://github.com/AnkiQuest/anki-core-i18n/pull/8",
+          "behind": 0,
+          "status": "current",
+          "detail": "34 commits of ours on top",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         }
-      ],
-      "behind": 2
+      ]
     },
     {
       "from": "ankitects/anki-desktop-ftl",
@@ -1895,21 +1894,20 @@
       "kinds": [
         "upstream"
       ],
-      "label": "upstream merge: main merged by the sync job, 1ad6444, 1 behind",
-      "status": "behind",
+      "label": "upstream merge: main merged by the sync job, 5f3558d",
+      "status": "current",
       "facts": [
         {
           "kind": "upstream",
           "label": "main merged by the sync job",
-          "pinned": "1ad6444c42ca022fbf848c667c995b96a5148fa7",
+          "pinned": "5f3558dab71781816a7013efb11bb72b66cb9452",
           "latest": "5f3558dab71781816a7013efb11bb72b66cb9452",
-          "behind": 1,
-          "status": "behind",
-          "detail": "11 commits of ours on top; open: https://github.com/AnkiQuest/anki-desktop-ftl/pull/5",
+          "behind": 0,
+          "status": "current",
+          "detail": "13 commits of ours on top",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         }
-      ],
-      "behind": 1
+      ]
     },
     {
       "from": "Pedrubik2000/kuma3-anki-backend",
@@ -1951,7 +1949,7 @@
           "behind": 0,
           "status": "current",
           "purpose": "the strings of JSchoreels' FSRS-7 and RWKV work, carried on our master",
-          "detail": "236 commits of ours on top",
+          "detail": "240 commits of ours on top",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/watched.json"
         }
       ]
@@ -1970,7 +1968,7 @@
           "label": "main, ported by hand",
           "purpose": "Review complete filtered FSRS-7 and RWKV source histories while excluding non-redistributable model files.",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/watched.json",
-          "latest": "e68b7dc67ba760457fd9bef49b7fe5a5b3ef6448",
+          "latest": "fa5418b45d725bdbfc0cfd8b69504d62e3fd2a26",
           "status": "unknown"
         }
       ]
