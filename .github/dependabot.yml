@@ -1,13 +1,16 @@
 version: 2
 updates:
   # flake.lock: AnkiQuest/Infra, which pins the dev shell. The AnkiQuest-Art
-  # pin moves through AnkiQuest/Infra, not Dependabot.
+  # pin moves through AnkiQuest/Infra, not Dependabot. Our own repositories
+  # need no cooldown.
   - package-ecosystem: nix
     directory: /
     schedule:
       interval: weekly
     cooldown:
       default-days: 7
+      exclude:
+        - ankiquest-dev
 
   # The commit SHAs third-party actions are pinned to. AnkiQuest's own
   # workflows and actions stay at master.
@@ -27,3 +30,30 @@ updates:
           - "*"
     commit-message:
       prefix: ci
+
+  - package-ecosystem: cargo
+    directories:
+      - /art/tools/*
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      cargo:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "chore(deps)"
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      npm:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "chore(deps)"
