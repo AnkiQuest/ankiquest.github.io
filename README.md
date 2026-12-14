@@ -1,6 +1,6 @@
 # AnkiQuest companions
 
-The gallery at <https://ankiquest.github.io>: the art matrix of every companion by every item of the pose list (Art's `poses.json`), each cell drawn, empty (naming the fallback the apps show) or missing; a page per companion with what it is missing, why and the issue tracking it; and the archive, apart from current art. Every picture card shows who made it, its author and its licence, from Art's `manifest.json` ([art/](art/README.md)):
+The gallery at <https://ankiquest.github.io>: the art matrix of every companion by every item of the pose list (Art's `poses.json`), each cell drawn, empty (naming the fallback the apps show) or missing; a page per companion with what it is missing, why and the issue tracking it; the archive, apart from current art; and the apps that work with AnkiQuest, the third-party app forks AnkiQuest/Infra lists. Every picture card shows who made it, its author and its licence, from Art's `manifest.json` ([art/](art/README.md)):
 
 - Shigeyuki's original art: files of his Anki-tan asset pack, unchanged. Each companion page lists them apart from the art we made; the archive page links his own Anki-tan page instead of showing his pack, and names the pack files the apps use;
 - art we made: derivatives of Shigeyuki's Anki-tan (CC BY-SA 4.0) and AnkiQuest's own companions (AGPL-3.0-or-later), in use (the masters, on the matrix and companion pages) or retired (Art's archive, on the archive page; Anki-tan's retired art is not shown).
@@ -9,7 +9,7 @@ Anki-tan chibi has her own column and page as a future companion.
 
 The gallery reads pack IDs and display names from Art's `packs.json`, poses and fallbacks from `poses.json`, and original pictures and credits from `manifest.json`. AnkiQuest-Server's `tests/fixtures/companion_unlock.json` lists the live and planned companions. The two sources must agree on companion IDs before a build can replace the published gallery. `src/manifest.ts` copies each picture to `files/<Art path>` and the gallery generates two WebP previews. Unlisted pictures and unknown licences fail the build.
 
-`src/art-release.ts` downloads the release pinned in `ankiquest-art.json` and verifies each file's SHA-256. It stages the pack index as `companions.json`, the catalogue name in an Art checkout. AnkiQuest-Sync updates the release pin. The daily Pages workflow picks up Server changes.
+`src/art-release.ts` downloads the release pinned in `ankiquest-art.json` and verifies each file's SHA-256. It stages the pack index as `companions.json`, the catalogue name in an Art checkout. AnkiQuest/Infra updates the release pin. The daily Pages workflow picks up Server changes.
 
 ```sh
 git clone --depth 1 --filter=blob:none --sparse https://github.com/AnkiQuest/AnkiQuest-Server server
@@ -17,6 +17,7 @@ git -C server sparse-checkout set tests/fixtures  # server master's fixtures
 node src/art-release.ts ankiquest-art.json .art   # stage the pinned Art release
 node src/build.ts server .art _site                # from that data
 node src/build.ts server .art _site coverage.json  # or trusts a matrix JSON
+node src/build.ts server .art _site --infra infra  # with an AnkiQuest/Infra checkout: the apps page
 ```
 
 Run it in the dev shell (`nix develop`), which has Node 22 and `cwebp`. `npm test` checks how the JSON and Art's manifest become pages, and the mapping tool. The `pages` workflow builds and deploys on every push to `master` and daily.

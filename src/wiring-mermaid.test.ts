@@ -25,11 +25,10 @@ const MAP: Wiring = redact(
       { id: "ankitects/anki", kind: "external", label: "ankitects/anki", readable: true },
       { id: "AnkiQuest/AnkiQuest-Anki", kind: "fork", label: "AnkiQuest-Anki", readable: true },
       { id: "AnkiQuest/Anki-Android-Backend", kind: "fork", label: "Anki-Android-Backend", readable: true },
-      { id: "AnkiQuest/AnkiQuest-Art", kind: "repo", label: "AnkiQuest-Art", readable: true, planned: true },
+      { id: "AnkiQuest/AnkiQuest.github.io", kind: "repo", label: "AnkiQuest.github.io", readable: true },
       { id: "AnkiQuest/AnkiQuest-Server", kind: "repo", label: "AnkiQuest-Server", readable: true },
-      { id: "AnkiQuest/Dev", kind: "repo", label: "Dev", readable: true },
-      { id: "AnkiQuest/AnkiQuest-Sync", kind: "repo", label: "AnkiQuest-Sync", readable: true },
-      { id: "AnkiQuest/Hosting", kind: "repo", label: "Hosting", readable: true, head: "f".repeat(40) },
+      { id: "AnkiQuest/Infra", kind: "repo", label: "Infra", readable: true },
+      { id: "float3/nixos", kind: "repo", label: "nixos", readable: true, head: "f".repeat(40) },
       { id: "maven:org.ankiquest", kind: "package", label: "org.ankiquest", readable: true },
     ],
     edges: merge([
@@ -37,12 +36,12 @@ const MAP: Wiring = redact(
       { kind: "submodule", from: "AnkiQuest/AnkiQuest-Anki", to: "AnkiQuest/Anki-Android-Backend", label: "anki", pinned: "acf9fe3".padEnd(40, "0"), behind: 20, status: "behind" },
       { kind: "cargo", from: "AnkiQuest/AnkiQuest-Anki", to: "AnkiQuest/Anki-Android-Backend", label: "crates anki", pinned: "acf9fe3".padEnd(40, "0"), behind: 20, status: "behind" },
       { kind: "publishes", from: "AnkiQuest/Anki-Android-Backend", to: "maven:org.ankiquest", label: 'a "quoted" <b>#1</b>', pinned: "0.1.0", status: "current" },
-      { kind: "art", from: "AnkiQuest/AnkiQuest-Art", to: "AnkiQuest/AnkiQuest-Server", label: "planned", status: "planned" },
-      { kind: "flake", from: "AnkiQuest/Dev", to: "AnkiQuest/AnkiQuest-Server", label: "ankiquest-dev", pinned: "2".repeat(40), behind: 3, status: "behind" },
-      { kind: "workflow", from: "AnkiQuest/Dev", to: "AnkiQuest/Hosting", label: "hosting.yml@master", pinned: "9".repeat(40), status: "current", source: "https://github.com/AnkiQuest/Hosting/blob/HEAD/secret.yml" },
+      { kind: "art", from: "AnkiQuest/AnkiQuest.github.io", to: "AnkiQuest/AnkiQuest-Server", label: "planned", status: "planned" },
+      { kind: "flake", from: "AnkiQuest/Infra", to: "AnkiQuest/AnkiQuest-Server", label: "ankiquest-dev", pinned: "2".repeat(40), behind: 3, status: "behind" },
+      { kind: "flake", from: "AnkiQuest/Infra", to: "float3/nixos", label: "ankiquest-dev", pinned: "9".repeat(40), status: "current", source: "https://github.com/float3/nixos/blob/HEAD/secret.nix" },
     ]),
   },
-  new Set(["AnkiQuest/Hosting"]),
+  new Set(["float3/nixos"]),
 );
 
 test("mermaidIds are readable, stable and unique", () => {
@@ -82,16 +81,15 @@ test("mermaid draws lanes, merged edges, out-of-date and planned edges, and list
   assert.match(text, /subgraph lane_upstream\["Upstreams and watched sources"\]\n {4}subgraph src_ankitects\["ankitects"\]\n {6}ankitects_anki\(\["ankitects\/anki"\]\)\n {4}end\n {2}end/);
   assert.match(text, /AnkiQuest_Anki\[\["AnkiQuest-Anki"\]\]/);
   assert.match(text, /maven_org_ankiquest\{\{"org\.ankiquest \(Maven\)"\}\}/);
-  assert.match(text, /AnkiQuest_Art\["AnkiQuest-Art \(planned\)"\]/);
-  assert.match(text, /Hosting\["Hosting \(private\)"\]/);
+  assert.match(text, /float3_nixos\["nixos \(private\)"\]/);
 
   // Edges: merged, labelled with kinds, pin and commits behind; escaped; planned dotted.
   // Upstream and watched edges are routed through the sync node.
-  assert.match(text, /ankitects_anki -->\|"sync job"\| AnkiQuest_Sync/);
-  assert.match(text, /AnkiQuest_Sync -->\|"upstream merge: main merged by the sync job, 1111111"\| AnkiQuest_Anki/);
+  assert.match(text, /ankitects_anki -->\|"sync job"\| Infra/);
+  assert.match(text, /Infra -->\|"upstream merge: main merged by the sync job, 1111111"\| AnkiQuest_Anki/);
   assert.match(text, /AnkiQuest_Anki -->\|"submodule \+ Cargo pin, acf9fe3, 20 behind"\| Anki_Android_Backend/);
   assert.match(text, /\|"publishes: a #quot;quoted#quot; #lt;b#gt;#35;1#lt;\/b#gt;, 0\.1\.0"\|/);
-  assert.match(text, /AnkiQuest_Art -\.->\|"art release pin: planned"\| AnkiQuest_Server/);
+  assert.match(text, /AnkiQuest_github_io -\.->\|"art release pin: planned"\| AnkiQuest_Server/);
   const drawn = [...text.matchAll(/^ {2}\w+ -\.?->\|"([^"]*)"\|/gm)].map((match) => match[1]);
   const behind = drawn.flatMap((label, index) => (label.includes("behind") ? [index] : []));
   assert.match(text, new RegExp(`linkStyle ${behind.join(",")} stroke:`));
@@ -99,9 +97,9 @@ test("mermaid draws lanes, merged edges, out-of-date and planned edges, and list
 
   // Fan-out kinds are comments, not edges; the private repository's facts are bare.
   assert.ok(!drawn.some((label) => label.includes("flake")));
-  assert.match(text, /%% {3}flake \| AnkiQuest\/Dev -> AnkiQuest\/AnkiQuest-Server \| ankiquest-dev \| 2222222, 3 behind/);
-  assert.match(text, /%% {3}workflow \| AnkiQuest\/Dev -> AnkiQuest\/Hosting \| hosting\.yml@master \| -\n/);
-  assert.ok(!text.includes("9999999") && !text.includes("fffffff") && !text.includes("secret.yml"), "nothing of the private repository but its links");
+  assert.match(text, /%% {3}flake \| AnkiQuest\/Infra -> AnkiQuest\/AnkiQuest-Server \| ankiquest-dev \| 2222222, 3 behind/);
+  assert.match(text, /%% {3}flake \| AnkiQuest\/Infra -> float3\/nixos \| ankiquest-dev \| -\n/);
+  assert.ok(!text.includes("9999999") && !text.includes("fffffff") && !text.includes("secret.nix"), "nothing of the private repository but its links");
 });
 
 test("mermaid draws a module inside its repository's subgraph and a release as a flag", () => {

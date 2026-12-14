@@ -818,6 +818,16 @@
     },
     {
       "companion": "anki_tan_chibi",
+      "pose": "abandoned",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/chibi/abandoned.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "AnkiQuest, after Shigeyuki"
+    },
+    {
+      "companion": "anki_tan_chibi",
       "pose": "asleep",
       "kind": "core",
       "framing": "full_body",
@@ -861,6 +871,26 @@
     },
     {
       "companion": "anki_tan_chibi",
+      "pose": "frozen_2",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/chibi/frozen_2.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "AnkiQuest, after Shigeyuki"
+    },
+    {
+      "companion": "anki_tan_chibi",
+      "pose": "frozen_3",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/chibi/frozen_3.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "AnkiQuest, after Shigeyuki"
+    },
+    {
+      "companion": "anki_tan_chibi",
       "pose": "happy",
       "kind": "core",
       "framing": "full_body",
@@ -894,6 +924,16 @@
     },
     {
       "companion": "anki_tan_chibi",
+      "pose": "leech_defeated",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/chibi/leech_defeated.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "AnkiQuest, after Shigeyuki"
+    },
+    {
+      "companion": "anki_tan_chibi",
       "pose": "neglected",
       "kind": "core",
       "framing": "full_body",
@@ -902,6 +942,16 @@
       "origin": "shigeyuki",
       "author": "Shigeyuki",
       "pack": "sprite/idle/anki-tan_idle_0013.png"
+    },
+    {
+      "companion": "anki_tan_chibi",
+      "pose": "review",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/chibi/review.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "AnkiQuest, after Shigeyuki"
     },
     {
       "companion": "anki_tan_chibi",
@@ -927,6 +977,26 @@
     },
     {
       "companion": "anki_tan_chibi",
+      "pose": "streak_blazing",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/chibi/streak_blazing.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "AnkiQuest, after Shigeyuki"
+    },
+    {
+      "companion": "anki_tan_chibi",
+      "pose": "streak_hot",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/chibi/streak_hot.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "AnkiQuest, after Shigeyuki"
+    },
+    {
+      "companion": "anki_tan_chibi",
       "pose": "streak_legend",
       "kind": "extension",
       "framing": "full_body",
@@ -946,6 +1016,26 @@
       "origin": "shigeyuki",
       "author": "Shigeyuki",
       "pack": "sprite/idle/anki-tan_idle_0013.png"
+    },
+    {
+      "companion": "anki_tan_chibi",
+      "pose": "welcome",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/chibi/welcome.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "AnkiQuest, after Shigeyuki"
+    },
+    {
+      "companion": "anki_tan_chibi",
+      "pose": "winner",
+      "kind": "extension",
+      "framing": "full_body",
+      "file": "anki-tan/chibi/winner.png",
+      "licence": "CC-BY-SA-4.0",
+      "origin": "derivative",
+      "author": "AnkiQuest, after Shigeyuki"
     },
     {
       "companion": "ankilope",

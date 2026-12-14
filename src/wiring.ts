@@ -4,8 +4,9 @@
 // It reads each repository's default branch with git (see wiring-git.ts):
 // submodules, flake inputs, Cargo and Gradle dependencies, published
 // artifacts, workflows used from other repositories, pinned AnkiQuest-Server
-// commits, AGENTS.md against Agents, forks against their
-// upstreams (AnkiQuest-Sync's forks.json) and watched sources (watched.json).
+// commits, Art release pins, AGENTS.md against Infra's agents/, forks
+// against their upstreams (Infra's sync/forks.json) and watched sources
+// (sync/watched.json).
 // What it cannot read is marked unknown and listed in `notes`.
 
 import { writeFileSync } from "node:fs";
@@ -43,8 +44,11 @@ import { central, openPulls, repoInfo } from "./wiring-web.ts";
 /** The organisation every AnkiQuest repository lives in. */
 const ORG = "AnkiQuest";
 
-const AGENTS = `${ORG}/Agents`;
-const SYNC = `${ORG}/AnkiQuest-Sync`;
+/** Holds the AGENTS.md sources (agents/) and the sync job's lists (sync/). */
+const INFRA = `${ORG}/Infra`;
+const AGENTS_DIR = "agents";
+const SYNC_DIR = "sync";
+const GITHUB_IO = `${ORG}/AnkiQuest.github.io`;
 const SERVER = `${ORG}/AnkiQuest-Server`;
 const ANDROID = `${ORG}/AnkiQuest-Android`;
 const DESKTOP = `${ORG}/AnkiQuest-Desktop`;
@@ -59,14 +63,12 @@ const EXTRA_REPOS: RepoRow[] = [{ repo: "float3/nixos", purpose: "" }];
  * daily run needs no token for them; their links are declared here. A
  * repository the GitHub API reports as private is redacted the same way.
  */
-const PRIVATE_REPOS = ["float3/nixos", `${ORG}/Hosting`];
+const PRIVATE_REPOS = ["float3/nixos"];
 
 /** The links of the private repositories to AnkiQuest repositories. */
 const PRIVATE_LINKS: { kind: EdgeKind; from: string; to: string; label: string }[] = [
-  { kind: "submodule", from: `${ORG}/Hosting`, to: "float3/nixos", label: "submodule" },
   { kind: "flake", from: SERVER, to: "float3/nixos", label: "flake input" },
-  { kind: "flake", from: `${ORG}/Dev`, to: "float3/nixos", label: "flake input" },
-  { kind: "workflow", from: `${ORG}/Dev`, to: `${ORG}/Hosting`, label: "reusable workflow" },
+  { kind: "flake", from: INFRA, to: "float3/nixos", label: "flake input" },
 ];
 
 /** What the page says about a private repository. */
@@ -92,19 +94,12 @@ export function redact(map: Wiring, hidden: Set<string>): Wiring {
 }
 
 /**
- * Repositories that are decided but may not exist yet, and the repositories
- * that will use them. Until a repository has commits it shows as planned;
- * each use edge shows as planned until the consumer's pin file has it. Art is
- * taken as a pinned AnkiQuest-Art release (ankiquest-art.json), never as a
- * submodule.
+ * Art: AnkiQuest.github.io publishes the art-<N> releases, and each
+ * repository Infra's sync/art-consumers.json lists pins one in its
+ * ankiquest-art.json, never as a submodule. A consumer without the file yet
+ * shows as planned.
  */
-const PLANNED: { row: RepoRow; consumers: string[]; pin: string }[] = [
-  {
-    row: { repo: `${ORG}/AnkiQuest-Art`, purpose: "The pose masters and every other companion picture, pinned as a release in each consumer's ankiquest-art.json." },
-    consumers: [SERVER, ANDROID, DESKTOP, `${ORG}/AnkiQuest.github.io`],
-    pin: "ankiquest-art.json",
-  },
-];
+const ART = { publisher: GITHUB_IO, consumers: `${SYNC_DIR}/art-consumers.json`, pin: "ankiquest-art.json" };
 
 /**
  * Modules decided inside one of the repositories, drawn in a box with it.
@@ -167,15 +162,18 @@ const SYMLINK = "120000";
 const RUNTIME: { from: string; to: string; label: string; file: string; needle: RegExp }[] = [
   { from: SERVER, to: ANDROID, label: "HTTPS API", file: "AnkiDroid/src/main/java/com/ichi2/anki/ankiquest/AnkiquestAccount.kt", needle: /DEFAULT_SERVER/ },
   { from: SERVER, to: DESKTOP, label: "HTTPS API", file: "addon/client.py", needle: /DEFAULT_SERVER/ },
-  { from: ANDROID, to: `${ORG}/ankidroid-mcp`, label: "content provider", file: "app/src/main/java/ai/ankimcp/ankidroid/anki/FlashcardApp.kt", needle: /ankiquest/i },
+  { from: ANDROID, to: `${ORG}/ankidroid-mcp`, label: "content provider", file: "app/src/main/java/org/ankiquest/ankimcp/anki/FlashcardApp.kt", needle: /ankiquest/i },
   {
     from: ANDROID,
     to: `${ORG}/AnkiconnectAndroid`,
     label: "content provider",
-    file: "app/src/main/java/com/kamwithk/ankiconnectandroid/flashcard_app/FlashcardApp.java",
+    file: "app/src/main/java/org/ankiquest/ankiconnectandroid/flashcard_app/FlashcardApp.java",
     needle: /ankiquest/i,
   },
-  { from: ANDROID, to: `${ORG}/garmanki`, label: "content provider", file: "android/app/src/main/kotlin/app/sypianski/garmanki/anki/FlashcardApp.kt", needle: /ankiquest/i },
+  { from: ANDROID, to: `${ORG}/garmanki`, label: "content provider", file: "android/app/src/main/kotlin/org/ankiquest/garmanki/anki/FlashcardApp.kt", needle: /ankiquest/i },
+  { from: ANDROID, to: `${ORG}/AnkiBlock`, label: "content provider", file: "android/app/src/main/kotlin/org/ankiquest/ankiblock/FlashcardApp.kt", needle: /ankiquest/i },
+  { from: ANDROID, to: `${ORG}/Micro_Review_for_AnkiDroid`, label: "content provider", file: "app/src/main/java/org/ankiquest/microreview/FlashcardApp.kt", needle: /ankiquest/i },
+  { from: ANDROID, to: `${ORG}/AnkiDroid-Wear`, label: "content provider", file: "mobile/src/main/java/org/ankiquest/wear/anki/FlashcardApp.java", needle: /ankiquest/i },
 ];
 
 /** A link to a file on a repository's default branch. */
@@ -240,7 +238,7 @@ class Collector {
     this.step("watched sources", () => this.watchedSources());
     await this.stepAsync("AGENTS.md", () => this.agents());
     this.step("runtime links", () => this.runtime());
-    this.planned();
+    this.step("Art release pins", () => this.art());
     this.step("modules", () => this.modules());
     this.step("releases", () => this.releases());
     for (const link of PRIVATE_LINKS) {
@@ -296,21 +294,16 @@ class Collector {
     this.edges.push(edge);
   }
 
-  /** The repository nodes: Agents' table and the extra repositories. */
+  /** The repository nodes: Infra's agents/shared.md table and the extra repositories. */
   private async repos(): Promise<void> {
-    const shared = this.clones.read(AGENTS, "shared.md");
+    const shared = this.clones.read(INFRA, `${AGENTS_DIR}/shared.md`);
     if (shared === undefined) {
-      throw new Error(`cannot read ${AGENTS} shared.md`);
+      throw new Error(`cannot read ${INFRA} ${AGENTS_DIR}/shared.md`);
     }
     for (const name of repeatedRows(shared)) {
-      this.notes.push(`${AGENTS} shared.md lists ${name} more than once in "Repositories".`);
+      this.notes.push(`${INFRA} ${AGENTS_DIR}/shared.md lists ${name} more than once in "Repositories".`);
     }
     this.ours.push(...repoTable(shared), ...EXTRA_REPOS);
-    for (const { row } of PLANNED) {
-      if (!this.ours.some((known) => known.repo === row.repo)) {
-        this.ours.push(row);
-      }
-    }
 
     for (const row of this.ours) {
       const node = this.node(row.repo, row.upstream ? "fork" : "repo", row.repo.split("/")[1]);
@@ -332,12 +325,6 @@ class Collector {
         node.head = this.clones.tipCommit(row.repo);
         this.readable.add(row.repo);
       } catch (error) {
-        // A planned repository without commits yet is planned, not unreadable.
-        if (PLANNED.some((plan) => plan.row.repo === row.repo)) {
-          node.planned = true;
-          node.note = "Planned: the repository has no commits yet, or cannot be read.";
-          continue;
-        }
         node.readable = false;
         node.note = "Not readable by the generator; its edges are missing or unknown.";
         this.notes.push(error instanceof Error ? error.message : String(error));
@@ -649,11 +636,11 @@ class Collector {
   }
 
   /**
-   * What the sync job merges, from AnkiQuest-Sync's forks.json (each fork's
-   * upstream) and watched.json (sources in mode "merge").
+   * What the sync job merges, from Infra's sync/forks.json (each fork's
+   * upstream) and sync/watched.json (sources in mode "merge").
    */
   private async upstreams(): Promise<void> {
-    const forks = syncedForks((file) => this.clones.read(SYNC, file));
+    const forks = syncedForks((file) => this.clones.read(INFRA, `${SYNC_DIR}/${file}`));
     this.notes.push(...unsynced(this.ours, forks));
     for (const fork of forks) {
       await this.merged(fork);
@@ -664,7 +651,7 @@ class Collector {
   private async merged(fork: ForkSync): Promise<void> {
     const kind: EdgeKind = fork.origin === "forks.json" ? "upstream" : "watched";
     const label = `${fork.branch} merged by the sync job`;
-    const source = blob(SYNC, fork.origin);
+    const source = blob(INFRA, `${SYNC_DIR}/${fork.origin}`);
     const pull = (await openPulls(fork.fork, `${ORG}:${fork.head}`))?.[0];
     try {
       const ref = this.clones.fetch(fork.fork, fork.upstream, fork.branch);
@@ -728,8 +715,8 @@ class Collector {
    * hand). Mode "merge" is drawn with the upstreams.
    */
   private watchedSources(): void {
-    const source = blob(SYNC, "watched.json");
-    for (const entry of watched(this.clones.read(SYNC, "watched.json") ?? "[]")) {
+    const source = blob(INFRA, `${SYNC_DIR}/watched.json`);
+    for (const entry of watched(this.clones.read(INFRA, `${SYNC_DIR}/watched.json`) ?? "[]")) {
       if (entry.mode === "merge") {
         continue;
       }
@@ -766,32 +753,32 @@ class Collector {
     return undefined;
   }
 
-  /** Each repository's AGENTS.md against the one AnkiQuest-Sync generates from Agents. */
+  /** Each repository's AGENTS.md against the one Infra's agents job generates from agents/. */
   private async agents(): Promise<void> {
-    const shared = this.clones.read(AGENTS, "shared.md") ?? "";
-    const targets = agentsTargets(this.clones.read(SYNC, ".github/workflows/agents.yml") ?? "");
-    const sections = new Set(this.clones.files(AGENTS).filter((file) => file.startsWith("repos/")));
+    const shared = this.clones.read(INFRA, `${AGENTS_DIR}/shared.md`) ?? "";
+    const targets = agentsTargets(this.clones.read(INFRA, ".github/workflows/agents.yml") ?? "");
+    const sections = new Set(this.clones.files(INFRA).filter((file) => file.startsWith(`${AGENTS_DIR}/repos/`)));
 
     for (const row of this.ours) {
       const name = row.repo.split("/")[1];
-      const section = `repos/${name}.md`;
+      const section = `${AGENTS_DIR}/repos/${name}.md`;
       if (!sections.has(section)) {
         continue;
       }
       const listed = targets.includes(row.repo);
-      const base = { kind: "agents" as EdgeKind, from: AGENTS, to: row.repo, label: "AGENTS.md", source: blob(AGENTS, section) };
+      const base = { kind: "agents" as EdgeKind, from: INFRA, to: row.repo, label: "AGENTS.md", source: blob(INFRA, section) };
       if (!this.readable.has(row.repo)) {
-        this.edge({ ...base, status: "unknown", detail: listed ? "repository not readable" : "not in AnkiQuest-Sync's TARGETS" });
+        this.edge({ ...base, status: "unknown", detail: listed ? "repository not readable" : "not in the agents job's TARGETS" });
         continue;
       }
 
-      const expected = agentsFile(shared, this.clones.read(AGENTS, section) ?? "");
+      const expected = agentsFile(shared, this.clones.read(INFRA, section) ?? "");
       const entry = this.clones.entry(row.repo, "AGENTS.md");
       const actual = entry?.mode === SYMLINK ? undefined : this.clones.read(row.repo, "AGENTS.md");
       const pull = (await openPulls(row.repo, `${ORG}:agents-sync`))?.[0];
       const problems = [
-        listed ? undefined : "not in AnkiQuest-Sync's TARGETS",
-        entry === undefined ? "no AGENTS.md" : entry.mode === SYMLINK ? "AGENTS.md is a symlink" : actual === expected ? undefined : "differs from Agents",
+        listed ? undefined : "not in the agents job's TARGETS",
+        entry === undefined ? "no AGENTS.md" : entry.mode === SYMLINK ? "AGENTS.md is a symlink" : actual === expected ? undefined : `differs from ${INFRA} ${AGENTS_DIR}/`,
         pull ? `open: ${pull.url}` : undefined,
       ].filter(Boolean);
       const current = listed && actual === expected;
@@ -800,10 +787,15 @@ class Collector {
   }
 
   /** The use edges of planned repositories: a real pin when the consumer's pin file has it, planned until then. */
-  private planned(): void {
-    for (const plan of PLANNED) {
-      for (const consumer of plan.consumers) {
-        this.pinned("art", plan.row.repo, consumer, plan.pin);
+  /** Each Art consumer's pinned release; the publisher's own pin is not drawn. */
+  private art(): void {
+    const text = this.clones.read(INFRA, ART.consumers);
+    if (text === undefined) {
+      throw new Error(`cannot read ${INFRA} ${ART.consumers}`);
+    }
+    for (const consumer of JSON.parse(text) as string[]) {
+      if (consumer !== ART.publisher) {
+        this.pinned("art", ART.publisher, consumer, ART.pin);
       }
     }
   }

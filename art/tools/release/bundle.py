@@ -53,7 +53,7 @@ REPOSITORY = "AnkiQuest/ankiquest.github.io"
 
 # What the pin file says about itself.
 PIN_ABOUT = (
-    "The Art release this repository uses. AnkiQuest-Sync updates it when "
+    "The Art release this repository uses. AnkiQuest/Infra updates it when "
     "Art publishes a release; don't edit it by hand."
 )
 

@@ -77,12 +77,12 @@ test("flakeInputs reads the root's github and git inputs, not follows", () => {
     version: 7,
     nodes: {
       root: { inputs: { "ankiquest-dev": "ankiquest-dev", nixpkgs: "nixpkgs", wsl: ["ankiquest-dev", "nixos-wsl"] } },
-      "ankiquest-dev": { locked: { type: "github", owner: "AnkiQuest", repo: "Dev", rev: "a".repeat(40) }, original: { type: "github", owner: "AnkiQuest", repo: "Dev" } },
+      "ankiquest-dev": { locked: { type: "github", owner: "AnkiQuest", repo: "Infra", rev: "a".repeat(40) }, original: { type: "github", owner: "AnkiQuest", repo: "Infra" } },
       nixpkgs: { locked: { type: "git", url: "https://github.com/nixos/nixpkgs?shallow=1", rev: "b".repeat(40) }, original: { ref: "nixos-unstable" } },
     },
   };
   assert.deepEqual(flakeInputs(JSON.stringify(lock)), [
-    { input: "ankiquest-dev", repo: "AnkiQuest/Dev", rev: "a".repeat(40), ref: undefined },
+    { input: "ankiquest-dev", repo: "AnkiQuest/Infra", rev: "a".repeat(40), ref: undefined },
     { input: "nixpkgs", repo: "nixos/nixpkgs", rev: "b".repeat(40), ref: "nixos-unstable", url: "https://github.com/nixos/nixpkgs?shallow=1" },
   ]);
 });
@@ -90,19 +90,19 @@ test("flakeInputs reads the root's github and git inputs, not follows", () => {
 test("workflowUses finds reusable workflows and actions, skipping comments and local ones", () => {
   const text = `jobs:
   labels:
-    uses: AnkiQuest/Dev/.github/workflows/labels.yml@master
-  # uses: AnkiQuest/Dev/.github/workflows/banner.yml@master
+    uses: AnkiQuest/Infra/.github/workflows/labels.yml@master
+  # uses: AnkiQuest/Infra/.github/workflows/banner.yml@master
   scan:
     steps:
-      - uses: AnkiQuest/Dev/.github/actions/conflict-scan@master
+      - uses: AnkiQuest/Infra/.github/actions/conflict-scan@master
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/robolectric-sdk-cache
 `;
   assert.deepEqual(
     workflowUses(text).filter((use) => use.repo.startsWith("AnkiQuest/")),
     [
-      { repo: "AnkiQuest/Dev", path: ".github/workflows/labels.yml", ref: "master", line: 3 },
-      { repo: "AnkiQuest/Dev", path: ".github/actions/conflict-scan", ref: "master", line: 7 },
+      { repo: "AnkiQuest/Infra", path: ".github/workflows/labels.yml", ref: "master", line: 3 },
+      { repo: "AnkiQuest/Infra", path: ".github/actions/conflict-scan", ref: "master", line: 7 },
     ],
   );
   assert.equal(workflowUses(text).length, 2);
@@ -171,7 +171,7 @@ test("properties and mavenLatest", () => {
   assert.equal(mavenLatest("<metadata/>"), undefined);
 });
 
-test("agentsTargets reads AnkiQuest-Sync's agents workflow", () => {
+test("agentsTargets reads Infra's agents workflow", () => {
   const agents = `env:
   TARGETS: |
     [
@@ -254,7 +254,7 @@ test("redact keeps only bare links between private and AnkiQuest repositories", 
 test("the committed wiring.json has no details of private repositories", () => {
   const map = JSON.parse(readFileSync(new URL("../wiring.json", import.meta.url), "utf8")) as Wiring;
   const hidden = new Set(map.nodes.filter((node) => node.private).map((node) => node.id));
-  assert.ok(hidden.has("float3/nixos") && hidden.has("AnkiQuest/Hosting"));
+  assert.ok(hidden.has("float3/nixos"));
   for (const node of map.nodes.filter((candidate) => hidden.has(candidate.id))) {
     assert.equal(node.head, undefined);
     assert.equal(node.purpose, undefined);
@@ -274,14 +274,14 @@ const MAP: Wiring = {
   generated: "2026-11-21T00:00:00Z",
   notes: [],
   nodes: [
-    { id: "AnkiQuest/Dev", kind: "repo", label: "Dev", readable: true },
+    { id: "AnkiQuest/Infra", kind: "repo", label: "Infra", readable: true },
     { id: "AnkiQuest/AnkiQuest-Server", kind: "repo", label: "AnkiQuest-Server", readable: true },
-    { id: "AnkiQuest/AnkiQuest-Art", kind: "repo", label: "AnkiQuest-Art", readable: true, planned: true },
+    { id: "AnkiQuest/AnkiQuest.github.io", kind: "repo", label: "AnkiQuest.github.io", readable: true },
   ],
   edges: merge([
-    { kind: "flake", from: "AnkiQuest/Dev", to: "AnkiQuest/AnkiQuest-Server", label: "ankiquest-dev", behind: 4, status: "behind" },
-    { kind: "workflow", from: "AnkiQuest/Dev", to: "AnkiQuest/AnkiQuest-Server", label: "labels.yml@master", status: "current" },
-    { kind: "art", from: "AnkiQuest/AnkiQuest-Art", to: "AnkiQuest/AnkiQuest-Server", label: "planned", status: "planned" },
+    { kind: "flake", from: "AnkiQuest/Infra", to: "AnkiQuest/AnkiQuest-Server", label: "ankiquest-dev", behind: 4, status: "behind" },
+    { kind: "workflow", from: "AnkiQuest/Infra", to: "AnkiQuest/AnkiQuest-Server", label: "labels.yml@master", status: "current" },
+    { kind: "art", from: "AnkiQuest/AnkiQuest.github.io", to: "AnkiQuest/AnkiQuest-Server", label: "planned", status: "planned" },
   ]),
 };
 
@@ -371,7 +371,7 @@ test("the fan-out kinds start off; badges name what they would draw", () => {
     assert.ok(!DEFAULT_KINDS.has(kind), kind);
   }
   const shown = new Set(DEFAULT_KINDS);
-  assert.deepEqual(badge(MAP, "AnkiQuest/AnkiQuest-Server", shown), ["Dev: flake !, workflow"]);
+  assert.deepEqual(badge(MAP, "AnkiQuest/AnkiQuest-Server", shown), ["Infra: flake !, workflow"]);
   assert.deepEqual(badge(MAP, "AnkiQuest/AnkiQuest-Server", new Set([...shown, "flake", "workflow"])), []);
 
   // A kind that fans out shows on its source, with the targets out of date.
@@ -380,13 +380,13 @@ test("the fan-out kinds start off; badges name what they would draw", () => {
     nodes: [...MAP.nodes, { id: "AnkiQuest/Agents", kind: "repo", label: "Agents", readable: true }],
     edges: merge([
       { kind: "agents", from: "AnkiQuest/Agents", to: "AnkiQuest/AnkiQuest-Server", label: "AGENTS.md", status: "behind" },
-      { kind: "agents", from: "AnkiQuest/Agents", to: "AnkiQuest/Dev", label: "AGENTS.md", status: "current" },
+      { kind: "agents", from: "AnkiQuest/Agents", to: "AnkiQuest/Infra", label: "AGENTS.md", status: "current" },
       { kind: "agents", from: "AnkiQuest/Agents", to: "AnkiQuest/Agents", label: "AGENTS.md", status: "behind" },
     ]),
   };
   assert.deepEqual(badge(fan, "AnkiQuest/Agents", shown), ["AGENTS.md → 2 (1 !)"]);
   assert.deepEqual(badge(fan, "AnkiQuest/AnkiQuest-Server", shown), ["AGENTS.md !"]);
-  assert.deepEqual(badge(fan, "AnkiQuest/Dev", shown), ["AGENTS.md"]);
+  assert.deepEqual(badge(fan, "AnkiQuest/Infra", shown), ["AGENTS.md"]);
 });
 
 /** Whether two placed nodes are closer than a row on the same column. */
@@ -421,7 +421,7 @@ test("places gives nodes missing from LAYOUT a fixed place at the bottom of thei
       { id: "AnkiQuest/AnkiQuest-Anki", kind: "fork", label: "AnkiQuest-Anki", readable: true },
       { id: "AnkiQuest/AnkiQuest-New", kind: "repo", label: "AnkiQuest-New", readable: true },
       { id: "AnkiQuest/AnkiQuest-Newer", kind: "repo", label: "AnkiQuest-Newer", readable: true },
-      { id: "AnkiQuest/Dev", kind: "repo", label: "Dev", readable: true },
+      { id: "AnkiQuest/Infra", kind: "repo", label: "Infra", readable: true },
       { id: "someone/upstream", kind: "external", label: "someone/upstream", readable: true },
       { id: "maven:org.example", kind: "package", label: "org.example", readable: true },
     ],
@@ -437,7 +437,7 @@ test("places gives nodes missing from LAYOUT a fixed place at the bottom of thei
   // New repositories join the infrastructure band in order of id, each to the right of the last.
   const [first, second] = [at.get("AnkiQuest/AnkiQuest-New")!, at.get("AnkiQuest/AnkiQuest-Newer")!];
   assert.equal(first.lane, "infra");
-  assert.ok(first.x > LAYOUT["AnkiQuest/Dev"].x && second.x > first.x);
+  assert.ok(first.x > LAYOUT["AnkiQuest/Infra"].x && second.x > first.x);
   assert.deepEqual(places(map), at);
   assert.deepEqual(clashes(at), []);
 });
@@ -448,15 +448,15 @@ test("places moves shared infrastructure below new fork rows", () => {
     nodes: [
       { id: "AnkiQuest/ankidroid-mcp", kind: "fork", label: "ankidroid-mcp", readable: true },
       { id: "AnkiQuest/translation-fork", kind: "fork", label: "translation-fork", readable: true },
-      { id: "AnkiQuest/Hosting", kind: "repo", label: "Hosting", readable: false },
+      { id: "AnkiQuest/Infra", kind: "repo", label: "Infra", readable: true },
       { id: "AnkiQuest/NewInfra", kind: "repo", label: "NewInfra", readable: true },
     ],
     edges: [],
   };
   const at = places(map);
-  const hosting = at.get("AnkiQuest/Hosting")!;
-  assert.ok(hosting.row > at.get("AnkiQuest/translation-fork")!.row);
-  assert.equal(at.get("AnkiQuest/NewInfra")!.row, hosting.row);
+  const infra = at.get("AnkiQuest/Infra")!;
+  assert.ok(infra.row > at.get("AnkiQuest/translation-fork")!.row);
+  assert.equal(at.get("AnkiQuest/NewInfra")!.row, infra.row);
   assert.deepEqual(clashes(at), []);
 });
 
@@ -549,7 +549,7 @@ test("vendorSource names the repository a copied provider contract links", () =>
   assert.equal(vendorSource("object FlashCardsContract"), "ankidroid/Anki-Android");
 });
 
-/** Reads AnkiQuest-Sync's files as committed (copies in src/fixtures/sync). */
+/** Reads Infra's sync/ files as committed (copies in src/fixtures/sync). */
 const syncFile = (file: string): string | undefined => {
   try {
     return readFileSync(new URL(`fixtures/sync/${file}`, import.meta.url), "utf8");
@@ -568,7 +568,7 @@ const FORKS: RepoRow[] = [
   ["AnkiconnectAndroid", "KamWithK/AnkiconnectAndroid"],
 ].map(([name, upstream]) => ({ repo: `AnkiQuest/${name}`, upstream, purpose: "" }));
 
-test("syncedForks reads every fork's upstream from AnkiQuest-Sync's forks.json", () => {
+test("syncedForks reads every fork's upstream from Infra's sync/forks.json", () => {
   const forks = syncedForks(syncFile);
   assert.deepEqual(
     forks.filter((fork) => fork.origin === "forks.json").map((fork) => [fork.upstream, fork.fork, fork.branch, fork.head]),
