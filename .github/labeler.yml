@@ -1,0 +1,32 @@
+# Area labels for pull requests, applied by actions/labeler in
+# AnkiQuest/Infra's reusable pr-labels.yml. A label is removed again when a
+# later push no longer touches its paths; labels not listed here are never
+# touched. Each AnkiQuest repository has its own paths; every label here must
+# be in labels.json in AnkiQuest/Infra.
+web:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/**
+          - site/**
+          - package.json
+          - package-lock.json
+
+tests:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/*.test.ts
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file:
+          - docs/**
+          - art/docs/**
+          - "**/*.md"
+
+ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - .github/**
+          - flake.nix
+          - flake.lock
+          - ankiquest-art.json
