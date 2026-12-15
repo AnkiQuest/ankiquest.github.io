@@ -158,14 +158,15 @@ test("masters the pose list does not list are unlisted", () => {
   rmSync(root, { recursive: true, force: true });
 });
 
-test("the server's cow is Art's bluma until the server renames her", () => {
+test("a server id Art does not catalogue fails instead of being renamed", () => {
   const { root, art, server } = fixture(
     { core: ["face"], extensions: {}, pictures: {}, icons: {}, core_fallbacks: {} },
     { masters: [master("bluma", "face", "bluma/face.png")], shared: [] },
-    [{ companion: "cow", status: "live" }],
+    [{ companion: "bluma", status: "live" }, { companion: "cow", status: "planned" }],
     [{ id: "aki", name: "Aki" }, { id: "bluma", name: "Bluma" }],
   );
-  const coverage = matrix(art, server);
-  assert.deepEqual(coverage.companions.map((companion) => companion.id), ["aki", "bluma"]);
+  // The server renamed Bluma: the old `cow` bridge is gone, so an unknown
+  // server id is an error to fix in the fixture, not a silent rename.
+  assert.throws(() => matrix(art, server), /cow has no name in the Art catalogue/);
   rmSync(root, { recursive: true, force: true });
 });
