@@ -3,7 +3,7 @@
 // WIRING_GITHUB_TOKEN is sent to the GitHub API when set. Failures return
 // undefined; the caller marks the result unknown.
 
-import { mavenLatest } from "./wiring-parse.ts";
+import { mavenLatest, type OrgRepo } from "./wiring-parse.ts";
 
 /** GitHub's REST API. */
 const API = "https://api.github.com";
@@ -50,6 +50,21 @@ async function api<T>(path: string): Promise<T | undefined> {
 export async function repoInfo(repo: string): Promise<{ private: boolean; branch: string } | undefined> {
   const info = await api<{ private: boolean; default_branch: string }>(`/repos/${repo}`);
   return info ? { private: info.private, branch: info.default_branch } : undefined;
+}
+
+/** The organisation's repositories, or undefined when the listing cannot be read. */
+export async function orgRepos(org: string): Promise<OrgRepo[] | undefined> {
+  const repos: OrgRepo[] = [];
+  for (let page = 1; ; page++) {
+    const list = await api<OrgRepo[]>(`/orgs/${org}/repos?per_page=100&page=${page}`);
+    if (list === undefined) {
+      return page === 1 ? undefined : repos;
+    }
+    repos.push(...list);
+    if (list.length < 100) {
+      return repos;
+    }
+  }
 }
 
 /** An open pull request: number, title and link. */
