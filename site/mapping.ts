@@ -37,6 +37,26 @@ export interface Export {
   missing: { companion: string; pose: string; issue: string }[];
 }
 
+/** The mapping the apps import: every slot a companion shows, as its picture file in the zip. */
+export interface AppExport {
+  _about: string;
+  format: 1;
+  art: string | null;
+  companions: {
+    id: string;
+    name: string;
+    folder: string;
+    /** Each slot the companion shows, as the grid shows it: `pictures/<Art path>`. */
+    pictures: Record<string, string>;
+  }[];
+  /** The credit and licence of each picture file the mapping names. */
+  credits: Record<string, { licence: string; licenceName: string; licenceHref: string; origin: string; originName: string; author: string; width: number; height: number }>;
+}
+
+/** Where the app export says what it is and how apps use it. */
+const APP_ABOUT =
+  "A companion mapping from the AnkiQuest gallery's mapping page, for the apps to import without an Art checkout. mapping.json names, for every companion, the picture file each slot shows (chosen picture or fallback) as pictures/<Art path>; the zip holds that file under the same name, at the full master's size, so apps scale it as they need. credits carries each file's licence and credit. A custom companion later adds its own id, name and pictures/ files from the player's device instead of Art.";
+
 /** Where an exported mapping says what to do with it. */
 const ABOUT =
   "A companion mapping from the AnkiQuest gallery's mapping page. masters replaces manifest.json's masters in Art and missing its missing list. An entry with from copies that archive picture to file (a new master); every other file is already in Art. framing is given where Art records it. art is the Art commit the mapping was made on.";
@@ -208,6 +228,110 @@ export function exportMapping(data: MappingData, current: Mapping): Export {
   }
   masters.sort(byCompanionPose);
   return { _about: ABOUT, art: data.art, masters, missing };
+}
+
+/**
+ * The mapping the apps import: for every companion, the resolved picture of
+ * every slot it shows (the chosen one, else the fallback chain's), named as
+ * `pictures/<Art path>`, with the credit and licence of each named file.
+ */
+export function appExport(data: MappingData, current: Mapping): AppExport {
+  const credits: AppExport["credits"] = {};
+  const companions = data.companions.map((companion) => {
+    const pictures: Record<string, string> = {};
+    for (const slot of data.slots) {
+      const shown = resolve(data, current, companion.id, slot.name);
+      if (shown.status === "missing") {
+        continue;
+      }
+      const name = `pictures/${shown.file}`;
+      pictures[slot.name] = name;
+      const picture = data.pictures.find((entry) => entry.path === shown.file);
+      if (picture === undefined) {
+        throw new Error(`${shown.file} is not in Art`);
+      }
+      credits[name] = {
+        licence: picture.licence,
+        licenceName: picture.licenceName,
+        licenceHref: picture.licenceHref,
+        origin: picture.origin,
+        originName: picture.originName,
+        author: picture.author,
+        width: picture.width,
+        height: picture.height,
+      };
+    }
+    return { id: companion.id, name: companion.name, folder: companion.folder, pictures };
+  });
+  return { _about: APP_ABOUT, format: 1, art: data.art, companions, credits };
+}
+
+/** The CRC-32 of `bytes`, as a zip entry records it. */
+function crc32(bytes: Uint8Array): number {
+  let crc = 0xffffffff;
+  for (const byte of bytes) {
+    crc ^= byte;
+    for (let bit = 0; bit < 8; bit++) {
+      crc = (crc >>> 1) ^ (0xedb88320 & -(crc & 1));
+    }
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+/** A fixed stamp for every entry, so zipping is pure and a test can predict it. */
+const ZIP_TIME = { date: ((2026 - 1980) << 9) | (1 << 5) | 1, time: 0 };
+
+/**
+ * A zip archive of `entries`, each stored uncompressed: the pictures are PNGs
+ * already, and a stored zip needs no encoder in the page. No directories are
+ * recorded; unzip tools make them from the names.
+ */
+export function zip(entries: { name: string; bytes: Uint8Array }[]): Uint8Array {
+  const encoder = new TextEncoder();
+  const parts: Uint8Array[] = [];
+  const directory: Uint8Array[] = [];
+  let written = 0;
+  const push = (part: Uint8Array): void => {
+    parts.push(part);
+    written += part.length;
+  };
+  const word = (value: number): Uint8Array => Uint8Array.from([value & 0xff, (value >>> 8) & 0xff, (value >>> 16) & 0xff, (value >>> 24) & 0xff]);
+  const half = (value: number): Uint8Array => Uint8Array.from([value & 0xff, (value >>> 8) & 0xff]);
+
+  for (const entry of entries) {
+    const name = encoder.encode(entry.name);
+    const crc = crc32(entry.bytes);
+    const header = Uint8Array.from([
+      ...word(0x04034b50), ...half(20), ...half(0), ...half(0), ...half(ZIP_TIME.time), ...half(ZIP_TIME.date),
+      ...word(crc), ...word(entry.bytes.length), ...word(entry.bytes.length), ...half(name.length), ...half(0),
+    ]);
+    const start = written;
+    push(header);
+    push(name);
+    push(entry.bytes);
+    directory.push(Uint8Array.from([
+      ...word(0x02014b50), ...half(20), ...half(20), ...half(0), ...half(0), ...half(ZIP_TIME.time), ...half(ZIP_TIME.date),
+      ...word(crc), ...word(entry.bytes.length), ...word(entry.bytes.length), ...half(name.length),
+      ...half(0), ...half(0), ...half(0), ...half(0), ...word(0), ...word(start),
+    ]));
+    const record = directory.pop()!;
+    directory.push(Uint8Array.from([...record, ...name]));
+  }
+  const directoryStart = written;
+  for (const entry of directory) {
+    push(entry);
+  }
+  push(Uint8Array.from([
+    ...word(0x06054b50), ...half(0), ...half(0), ...half(entries.length), ...half(entries.length),
+    ...word(written - directoryStart), ...word(directoryStart), ...half(0),
+  ]));
+  const archive = new Uint8Array(written);
+  let position = 0;
+  for (const part of parts) {
+    archive.set(part, position);
+    position += part.length;
+  }
+  return archive;
 }
 
 /**
@@ -672,6 +796,37 @@ ${warnings.map((text) => `<p class="warn">! ${esc(text)} You can still use it.</
       status.textContent = `Could not import ${file.name}: ${String(error)}`;
     }
     input.value = "";
+  });
+
+  // The export for the app: the mapping as mapping.json, and the picture of
+  // every file it names, fetched from the site at the master's full size.
+  $("#download-app").addEventListener("click", async () => {
+    const exported = appExport(data, current);
+    const files = [...new Set(exported.companions.flatMap((companion) => Object.values(companion.pictures)))];
+    const entries: { name: string; bytes: Uint8Array }[] = [
+      { name: "mapping.json", bytes: new TextEncoder().encode(`${JSON.stringify(exported, null, 2)}\n`) },
+    ];
+    try {
+      let done = 0;
+      for (const name of files) {
+        status.textContent = `Fetching ${name} (${++done} of ${files.length})\u2026`;
+        const picture = data.pictures.find((entry) => name === `pictures/${entry.path}`)!;
+        const response = await fetch(picture.href);
+        if (!response.ok) {
+          throw new Error(`${picture.href} answered ${response.status}`);
+        }
+        entries.push({ name, bytes: new Uint8Array(await response.arrayBuffer()) });
+      }
+      const url = URL.createObjectURL(new Blob([zip(entries)], { type: "application/zip" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "ankiquest.aqmapping.zip";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 0);
+      status.textContent = `Downloaded ankiquest.aqmapping.zip: ${files.length} pictures.`;
+    } catch (error) {
+      status.textContent = `Could not export for the app: ${String(error)}`;
+    }
   });
 
   $("#summary").textContent = `${data.slots.length} slots, ${data.companions.length} companions, ${data.pictures.length} pictures in Art${data.art === null ? "" : ` at ${data.art.slice(0, 7)}`}.`;

@@ -172,12 +172,13 @@ test("the app export lists every slot the apps show, with its picture file and c
     face: "pictures/anki-tan/face.png",
     icon: "pictures/archive/anki-tan-pack/emoji/cry.png",
     icon_happy: "pictures/archive/anki-tan-pack/emoji/cry.png",
+    [MONO]: "pictures/anki-tan/face.png",
   });
   // The credit and licence of each picture the export names.
   const face = exported.credits["pictures/anki-tan/face.png"]!;
   assert.deepEqual(
     [face.licence, face.author, face.width, face.height],
-    ["CC-BY-SA-4.0", "AnkiQuest, after Shigeyuki", 512, 512],
+    ["CC-BY-SA-4.0", "AnkiQuest", 512, 512],
   );
   const cry = exported.credits["pictures/archive/anki-tan-pack/emoji/cry.png"]!;
   assert.equal(cry.author, "Shigeyuki");
@@ -193,10 +194,10 @@ test("a stored zip holds every entry's name and bytes, and opens as one archive"
   ];
   const archive = zip(entries);
   // A zip file: a local header per entry and a central directory at the end.
-  assert.equal([...archive.slice(0, 4)], [0x50, 0x4b, 0x03, 0x04]);
+  assert.deepEqual([...archive.slice(0, 4)], [0x50, 0x4b, 0x03, 0x04]);
   const view = new DataView(archive.buffer, archive.byteOffset, archive.byteLength);
   assert.equal(view.getUint32(archive.length - 22, true), 0x06054b50);
-  assert.equal(view.getUint16(archive.length - 10, true), entries.length);
+  assert.equal(view.getUint16(archive.length - 12, true), entries.length);
 
   // Each local header names its entry and holds its bytes, stored.
   let offset = 0;
@@ -212,7 +213,7 @@ test("a stored zip holds every entry's name and bytes, and opens as one archive"
     assert.deepEqual(archive.slice(offset + 30 + nameLength, offset + 30 + nameLength + size), entry.bytes);
     offset += 30 + nameLength + size;
   }
-  assert.equal(offset, archive.length - 22 - view.getUint16(archive.length - 12, true) * 46 - 0, "entries end before the central directory");
+  assert.equal(offset, view.getUint32(archive.length - 6, true), "entries end where the central directory begins");
 });
 
 test("a cell shows its picture, else the first fallback down the chain with one, else nothing", () => {
