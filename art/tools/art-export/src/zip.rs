@@ -114,7 +114,7 @@ mod tests {
             std::io::Read::read_to_end(&mut entry, &mut data).unwrap();
             assert_eq!(entry.compression(), ::zip::CompressionMethod::Stored);
             assert_eq!(entry.unix_mode(), Some(0o100_644));
-            seen.push((entry.name().to_string(), data));
+            seen.push((entry.name().unwrap().into_owned(), data));
         }
         assert_eq!(
             seen,
