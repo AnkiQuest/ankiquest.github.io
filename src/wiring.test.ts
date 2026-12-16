@@ -17,16 +17,15 @@ import {
   gradleCoordinates,
   gradlePublication,
   mavenLatest,
+  orgRows,
   properties,
-  repeatedRows,
-  repoTable,
   syncedForks,
-  unsynced,
   versionCatalog,
   watched,
   workflowCheckouts,
   workflowUses,
-  type RepoRow,
+  type ForkSync,
+  type OrgRepo,
 } from "./wiring-parse.ts";
 import {
   DEFAULT_KINDS,
@@ -184,22 +183,30 @@ jobs:
   assert.deepEqual(agentsTargets(agents), ["AnkiQuest/AnkiQuest-Server", "AnkiQuest/AnkiQuest-Desktop"]);
 });
 
-test("repoTable reads each repository once and repeatedRows reports repeats", () => {
-  const md = `## Repositories
-
-| Repository | Upstream | Purpose |
-|---|---|---|
-| AnkiQuest-Server | none | The server. |
-| AnkiQuest-Anki | ankitects/anki | Anki's core. |
-| AnkiQuest-Server | none | Again. |
-
-## People
-`;
-  assert.deepEqual(repoTable(md), [
-    { repo: "AnkiQuest/AnkiQuest-Server", upstream: undefined, purpose: "The server." },
-    { repo: "AnkiQuest/AnkiQuest-Anki", upstream: "ankitects/anki", purpose: "Anki's core." },
+test("orgRows lists the organisation's repositories from the GitHub API", () => {
+  const api = (over: Partial<OrgRepo>): OrgRepo => ({
+    name: "AnkiQuest-Server",
+    description: "The server.",
+    private: false,
+    fork: false,
+    archived: false,
+    default_branch: "master",
+    ...over,
+  });
+  const forks = syncedForks(syncFile);
+  const list = [
+    api({}),
+    api({ name: "garmanki", description: undefined, fork: true }),
+    api({ name: "Infra", description: "The development environment." }),
+    api({ name: ".github-private", private: true, description: undefined }),
+    api({ name: "AnkiQuest-Old", archived: true }),
+  ];
+  assert.deepEqual(orgRows(list, forks), [
+    { repo: "AnkiQuest/AnkiQuest-Server", purpose: "The server.", private: false, branch: "master" },
+    { repo: "AnkiQuest/garmanki", upstream: "sypianski/garmanki", purpose: "", private: false, branch: "master" },
+    { repo: "AnkiQuest/Infra", purpose: "The development environment.", private: false, branch: "master" },
+    { repo: "AnkiQuest/.github-private", purpose: "", private: true, branch: "master" },
   ]);
-  assert.deepEqual(repeatedRows(md), ["AnkiQuest-Server"]);
 });
 
 test("agentsFile is shared.md, a blank line and the section", () => {
@@ -558,16 +565,6 @@ const syncFile = (file: string): string | undefined => {
   }
 };
 
-/** shared.md's forks and their upstreams. */
-const FORKS: RepoRow[] = [
-  ["AnkiQuest-Android", "ankidroid/Anki-Android"],
-  ["AnkiQuest-Anki", "ankitects/anki"],
-  ["Anki-Android-Backend", "ankidroid/Anki-Android-Backend"],
-  ["garmanki", "sypianski/garmanki"],
-  ["ankidroid-mcp", "ankimcp/ankidroid-mcp"],
-  ["AnkiconnectAndroid", "KamWithK/AnkiconnectAndroid"],
-].map(([name, upstream]) => ({ repo: `AnkiQuest/${name}`, upstream, purpose: "" }));
-
 test("syncedForks reads every fork's upstream from Infra's sync/forks.json", () => {
   const forks = syncedForks(syncFile);
   assert.deepEqual(
@@ -592,12 +589,8 @@ test("syncedForks reads every fork's upstream from Infra's sync/forks.json", () 
     ],
   );
 
-  // Every fork shared.md names is synced: no notes.
-  assert.deepEqual(unsynced(FORKS, forks), []);
-
-  // A fork shared.md names that forks.json leaves out is still reported.
-  const extra = { repo: "AnkiQuest/AnkiQuest-New", upstream: "someone/new", purpose: "" };
-  assert.deepEqual(unsynced([...FORKS, extra], forks), ["AnkiQuest/AnkiQuest-New: shared.md names upstream someone/new, but forks.json does not sync it."]);
+  // A fork of the organisation takes the upstream the sync job merges.
+  assert.equal(forks.find((fork) => fork.fork === "AnkiQuest/garmanki")?.upstream, "sypianski/garmanki");
 });
 
 test("watched reads each source's mode", () => {

@@ -26,11 +26,9 @@ import {
   gitmodules,
   gradleCoordinates,
   gradlePublication,
+  orgRows,
   properties,
-  repeatedRows,
-  repoTable,
   syncedForks,
-  unsynced,
   versionCatalog,
   watched,
   workflowCheckouts,
@@ -39,7 +37,7 @@ import {
   type MavenDep,
   type RepoRow,
 } from "./wiring-parse.ts";
-import { central, openPulls, repoInfo } from "./wiring-web.ts";
+import { central, openPulls, orgRepos, repoInfo } from "./wiring-web.ts";
 
 /** The organisation every AnkiQuest repository lives in. */
 const ORG = "AnkiQuest";
@@ -294,16 +292,14 @@ class Collector {
     this.edges.push(edge);
   }
 
-  /** The repository nodes: Infra's agents/shared.md table and the extra repositories. */
+  /** The repository nodes: the organisation's repositories from the GitHub API, and the extra repositories. */
   private async repos(): Promise<void> {
-    const shared = this.clones.read(INFRA, `${AGENTS_DIR}/shared.md`);
-    if (shared === undefined) {
-      throw new Error(`cannot read ${INFRA} ${AGENTS_DIR}/shared.md`);
+    const list = await orgRepos(ORG);
+    if (list === undefined) {
+      throw new Error(`cannot list ${ORG}'s repositories from the GitHub API`);
     }
-    for (const name of repeatedRows(shared)) {
-      this.notes.push(`${INFRA} ${AGENTS_DIR}/shared.md lists ${name} more than once in "Repositories".`);
-    }
-    this.ours.push(...repoTable(shared), ...EXTRA_REPOS);
+    const forks = syncedForks((file) => this.clones.read(INFRA, `${SYNC_DIR}/${file}`));
+    this.ours.push(...orgRows(list, forks), ...EXTRA_REPOS);
 
     for (const row of this.ours) {
       const node = this.node(row.repo, row.upstream ? "fork" : "repo", row.repo.split("/")[1]);
@@ -312,7 +308,7 @@ class Collector {
       if (this.hidden.has(row.repo)) {
         continue;
       }
-      const info = await repoInfo(row.repo);
+      const info = row.private === undefined ? await repoInfo(row.repo) : { private: row.private, branch: row.branch ?? "master" };
       node.private = info?.private;
       if (info?.private) {
         this.hidden.add(row.repo);
@@ -641,7 +637,6 @@ class Collector {
    */
   private async upstreams(): Promise<void> {
     const forks = syncedForks((file) => this.clones.read(INFRA, `${SYNC_DIR}/${file}`));
-    this.notes.push(...unsynced(this.ours, forks));
     for (const fork of forks) {
       await this.merged(fork);
     }

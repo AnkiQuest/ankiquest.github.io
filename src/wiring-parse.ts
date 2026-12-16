@@ -332,14 +332,6 @@ export function syncedForks(read: SyncReader): ForkSync[] {
   return [...upstreams, ...merged];
 }
 
-/** A note for each fork shared.md names an upstream for that forks.json does not sync. */
-export function unsynced(table: RepoRow[], forks: ForkSync[]): string[] {
-  const upstreams = forks.filter((fork) => fork.origin === "forks.json");
-  return table
-    .filter((row) => row.upstream && !upstreams.some((fork) => fork.fork === row.repo && fork.upstream === row.upstream))
-    .map((row) => `${row.repo}: shared.md names upstream ${row.upstream}, but forks.json does not sync it.`);
-}
-
 /** The repositories in the TARGETS list of Infra's agents.yml. */
 export function agentsTargets(text: string): string[] {
   const block = /TARGETS:\s*\|\s*\n(\s*\[[\s\S]*?\])/.exec(text);
@@ -374,47 +366,45 @@ export function watched(text: string): Watched[] {
   return JSON.parse(text) as Watched[];
 }
 
-/** A row of the "Repositories" table in Infra's agents/shared.md. */
+/** One of the organisation's repositories as the wiring map lists it. */
 export interface RepoRow {
   repo: string;
   upstream?: string;
   purpose: string;
+  /** Known from the GitHub API's repository list; undefined for extra repositories. */
+  private?: boolean;
+  /** The default branch, known from the GitHub API's repository list. */
+  branch?: string;
 }
 
-/** The rows of the "Repositories" table, in order, each repository once. */
-export function repoTable(markdown: string): RepoRow[] {
-  const section = /## Repositories\n([\s\S]*?)(?:\n## |$)/.exec(markdown)?.[1] ?? "";
-  const rows: RepoRow[] = [];
-  for (const line of section.split("\n")) {
-    const cells = line.split("|").map((cell) => cell.trim());
-    if (cells.length < 5 || cells[1] === "Repository" || cells[1].startsWith("---")) {
-      continue;
-    }
-    const [, name, upstream, purpose] = cells;
-    if (rows.some((row) => row.repo === `AnkiQuest/${name}`)) {
-      continue;
-    }
-    rows.push({ repo: `AnkiQuest/${name}`, upstream: upstream === "none" ? undefined : upstream, purpose });
-  }
-  return rows;
+/** A repository of the organisation, from the GitHub API's repository list. */
+export interface OrgRepo {
+  name: string;
+  description?: string;
+  private: boolean;
+  fork: boolean;
+  archived: boolean;
+  default_branch: string;
 }
 
-/** Repositories the table lists more than once. */
-export function repeatedRows(markdown: string): string[] {
-  const section = /## Repositories\n([\s\S]*?)(?:\n## |$)/.exec(markdown)?.[1] ?? "";
-  const seen = new Set<string>();
-  const repeated = new Set<string>();
-  for (const line of section.split("\n")) {
-    const name = /^\|\s*([\w.-]+)\s*\|/.exec(line)?.[1];
-    if (!name || name === "Repository") {
-      continue;
-    }
-    if (seen.has(name)) {
-      repeated.add(name);
-    }
-    seen.add(name);
-  }
-  return [...repeated];
+/**
+ * The organisation's repositories from the GitHub API, each with the upstream
+ * the sync job merges for it (Infra's sync/forks.json, then a watched source
+ * in mode "merge"). Archived repositories are not wired.
+ */
+export function orgRows(list: OrgRepo[], forks: ForkSync[]): RepoRow[] {
+  return list
+    .filter((repo) => !repo.archived)
+    .map((repo) => {
+      const upstream = forks.find((fork) => fork.fork === `AnkiQuest/${repo.name}`)?.upstream;
+      return {
+        repo: `AnkiQuest/${repo.name}`,
+        ...(upstream ? { upstream } : {}),
+        purpose: repo.description ?? "",
+        private: repo.private,
+        branch: repo.default_branch,
+      };
+    });
 }
 
 /** The AGENTS.md Infra's agents job writes: shared.md, a blank line, the section. */
