@@ -477,7 +477,8 @@ export function mappingPage(coverage: Coverage): string {
 <h2 id="export-title">Export</h2>
 <p>The export is JSON in the shape of <code>manifest.json</code>'s <code>masters</code>: one entry per companion and slot with a picture (companion, pose, kind, file, licence, origin, author), and <code>from</code> where the picture comes from <code>archive/</code> and has to be copied to <code>file</code>. Core poses left without a picture are in <code>missing</code>.</p>
 <p>What to do with it: attach the file to a pull request or issue in <a href="https://github.com/AnkiQuest/ankiquest.github.io">AnkiQuest.github.io</a>, or hand it to an agent and ask it to apply the mapping to Art. Import a file exported before to keep working on it.</p>
-<p class="actions"><button type="button" id="download" class="primary">Download mapping JSON</button> <button type="button" id="copy">Copy JSON</button> <label class="file">Import a mapping <input type="file" id="import" accept="application/json,.json"></label></p>
+<p><strong>Export for the app</strong> zips the same mapping as <code>mapping.json</code> with the picture of every slot it names, at the master's full size for the apps to scale: <code>.aqmapping.zip</code>. A companion's entry lists each slot as the grid shows it, with the picture's licence and credit; the zip is what an app imports and uses without an Art checkout.</p>
+<p class="actions"><button type="button" id="download" class="primary">Download mapping JSON</button> <button type="button" id="copy">Copy JSON</button> <button type="button" id="download-app">Export for the app (.aqmapping.zip)</button> <label class="file">Import a mapping <input type="file" id="import" accept="application/json,.json"></label></p>
 <p id="status" role="status" aria-live="polite"></p>
 </section>
 
