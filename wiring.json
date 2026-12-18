@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T11:17:01.273Z",
+  "generated": "2026-12-18T10:49:29.172Z",
   "nodes": [
     {
       "id": "AnkiQuest/AnkiQuest-Desktop",
@@ -19,7 +19,7 @@
       "url": "https://github.com/AnkiQuest/AnkiQuest-Android",
       "purpose": "AnkiQuest for Android, an AnkiDroid fork",
       "private": false,
-      "head": "3853b809be52bef0640e9011fc5ce37b5fcb3f1f"
+      "head": "c5fb5a54fba334c3783a5124d8f2721648d710cd"
     },
     {
       "id": "AnkiQuest/AnkiQuest-Server",
@@ -89,7 +89,7 @@
       "url": "https://github.com/AnkiQuest/ankiquest.github.io",
       "purpose": "",
       "private": false,
-      "head": "29dd96201de57ed637a4e3ccb0c552f9aa7445d6"
+      "head": "d0d1c2f9424530cc5940b667e21759a8c98ee743"
     },
     {
       "id": "AnkiQuest/Infra",
@@ -432,16 +432,16 @@
         "workflow",
         "agents"
       ],
-      "label": "flake input + reusable workflow (9) + AGENTS.md, flake input a1d25fa, 8 behind; reusable workflow master; AGENTS.md differs, out of date",
+      "label": "flake input + reusable workflow (9) + AGENTS.md, flake input e0e1569; reusable workflow master; AGENTS.md differs, out of date",
       "status": "behind",
       "facts": [
         {
           "kind": "flake",
           "label": "ankiquest-dev",
-          "pinned": "a1d25fa266f2161e02d2d55daac990350bb9559b",
+          "pinned": "e0e15690b12427da5fd461ffdb616462241a42ab",
           "latest": "e0e15690b12427da5fd461ffdb616462241a42ab",
-          "behind": 8,
-          "status": "behind",
+          "behind": 0,
+          "status": "current",
           "source": "https://github.com/AnkiQuest/AnkiQuest-Android/blob/HEAD/flake.lock"
         },
         {
@@ -524,8 +524,7 @@
           "status": "behind",
           "detail": "differs from AnkiQuest/Infra agents/"
         }
-      ],
-      "behind": 8
+      ]
     },
     {
       "from": "maven:org.ankiquest",
@@ -1655,7 +1654,7 @@
           "latest": "5f32ccef51497473c874dda90a63f6e2c601c4f6",
           "behind": 0,
           "status": "current",
-          "detail": "1900 commits of ours on top",
+          "detail": "1903 commits of ours on top",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         }
       ]
@@ -1666,21 +1665,21 @@
       "kinds": [
         "upstream"
       ],
-      "label": "upstream merge: main merged by the sync job, d0d3522, 1 behind",
+      "label": "upstream merge: main merged by the sync job, d0d3522, 2 behind",
       "status": "behind",
       "facts": [
         {
           "kind": "upstream",
           "label": "main merged by the sync job",
           "pinned": "d0d3522d3a27abab0b35cc192a90a85033fdc474",
-          "latest": "67e50ed0ec3875c7fa98229bd7c339aa9b165ef3",
-          "behind": 1,
+          "latest": "fd8bcb46cefe2f8178b28b181c06e73e36d994ec",
+          "behind": 2,
           "status": "behind",
           "detail": "271 commits of ours on top; open: https://github.com/AnkiQuest/AnkiQuest-Anki/pull/90",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         }
       ],
-      "behind": 1
+      "behind": 2
     },
     {
       "from": "ankitects/anki",
@@ -1795,20 +1794,21 @@
       "kinds": [
         "upstream"
       ],
-      "label": "upstream merge: main merged by the sync job, e96e6a4",
-      "status": "current",
+      "label": "upstream merge: main merged by the sync job, e96e6a4, 7 behind",
+      "status": "behind",
       "facts": [
         {
           "kind": "upstream",
           "label": "main merged by the sync job",
           "pinned": "e96e6a44d75bf0246ecd72b42edfd419da8cdee1",
-          "latest": "e96e6a44d75bf0246ecd72b42edfd419da8cdee1",
-          "behind": 0,
-          "status": "current",
-          "detail": "101 commits of ours on top",
+          "latest": "5287e3e83c8a0cb84f9feed60911886afc3aa892",
+          "behind": 7,
+          "status": "behind",
+          "detail": "101 commits of ours on top; open: https://github.com/AnkiQuest/ankidroid-mcp/pull/46",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         }
-      ]
+      ],
+      "behind": 7
     },
     {
       "from": "KamWithK/AnkiconnectAndroid",
@@ -1922,20 +1922,21 @@
       "kinds": [
         "upstream"
       ],
-      "label": "upstream merge: main merged by the sync job, d65eec4",
-      "status": "current",
+      "label": "upstream merge: main merged by the sync job, d65eec4, 1 behind",
+      "status": "behind",
       "facts": [
         {
           "kind": "upstream",
           "label": "main merged by the sync job",
           "pinned": "d65eec4d5751eca368b7f61cd69ca82ad3f2c0b4",
-          "latest": "d65eec4d5751eca368b7f61cd69ca82ad3f2c0b4",
-          "behind": 0,
-          "status": "current",
-          "detail": "51 commits of ours on top",
+          "latest": "e7821c8dd71520643dcaa0013ab719daa76ab14b",
+          "behind": 1,
+          "status": "behind",
+          "detail": "51 commits of ours on top; open: https://github.com/AnkiQuest/anki-core-i18n/pull/15",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         }
-      ]
+      ],
+      "behind": 1
     },
     {
       "from": "ankitects/anki-desktop-ftl",
@@ -1965,22 +1966,22 @@
       "kinds": [
         "watched"
       ],
-      "label": "watched: rwkv merged by the sync job, cf554a5, 7 behind",
+      "label": "watched: rwkv merged by the sync job, cf554a5, 9 behind",
       "status": "behind",
       "facts": [
         {
           "kind": "watched",
           "label": "rwkv merged by the sync job",
           "pinned": "cf554a57829bc55a953917556e3cb65b382c3486",
-          "latest": "e37ff0687c1f8636204774c8a7e8bbe07356238e",
-          "behind": 7,
+          "latest": "ac0f11f6be320e583ba6f8fa4ac58906220db05f",
+          "behind": 9,
           "status": "behind",
           "purpose": "kuma3's backend wiring, carried on our master",
           "detail": "198 commits of ours on top; open: https://github.com/AnkiQuest/Anki-Android-Backend/pull/61",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/watched.json"
         }
       ],
-      "behind": 7
+      "behind": 9
     },
     {
       "from": "JSchoreels/anki-core-i18n",
@@ -2018,7 +2019,7 @@
           "label": "main, ported by hand",
           "purpose": "Review complete filtered FSRS-7 and RWKV source histories while excluding non-redistributable model files.",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/watched.json",
-          "latest": "98489228fd3bc12e052bf2cd81dd32ab5f8cdb97",
+          "latest": "fd2ec2dba48d927e0461f81840c0ed88fd881270",
           "status": "unknown"
         }
       ]
@@ -2037,7 +2038,7 @@
           "label": "rwkv, ported by hand",
           "purpose": "Review the offline scheduler's complete filtered source history while excluding non-redistributable model files.",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/watched.json",
-          "latest": "2119ab54b9292edd80f2cbafb7d5ee6aa793d85e",
+          "latest": "abd0ed6df66c41174c75cfe82e0e7edc16247d12",
           "status": "unknown"
         }
       ]
