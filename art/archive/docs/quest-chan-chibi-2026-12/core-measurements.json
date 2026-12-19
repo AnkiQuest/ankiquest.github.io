@@ -1,0 +1,156 @@
+{
+  "asleep": {
+    "candidate": "A",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "f4e1a10471f5750e475283ab236ed777ebf0a4ec269c582df5c2163dfcdef8bb",
+    "master_sha256": "4077a2275412f13eb09f216e398a336b91719fb6fec2f224f7773d0ca1072c8a",
+    "source_bounds": [
+      249,
+      52,
+      1027,
+      1228
+    ],
+    "master_bounds": [
+      282,
+      105,
+      971,
+      1149
+    ],
+    "detached_pixels": 0
+  },
+  "happy": {
+    "candidate": "B",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "c33bb443a7295fd669c08daae5bbb3b84c45bc9a2996970e26ebda7bdb559e22",
+    "master_sha256": "4898331831e4ae5b3aebee43df0e60d3ea6c6196a8c4bcfb260de6b8ab40e086",
+    "source_bounds": [
+      304,
+      60,
+      949,
+      1213
+    ],
+    "master_bounds": [
+      336,
+      105,
+      918,
+      1148
+    ],
+    "detached_pixels": 0
+  },
+  "streak": {
+    "candidate": "B",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "5f70ad7d0d57c3f347d5533945243320a3ba0e2f68b11db4bd1bad3918672244",
+    "master_sha256": "dea91d0269874378e949aaa8a3af07a219827660ff56bd0b680e0f07191f7e90",
+    "source_bounds": [
+      216,
+      49,
+      1015,
+      1207
+    ],
+    "master_bounds": [
+      267,
+      106,
+      987,
+      1149
+    ],
+    "detached_pixels": 0
+  },
+  "sad": {
+    "candidate": "B",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "28d1723a1d42685e5fd0a41fc14f8471e2e9e1a22a45be209c13675f75af6ceb",
+    "master_sha256": "15112ccf42b996bd090bfb658bd2b016794878dbaeeaf7688fddbe9eef1f3515",
+    "source_bounds": [
+      246,
+      34,
+      992,
+      1237
+    ],
+    "master_bounds": [
+      303,
+      106,
+      950,
+      1148
+    ],
+    "detached_pixels": 0
+  },
+  "hopeful": {
+    "candidate": "B",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "7d872e041973c62372faad319d566dc21a58c2d2b7758f484dc708458d902c27",
+    "master_sha256": "708cca6245399fec772c9e6b19d5b8cc9e997e1acca0d4ea0185a7e7a48d705e",
+    "source_bounds": [
+      211,
+      35,
+      1010,
+      1234
+    ],
+    "master_bounds": [
+      279,
+      105,
+      975,
+      1149
+    ],
+    "detached_pixels": 0
+  },
+  "frozen": {
+    "candidate": "A",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "a8771d83fe80ba9be6d1fa791fea9449f440ca7472b09b12376f712c9c732f66",
+    "master_sha256": "68063f2cffcb9278d14d6de6efc8323daad6bdd0b9200987256b8db2568f6911",
+    "source_bounds": [
+      232,
+      52,
+      995,
+      1234
+    ],
+    "master_bounds": [
+      291,
+      105,
+      964,
+      1149
+    ],
+    "detached_pixels": 0
+  },
+  "neglected": {
+    "candidate": "B",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "66f3794dbca6cb3b069ade11da9a4f668bc83a30d9ec296bfc1e9b391d781ae4",
+    "master_sha256": "b31f28b8e86ac06a208bbf65f54918f11bc15a7315acfd2b8a467cc843f08725",
+    "source_bounds": [
+      253,
+      49,
+      996,
+      1233
+    ],
+    "master_bounds": [
+      299,
+      106,
+      953,
+      1148
+    ],
+    "detached_pixels": 0
+  }
+}
