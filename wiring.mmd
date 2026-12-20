@@ -1,7 +1,7 @@
 %% AnkiQuest wiring: how every AnkiQuest repository, upstream and package feeds the others.
 %% Generated from wiring.json (written by src/wiring.ts) by src/wiring-mermaid.ts in
 %% AnkiQuest/AnkiQuest.github.io; regenerated daily. Do not edit.
-%% Data of 2026-12-19 (wiring.json generated 2026-12-19T10:18:54.890Z).
+%% Data of 2026-12-20 (wiring.json generated 2026-12-20T10:25:16.228Z).
 %% Interactive page: https://ankiquest.github.io/wiring.html
 %% Arrows point the way code or data flows; one edge per pair of nodes, naming every kind of
 %% link between them ("watched + Cargo pin"), then the pinned commit or version and N behind,
@@ -91,7 +91,7 @@ flowchart LR
   end
 
   ankidroid_Anki_Android -->|"sync job"| Infra
-  Infra -->|"upstream merge: main merged by the sync job, 5f32cce"| AnkiQuest_Android
+  Infra -->|"upstream merge: main merged by the sync job, 5f32cce, 2 behind"| AnkiQuest_Android
   ankidroid_Anki_Android_Backend -->|"sync job"| Infra
   Infra -->|"upstream merge + watched, upstream merge 32ff859; watched 0.1.77-anki26.09.4"| Anki_Android_Backend
   ankidroid_Anki_Android_Backend -->|"sync job"| Infra
@@ -125,16 +125,16 @@ flowchart LR
   JSchoreels_anki_core_i18n -->|"sync job"| Infra
   Infra -->|"watched: fsrs7-i18n merged by the sync job, 9a2a5fd"| anki_core_i18n
   open_spaced_repetition_fsrs_rs -->|"sync job"| Infra
-  Infra -->|"watched + Cargo pin, dfb357e"| AnkiQuest_Anki
+  Infra -->|"watched + Cargo pin, dfb357e, 1 behind"| AnkiQuest_Anki
   Pedrubik2000_kuma3_anki_backend -->|"sync job"| Infra
   Infra -->|"watched: rwkv merged by the sync job, cf554a5, 9 behind"| Anki_Android_Backend
   Pedrubik2000_kuma3_anki_core -->|"sync job"| Infra
   Infra -->|"watched: rwkv, ported by hand, unknown"| AnkiQuest_Anki
-  anki_core_i18n -->|"submodule: ftl/core-repo, bf650c0, 4 behind"| AnkiQuest_Anki
-  anki_desktop_ftl -->|"submodule: ftl/qt-repo, e3b3d3a, 5 behind"| AnkiQuest_Anki
-  AnkiQuest_Anki -->|"submodule + Cargo pin, e04c772, 18 behind"| Anki_Android_Backend
+  anki_core_i18n -->|"submodule: ftl/core-repo, 2f4452e"| AnkiQuest_Anki
+  anki_desktop_ftl -->|"submodule: ftl/qt-repo, 3dd01ad"| AnkiQuest_Anki
+  AnkiQuest_Anki -->|"submodule + Cargo pin, e04c772, 20 behind"| Anki_Android_Backend
   other_upstream_dependencies -->|"submodule (2) + Cargo pin (2), submodule f654387; submodule 943d589; Cargo pin 2c7c081; Cargo pin bb930b8, 108 behind"| AnkiQuest_Anki
-  other_upstream_dependencies -->|"submodule (2), submodule 8a2bac8; submodule a097cc4"| Hoshi_Reader_Android
+  other_upstream_dependencies -->|"submodule (2), submodule 8a2bac8; submodule a097cc4, 1 behind"| Hoshi_Reader_Android
   other_upstream_dependencies -->|"art release pin: art-28, art-28"| AnkiQuest_Desktop
   other_upstream_dependencies -->|"art release pin: art-28, art-28"| AnkiQuest_Server
   release_ankiquest_rules -->|"rules release: newest release"| AnkiQuest_Desktop
@@ -155,7 +155,7 @@ flowchart LR
   AnkiQuest_Server -->|"runtime: HTTPS API, unknown"| AnkiQuest_Android
   AnkiQuest_Server -->|"runtime: HTTPS API"| AnkiQuest_Desktop
   AnkiQuest_Server -.->|"runtime: HTTPS API"| module_AnkiQuest_Lite
-  linkStyle 5,7,13,21,37,40,41,42,43,51,53 stroke:#ea580c,stroke-width:3px
+  linkStyle 1,5,7,13,21,35,37,42,43,44,51,53 stroke:#ea580c,stroke-width:3px
   classDef behind stroke:#ea580c,stroke-width:3px
   class AnkiQuest_Android,AnkiQuest_Anki,Anki_Android_Backend,Hoshi_Reader_Android,ankidroid_mcp,maven_org_ankiquest behind
   classDef planned stroke-dasharray:6 4
