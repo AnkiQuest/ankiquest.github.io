@@ -11,6 +11,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
+  appExport,
   baseline,
   borrowWarning,
   diff,
@@ -23,6 +24,7 @@ import {
   related,
   readDraft,
   resolve,
+  zip,
   type Mapping,
 } from "../site/mapping.ts";
 import { copied, poseList } from "./build.ts";
@@ -142,6 +144,76 @@ test("slots: kinds, fallbacks, framing rules and the moods that show them", () =
   );
   assert.deepEqual(by.get("sad")?.moods, ["sad"]);
   assert.throws(() => slots({ ...POSES, extensions: { wings: "happy" } }, MOODS), /no note for wings/);
+});
+
+test("the app export lists every slot the apps show, with its picture file and credit", () => {
+  const d = data();
+  const current = baseline(d);
+  // Anki-tan's launcher icon comes from Shigeyuki's pack in this mapping.
+  current.set(key("anki_tan", "icon"), { state: "picture", file: "archive/anki-tan-pack/emoji/cry.png" });
+
+  const exported = appExport(d, current);
+  assert.equal(exported.format, 1);
+  assert.equal(exported.art, "abc1234");
+  const aki = exported.companions.find((companion) => companion.id === "aki")!;
+  const ankiTan = exported.companions.find((companion) => companion.id === "anki_tan")!;
+  assert.deepEqual(exported.companions.map((companion) => companion.id), ["aki", "anki_tan"]);
+  // Every slot as the grid shows it: the chosen picture, or the fallback's.
+  assert.deepEqual(aki.pictures, {
+    face: "pictures/aki/face.png",
+    happy: "pictures/aki/happy.png",
+    streak_hot: "pictures/aki/happy.png",
+    icon: "pictures/aki/face.png",
+    icon_happy: "pictures/aki/face.png",
+    [MONO]: "pictures/aki/face.png",
+    level_up: "pictures/aki/happy.png",
+  });
+  assert.deepEqual(ankiTan.pictures, {
+    face: "pictures/anki-tan/face.png",
+    icon: "pictures/archive/anki-tan-pack/emoji/cry.png",
+    icon_happy: "pictures/archive/anki-tan-pack/emoji/cry.png",
+    [MONO]: "pictures/anki-tan/face.png",
+  });
+  // The credit and licence of each picture the export names.
+  const face = exported.credits["pictures/anki-tan/face.png"]!;
+  assert.deepEqual(
+    [face.licence, face.author, face.width, face.height],
+    ["CC-BY-SA-4.0", "AnkiQuest", 512, 512],
+  );
+  const cry = exported.credits["pictures/archive/anki-tan-pack/emoji/cry.png"]!;
+  assert.equal(cry.author, "Shigeyuki");
+  // Every named file has a credit, and every credit a named file.
+  const files = exported.companions.flatMap((companion) => Object.values(companion.pictures));
+  assert.deepEqual([...new Set(files)].sort(), Object.keys(exported.credits).sort());
+});
+
+test("a stored zip holds every entry's name and bytes, and opens as one archive", () => {
+  const entries = [
+    { name: "mapping.json", bytes: new TextEncoder().encode("{\"format\":1}\n") },
+    { name: "pictures/aki/face.png", bytes: Uint8Array.from([137, 80, 78, 71, 13, 10, 26, 10]) },
+  ];
+  const archive = zip(entries);
+  // A zip file: a local header per entry and a central directory at the end.
+  assert.deepEqual([...archive.slice(0, 4)], [0x50, 0x4b, 0x03, 0x04]);
+  const view = new DataView(archive.buffer, archive.byteOffset, archive.byteLength);
+  assert.equal(view.getUint32(archive.length - 22, true), 0x06054b50);
+  assert.equal(view.getUint16(archive.length - 12, true), entries.length);
+
+  // Each local header names its entry and holds its bytes, stored.
+  let offset = 0;
+  for (const entry of entries) {
+    assert.equal(view.getUint32(offset, true), 0x04034b50, "local header at " + offset);
+    const method = view.getUint16(offset + 8, true);
+    const size = view.getUint32(offset + 18, true);
+    const nameLength = view.getUint16(offset + 26, true);
+    const name = new TextDecoder().decode(archive.slice(offset + 30, offset + 30 + nameLength));
+    assert.equal(method, 0, name + " is stored");
+    assert.equal(name, entry.name);
+    assert.equal(size, entry.bytes.length);
+    assert.deepEqual(archive.slice(offset + 30 + nameLength, offset + 30 + nameLength + size), entry.bytes);
+    offset += 30 + nameLength + size;
+  }
+  assert.equal(offset, view.getUint32(archive.length - 6, true), "entries end where the central directory begins");
 });
 
 test("a cell shows its picture, else the first fallback down the chain with one, else nothing", () => {
