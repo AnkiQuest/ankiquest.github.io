@@ -51,6 +51,11 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    # @mermaid-js/mermaid-cli 12.2.0 peer-needs puppeteer ^25; a group bump to
+    # puppeteer 26 fails npm install with ERESOLVE until mermaid-cli catches up.
+    ignore:
+      - dependency-name: puppeteer
+        versions: [ ">=26" ]
     groups:
       npm:
         patterns:
