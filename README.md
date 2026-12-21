@@ -14,7 +14,7 @@ The gallery reads pack IDs and display names from Art's `packs.json`, poses and 
 ```sh
 git clone --depth 1 --filter=blob:none --sparse https://github.com/AnkiQuest/AnkiQuest-Server server
 git -C server sparse-checkout set tests/fixtures  # server master's fixtures
-node src/art-release.ts ankiquest-art.json .art   # stage the pinned Art release
+node src/art-release.ts ankiquest-art.json .art   # stage into a new or empty directory
 node src/build.ts server .art _site                # from that data
 node src/build.ts server .art _site coverage.json  # or trusts a matrix JSON
 node src/build.ts server .art _site --infra infra  # with an AnkiQuest/Infra checkout: the apps page

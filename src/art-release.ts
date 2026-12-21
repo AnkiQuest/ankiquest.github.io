@@ -11,7 +11,7 @@
 
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -65,10 +65,14 @@ export async function asset(pin: Pin, name: string): Promise<Buffer> {
   return bytes;
 }
 
-/** Stages the pinned release, replacing what was in `stage`. */
+/** Stages the pinned release in an empty directory. */
 export async function stage(pinFile: string, stageDir: string): Promise<void> {
   const pin = readPin(pinFile);
   mkdirSync(stageDir, { recursive: true });
+  // Refuse to mix release contents or overwrite files from a previous build.
+  if (readdirSync(stageDir).length !== 0) {
+    throw new Error("stage directory must be empty; choose a fresh directory");
+  }
   for (const name of ASSETS) {
     const bytes = await asset(pin, name);
     if (name.endsWith(".zip")) {
