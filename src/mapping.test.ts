@@ -4,10 +4,8 @@
 // manifest.json, the export in manifest.json's shape and its import, the
 // draft, and the data build.ts writes for the page.
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
@@ -27,27 +25,22 @@ import {
   zip,
   type Mapping,
 } from "../site/mapping.ts";
-import { copied, poseList } from "./build.ts";
+import { copied } from "./build.ts";
 import type { Coverage } from "./coverage.ts";
 import type { Manifest, Picture } from "./manifest.ts";
 import type { MappingData, MappingPicture } from "./mapping-model.ts";
 import { companionOf, mappingData } from "./mapping.ts";
 import type { Shown } from "./pages.ts";
 import { MONO, NOTES, slots, type MoodList, type PoseList } from "./slots.ts";
-import { stage } from "./art-release.ts";
+import { asset, readPin } from "./art-release.ts";
 
 /** Server master's streak moods, cloned into server/. */
 const read = (path: string) => JSON.parse(readFileSync(new URL(`../server/tests/fixtures/${path}`, import.meta.url), "utf8"));
 
-/** The Art release that ankiquest-art.json pins, staged once for `pinnedPoses`. */
+/** Only the hash-checked pose list is needed, not the full Art archives. */
 const PIN = fileURLToPath(new URL("../ankiquest-art.json", import.meta.url));
-const STAGED = join(tmpdir(), `ankiquest-art-${JSON.parse(readFileSync(PIN, "utf8")).tag}`);
-if (!existsSync(join(STAGED, "poses.json"))) {
-  await stage(PIN, STAGED);
-}
-
-/** The pose list as build.ts reads it from the pinned release. */
-const pinnedPoses = () => poseList(STAGED);
+const POSE_BYTES = await asset(readPin(PIN), "poses.json");
+const pinnedPoses = () => JSON.parse(POSE_BYTES.toString("utf8")) as PoseList;
 
 /** A small pose list. */
 const POSES: PoseList = {
