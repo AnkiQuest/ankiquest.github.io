@@ -1,7 +1,7 @@
 %% AnkiQuest wiring: how every AnkiQuest repository, upstream and package feeds the others.
 %% Generated from wiring.json (written by src/wiring.ts) by src/wiring-mermaid.ts in
 %% AnkiQuest/AnkiQuest.github.io; regenerated daily. Do not edit.
-%% Data of 2026-12-20 (wiring.json generated 2026-12-20T10:25:16.228Z).
+%% Data of 2026-12-21 (wiring.json generated 2026-12-21T12:31:03.122Z).
 %% Interactive page: https://ankiquest.github.io/wiring.html
 %% Arrows point the way code or data flows; one edge per pair of nodes, naming every kind of
 %% link between them ("watched + Cargo pin"), then the pinned commit or version and N behind,
@@ -91,19 +91,19 @@ flowchart LR
   end
 
   ankidroid_Anki_Android -->|"sync job"| Infra
-  Infra -->|"upstream merge: main merged by the sync job, 5f32cce, 2 behind"| AnkiQuest_Android
+  Infra -->|"upstream merge: main merged by the sync job, 5f32cce, 3 behind"| AnkiQuest_Android
   ankidroid_Anki_Android_Backend -->|"sync job"| Infra
   Infra -->|"upstream merge + watched, upstream merge 32ff859; watched 0.1.77-anki26.09.4"| Anki_Android_Backend
   ankidroid_Anki_Android_Backend -->|"sync job"| Infra
   Infra -->|"upstream merge: ankidroid/Anki-Android-Backend's anki submodule pin, c06370f, out of date"| AnkiQuest_Anki
   ankimcp_ankidroid_mcp -->|"sync job"| Infra
-  Infra -->|"upstream merge: main merged by the sync job, e96e6a4, 7 behind"| ankidroid_mcp
+  Infra -->|"upstream merge: main merged by the sync job, 5287e3e"| ankidroid_mcp
   ankitects_anki -->|"sync job"| Infra
   Infra -->|"upstream merge: ankitects/anki's ftl/core-repo submodule pin, 63a316b"| anki_core_i18n
   ankitects_anki -->|"sync job"| Infra
   Infra -->|"upstream merge: ankitects/anki's ftl/qt-repo submodule pin, 5f3558d"| anki_desktop_ftl
   ankitects_anki -->|"sync job"| Infra
-  Infra -->|"upstream merge: main merged by the sync job, d0d3522, 2 behind"| AnkiQuest_Anki
+  Infra -->|"upstream merge: main merged by the sync job, fd8bcb4"| AnkiQuest_Anki
   ankitects_anki_core_i18n -->|"sync job"| Infra
   Infra -->|"upstream merge: main merged by the sync job, e7821c8"| anki_core_i18n
   ankitects_anki_desktop_ftl -->|"sync job"| Infra
@@ -111,7 +111,7 @@ flowchart LR
   BenoitMarchand_Micro_Review_for_AnkiDroid -->|"sync job"| Infra
   Infra -->|"upstream merge: main merged by the sync job, 1ee39b1"| Micro_Review_for_AnkiDroid
   HuangAntimony_Hoshi_Reader_Android -->|"sync job"| Infra
-  Infra -->|"upstream merge: main merged by the sync job, 7e4742f, 1 behind"| Hoshi_Reader_Android
+  Infra -->|"upstream merge: main merged by the sync job, 7e4742f, 22 behind"| Hoshi_Reader_Android
   KamWithK_AnkiconnectAndroid -->|"sync job"| Infra
   Infra -->|"upstream merge: master merged by the sync job, 93ee1a1"| AnkiconnectAndroid
   sypianski_garmanki -->|"sync job"| Infra
@@ -125,18 +125,18 @@ flowchart LR
   JSchoreels_anki_core_i18n -->|"sync job"| Infra
   Infra -->|"watched: fsrs7-i18n merged by the sync job, 9a2a5fd"| anki_core_i18n
   open_spaced_repetition_fsrs_rs -->|"sync job"| Infra
-  Infra -->|"watched + Cargo pin, dfb357e, 1 behind"| AnkiQuest_Anki
+  Infra -->|"watched + Cargo pin, e289a7a"| AnkiQuest_Anki
   Pedrubik2000_kuma3_anki_backend -->|"sync job"| Infra
-  Infra -->|"watched: rwkv merged by the sync job, cf554a5, 9 behind"| Anki_Android_Backend
+  Infra -->|"watched: rwkv merged by the sync job, ac0f11f"| Anki_Android_Backend
   Pedrubik2000_kuma3_anki_core -->|"sync job"| Infra
   Infra -->|"watched: rwkv, ported by hand, unknown"| AnkiQuest_Anki
-  anki_core_i18n -->|"submodule: ftl/core-repo, 2f4452e"| AnkiQuest_Anki
-  anki_desktop_ftl -->|"submodule: ftl/qt-repo, 3dd01ad"| AnkiQuest_Anki
-  AnkiQuest_Anki -->|"submodule + Cargo pin, e04c772, 20 behind"| Anki_Android_Backend
+  anki_core_i18n -->|"submodule: ftl/core-repo, 2f4452e, 4 behind"| AnkiQuest_Anki
+  anki_desktop_ftl -->|"submodule: ftl/qt-repo, 3dd01ad, 4 behind"| AnkiQuest_Anki
+  AnkiQuest_Anki -->|"submodule + Cargo pin, 0daf072, 19 behind"| Anki_Android_Backend
   other_upstream_dependencies -->|"submodule (2) + Cargo pin (2), submodule f654387; submodule 943d589; Cargo pin 2c7c081; Cargo pin bb930b8, 108 behind"| AnkiQuest_Anki
   other_upstream_dependencies -->|"submodule (2), submodule 8a2bac8; submodule a097cc4, 1 behind"| Hoshi_Reader_Android
-  other_upstream_dependencies -->|"art release pin: art-28, art-28"| AnkiQuest_Desktop
-  other_upstream_dependencies -->|"art release pin: art-28, art-28"| AnkiQuest_Server
+  other_upstream_dependencies -->|"art release pin: art-29, art-29"| AnkiQuest_Desktop
+  other_upstream_dependencies -->|"art release pin: art-29, art-29"| AnkiQuest_Server
   release_ankiquest_rules -->|"rules release: newest release"| AnkiQuest_Desktop
   maven_com_github_ankidroid -->|"Maven: Anki-Android, api-v1.1.0"| AnkiDroid_Wear
   maven_com_github_ankidroid -->|"Maven: Anki-Android, api-v1.1.0"| Hoshi_Reader_Android
@@ -155,9 +155,9 @@ flowchart LR
   AnkiQuest_Server -->|"runtime: HTTPS API, unknown"| AnkiQuest_Android
   AnkiQuest_Server -->|"runtime: HTTPS API"| AnkiQuest_Desktop
   AnkiQuest_Server -.->|"runtime: HTTPS API"| module_AnkiQuest_Lite
-  linkStyle 1,5,7,13,21,35,37,42,43,44,51,53 stroke:#ea580c,stroke-width:3px
+  linkStyle 1,5,21,40,41,42,43,44,51,53 stroke:#ea580c,stroke-width:3px
   classDef behind stroke:#ea580c,stroke-width:3px
-  class AnkiQuest_Android,AnkiQuest_Anki,Anki_Android_Backend,Hoshi_Reader_Android,ankidroid_mcp,maven_org_ankiquest behind
+  class AnkiQuest_Android,AnkiQuest_Anki,Anki_Android_Backend,Hoshi_Reader_Android,maven_org_ankiquest behind
   classDef planned stroke-dasharray:6 4
   class module_AnkiQuest_Lite planned
   classDef private stroke-dasharray:2 3
@@ -166,40 +166,52 @@ flowchart LR
 %% Not drawn, as on the page: edges only of kinds that fan out from one repository to most others.
 %%   kind | from -> to | what | pin (status)
 %%   flake | AnkiQuest/AnkiQuest-Server -> float3/nixos | flake input | -
-%%   flake | AnkiQuest/Infra -> AnkiQuest/Anki-Android-Backend | ankiquest-dev | a1d25fa, 9 behind
+%%   flake | AnkiQuest/Infra -> AnkiQuest/Anki-Android-Backend | ankiquest-dev | eae76e5, 10 behind
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/Anki-Android-Backend | actions/conflict-scan@master | master
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/Anki-Android-Backend | workflows/issue-labels.yml@master | master
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/Anki-Android-Backend | workflows/labels.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/Anki-Android-Backend | workflows/nix-check.yml@master | master
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/Anki-Android-Backend | workflows/pr-labels.yml@master | master
 %%   agents | AnkiQuest/Infra -> AnkiQuest/Anki-Android-Backend | AGENTS.md | matches
-%%   flake | AnkiQuest/Infra -> AnkiQuest/anki-core-i18n | ankiquest-dev | 9517aac, 41 behind
+%%   flake | AnkiQuest/Infra -> AnkiQuest/anki-core-i18n | ankiquest-dev | e76147a, 5 behind
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/anki-core-i18n | workflows/nix-check.yml@master | master
 %%   agents | AnkiQuest/Infra -> AnkiQuest/anki-core-i18n | AGENTS.md | matches
-%%   flake | AnkiQuest/Infra -> AnkiQuest/anki-desktop-ftl | ankiquest-dev | 077a120, 43 behind
+%%   flake | AnkiQuest/Infra -> AnkiQuest/anki-desktop-ftl | ankiquest-dev | e76147a, 5 behind
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/anki-desktop-ftl | workflows/nix-check.yml@master | master
 %%   agents | AnkiQuest/Infra -> AnkiQuest/anki-desktop-ftl | AGENTS.md | matches
-%%   flake | AnkiQuest/Infra -> AnkiQuest/AnkiBlock | ankiquest-dev | 547579d, 32 behind
+%%   flake | AnkiQuest/Infra -> AnkiQuest/AnkiBlock | ankiquest-dev | 547579d, 42 behind
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiBlock | actions/code-changed@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiBlock | workflows/android-ci.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiBlock | workflows/android-release.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiBlock | workflows/nix-check.yml@master | master
 %%   agents | AnkiQuest/Infra -> AnkiQuest/AnkiBlock | AGENTS.md | matches
-%%   flake | AnkiQuest/Infra -> AnkiQuest/AnkiconnectAndroid | ankiquest-dev | e0e1569, 1 behind
+%%   flake | AnkiQuest/Infra -> AnkiQuest/AnkiconnectAndroid | ankiquest-dev | e0e1569, 11 behind
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiconnectAndroid | actions/code-changed@master | master
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiconnectAndroid | actions/conflict-scan@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiconnectAndroid | workflows/android-ci.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiconnectAndroid | workflows/android-release.yml@master | master
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiconnectAndroid | workflows/issue-labels.yml@master | master
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiconnectAndroid | workflows/labels.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiconnectAndroid | workflows/nix-check.yml@master | master
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiconnectAndroid | workflows/pr-labels.yml@master | master
 %%   agents | AnkiQuest/Infra -> AnkiQuest/AnkiconnectAndroid | AGENTS.md | matches
-%%   flake | AnkiQuest/Infra -> AnkiQuest/ankidroid-mcp | ankiquest-dev | 425e0e0, 11 behind
+%%   flake | AnkiQuest/Infra -> AnkiQuest/ankidroid-mcp | ankiquest-dev | eae76e5, 10 behind
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/ankidroid-mcp | actions/code-changed@master | master
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/ankidroid-mcp | actions/conflict-scan@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/ankidroid-mcp | workflows/android-ci.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/ankidroid-mcp | workflows/android-release.yml@master | master
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/ankidroid-mcp | workflows/issue-labels.yml@master | master
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/ankidroid-mcp | workflows/labels.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/ankidroid-mcp | workflows/nix-check.yml@master | master
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/ankidroid-mcp | workflows/pr-labels.yml@master | master
 %%   agents | AnkiQuest/Infra -> AnkiQuest/ankidroid-mcp | AGENTS.md | differs, out of date
-%%   flake | AnkiQuest/Infra -> AnkiQuest/AnkiDroid-Wear | ankiquest-dev | 547579d, 32 behind
+%%   flake | AnkiQuest/Infra -> AnkiQuest/AnkiDroid-Wear | ankiquest-dev | e76147a, 5 behind
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiDroid-Wear | actions/code-changed@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiDroid-Wear | workflows/android-ci.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiDroid-Wear | workflows/android-release.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiDroid-Wear | workflows/nix-check.yml@master | master
 %%   agents | AnkiQuest/Infra -> AnkiQuest/AnkiDroid-Wear | AGENTS.md | matches
-%%   flake | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Android | ankiquest-dev | e0e1569, 1 behind
+%%   flake | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Android | ankiquest-dev | e0e1569, 11 behind
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Android | actions/code-changed@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Android | actions/conflict-scan@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Android | actions/nightly-release@master | master
@@ -210,36 +222,49 @@ flowchart LR
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Android | workflows/nix-check.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Android | workflows/pr-labels.yml@master | master
 %%   agents | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Android | AGENTS.md | differs, out of date
-%%   flake | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Anki | ankiquest-dev | a1d25fa, 9 behind
+%%   flake | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Anki | ankiquest-dev | eae76e5, 10 behind
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Anki | actions/conflict-scan@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Anki | actions/nightly-release@master | master
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Anki | workflows/issue-labels.yml@master | master
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Anki | workflows/labels.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Anki | workflows/nix-check.yml@master | master
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Anki | workflows/pr-labels.yml@master | master
 %%   agents | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Anki | AGENTS.md | differs, out of date
-%%   flake | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Server | ankiquest-dev | 077a120, 43 behind
+%%   flake | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Server | ankiquest-dev | eae76e5, 10 behind
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Server | actions/code-changed@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Server | actions/conflict-scan@master | master
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Server | actions/ubuntu-archive@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Server | workflows/banner.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Server | workflows/issue-labels.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Server | workflows/labels.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Server | workflows/nix-check.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Server | workflows/pr-labels.yml@master | master
-%%   agents | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Server | AGENTS.md | matches
-%%   flake | AnkiQuest/Infra -> AnkiQuest/ankiquest.github.io | ankiquest-dev | e0e1569, 1 behind
+%%   agents | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Server | AGENTS.md | differs, out of date
+%%   flake | AnkiQuest/Infra -> AnkiQuest/ankiquest.github.io | ankiquest-dev | e76147a, 5 behind
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/ankiquest.github.io | actions/code-changed@master | master
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/ankiquest.github.io | actions/conflict-scan@master | master
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/ankiquest.github.io | workflows/issue-labels.yml@master | master
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/ankiquest.github.io | workflows/labels.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/ankiquest.github.io | workflows/nix-check.yml@master | master
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/ankiquest.github.io | workflows/pr-labels.yml@master | master
 %%   checkout | AnkiQuest/Infra -> AnkiQuest/ankiquest.github.io | checked out by pages.yml | -
-%%   flake | AnkiQuest/Infra -> AnkiQuest/garmanki | ankiquest-dev | 0d67881, 34 behind
+%%   flake | AnkiQuest/Infra -> AnkiQuest/garmanki | ankiquest-dev | eae76e5, 10 behind
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/garmanki | actions/code-changed@master | master
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/garmanki | actions/conflict-scan@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/garmanki | workflows/android-ci.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/garmanki | workflows/android-release.yml@master | master
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/garmanki | workflows/issue-labels.yml@master | master
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/garmanki | workflows/labels.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/garmanki | workflows/nix-check.yml@master | master
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/garmanki | workflows/pr-labels.yml@master | master
 %%   agents | AnkiQuest/Infra -> AnkiQuest/garmanki | AGENTS.md | differs, out of date
-%%   flake | AnkiQuest/Infra -> AnkiQuest/Hoshi-Reader-Android | ankiquest-dev | 8d0c789, 46 behind
+%%   flake | AnkiQuest/Infra -> AnkiQuest/Hoshi-Reader-Android | ankiquest-dev | 8d0c789, 56 behind
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/Hoshi-Reader-Android | actions/code-changed@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/Hoshi-Reader-Android | workflows/android-ci.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/Hoshi-Reader-Android | workflows/android-release.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/Hoshi-Reader-Android | workflows/nix-check.yml@master | master
 %%   agents | AnkiQuest/Infra -> AnkiQuest/Hoshi-Reader-Android | AGENTS.md | differs, out of date
-%%   flake | AnkiQuest/Infra -> AnkiQuest/Micro_Review_for_AnkiDroid | ankiquest-dev | 547579d, 32 behind
+%%   flake | AnkiQuest/Infra -> AnkiQuest/Micro_Review_for_AnkiDroid | ankiquest-dev | d410572, 4 behind
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/Micro_Review_for_AnkiDroid | actions/code-changed@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/Micro_Review_for_AnkiDroid | workflows/android-ci.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/Micro_Review_for_AnkiDroid | workflows/android-release.yml@master | master
@@ -250,11 +275,12 @@ flowchart LR
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Desktop | actions/code-changed@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Desktop | actions/conflict-scan@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Desktop | actions/nightly-release@master | master
+%%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Desktop | actions/ubuntu-archive@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Desktop | workflows/banner.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Desktop | workflows/issue-labels.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Desktop | workflows/labels.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Desktop | workflows/nix-check.yml@master | master
 %%   workflow | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Desktop | workflows/pr-labels.yml@master | master
-%%   agents | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Desktop | AGENTS.md | matches
+%%   agents | AnkiQuest/Infra -> AnkiQuest/AnkiQuest-Desktop | AGENTS.md | differs, out of date
 %%   checkout | AnkiQuest/AnkiQuest-Server -> AnkiQuest/ankiquest.github.io | checked out by pages.yml | -
-%%   agents | AnkiQuest/Infra -> AnkiQuest/Infra | AGENTS.md | matches
+%%   agents | AnkiQuest/Infra -> AnkiQuest/Infra | AGENTS.md | differs, out of date
