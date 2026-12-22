@@ -40,6 +40,7 @@ jobs:
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    environment: fork-sync # FORK_SYNC_TOKEN, only for master
     permissions:
       contents: write # creates the art-<N> tag and release
     steps:
