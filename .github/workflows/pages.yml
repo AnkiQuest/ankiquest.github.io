@@ -86,7 +86,7 @@ jobs:
           path: _site
 
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && vars.ANKIQUEST_PUBLICATION_ENABLED == 'true'
     needs: build
     runs-on: ubuntu-latest
     permissions:
