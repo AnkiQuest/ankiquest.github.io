@@ -1,0 +1,44 @@
+{
+  "standing-wave": {
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "ecef61639cec5516496062b15b02c85a28d294d39a204bd8e09619f0573c04b8",
+    "master_sha256": "7ef1e3ab1ef504c654b0e323ff9fd3b478c600dc2a8c6dae2fc5620c388b0ae8",
+    "source_body_bounds": [
+      382,
+      22,
+      807,
+      1239
+    ],
+    "master_bounds": [
+      444,
+      105,
+      809,
+      1149
+    ],
+    "discarded_pixels_outside_figure": 19
+  },
+  "walking-wave": {
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "ad64ecbbab3823ea77803a64064b71a033310efa1e80691f897d25b6f47ef1d9",
+    "master_sha256": "c616adfccf42d72436f33a9931ea747cedeee5379668a291234c76950449d44f",
+    "source_body_bounds": [
+      381,
+      22,
+      828,
+      1227
+    ],
+    "master_bounds": [
+      433,
+      105,
+      820,
+      1149
+    ],
+    "discarded_pixels_outside_figure": 9
+  }
+}
