@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T13:02:47.516Z",
+  "generated": "2026-12-30T12:15:55.697Z",
   "nodes": [
     {
       "id": "AnkiQuest/AnkiQuest-Desktop",
@@ -9,7 +9,7 @@
       "url": "https://github.com/AnkiQuest/AnkiQuest-Desktop",
       "purpose": "AnkiQuest for the Anki desktop app (add-on)",
       "private": false,
-      "head": "388970f8b1f46cf8c6b8843765f9ad6120b7b13f"
+      "head": "651af861e04ef691eb9abf2beae33c5e8b3eb95a"
     },
     {
       "id": "AnkiQuest/AnkiQuest-Android",
@@ -19,7 +19,7 @@
       "url": "https://github.com/AnkiQuest/AnkiQuest-Android",
       "purpose": "AnkiQuest for Android, an AnkiDroid fork",
       "private": false,
-      "head": "8d26e00dfaadabbd698b3c518f541d4acdd04889"
+      "head": "1a849f2fe8fb0c709cadc62fed896c8afa7b3fbd"
     },
     {
       "id": "AnkiQuest/AnkiQuest-Server",
@@ -29,7 +29,7 @@
       "url": "https://github.com/AnkiQuest/AnkiQuest-Server",
       "purpose": "AnkiQuest server, its web pages, the API examples and the shared fixtures",
       "private": false,
-      "head": "c02c5efb7b435854a3f1a280e4c760f2dc58f5b3"
+      "head": "27fc03db2ddc033181fce1c8de6e83203beddb3a"
     },
     {
       "id": "AnkiQuest/garmanki",
@@ -89,7 +89,7 @@
       "url": "https://github.com/AnkiQuest/ankiquest.github.io",
       "purpose": "",
       "private": false,
-      "head": "75726ed1b38b6d4c229735b463d6f509453d61f4"
+      "head": "f3594222bb9efb64f4db70ee0bc1109945a19f2e"
     },
     {
       "id": "AnkiQuest/Infra",
@@ -1922,7 +1922,7 @@
           "latest": "123506485baea46992e1a8cdb143fc7dd7942254",
           "behind": 17,
           "status": "behind",
-          "detail": "1982 commits of ours on top; open: https://github.com/AnkiQuest/AnkiQuest-Android/pull/767",
+          "detail": "1985 commits of ours on top; open: https://github.com/AnkiQuest/AnkiQuest-Android/pull/767",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         }
       ],
@@ -2188,21 +2188,21 @@
       "kinds": [
         "upstream"
       ],
-      "label": "upstream merge: main merged by the sync job, e7821c8, 7 behind",
+      "label": "upstream merge: main merged by the sync job, e7821c8, 8 behind",
       "status": "behind",
       "facts": [
         {
           "kind": "upstream",
           "label": "main merged by the sync job",
           "pinned": "e7821c8dd71520643dcaa0013ab719daa76ab14b",
-          "latest": "e65a1118b83e57bcdac7b0162e73685770d6e2af",
-          "behind": 7,
+          "latest": "f07656c16334f33d696a7b09559562f80f1ac4d0",
+          "behind": 8,
           "status": "behind",
           "detail": "58 commits of ours on top; open: https://github.com/AnkiQuest/anki-core-i18n/pull/17",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         }
       ],
-      "behind": 7
+      "behind": 8
     },
     {
       "from": "ankitects/anki-desktop-ftl",
@@ -2284,7 +2284,7 @@
           "label": "main, ported by hand",
           "purpose": "Review complete filtered FSRS-7 and RWKV source histories while excluding non-redistributable model files.",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/watched.json",
-          "latest": "51094742873f7916e65e7489946f3359a1779285",
+          "latest": "e7a54d525cceffeb738d38e616791c90c83b6fe9",
           "status": "unknown"
         }
       ]
