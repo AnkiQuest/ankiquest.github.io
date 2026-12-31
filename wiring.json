@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-30T12:15:55.697Z",
+  "generated": "2026-12-31T12:43:02.932Z",
   "nodes": [
     {
       "id": "AnkiQuest/AnkiQuest-Desktop",
@@ -69,7 +69,7 @@
       "url": "https://github.com/AnkiQuest/Anki-Android-Backend",
       "purpose": "JNI bridge between AnkiDroid and Anki Desktop's rust code ",
       "private": false,
-      "head": "2dbb26b6a67b8b0c5010ba2f2314d9cafc01e356"
+      "head": "1042e9bc789adb03039136579631a28f2057ada8"
     },
     {
       "id": "AnkiQuest/AnkiQuest-Anki",
@@ -89,7 +89,7 @@
       "url": "https://github.com/AnkiQuest/ankiquest.github.io",
       "purpose": "",
       "private": false,
-      "head": "f3594222bb9efb64f4db70ee0bc1109945a19f2e"
+      "head": "f28eda0e72d2a247aabbcc19c7cd217499fc99ac"
     },
     {
       "id": "AnkiQuest/Infra",
@@ -2002,7 +2002,7 @@
           "latest": "32ff85901886565ec5921674a1465e5ebc765252",
           "behind": 0,
           "status": "current",
-          "detail": "301 commits of ours on top",
+          "detail": "302 commits of ours on top",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         },
         {
@@ -2188,21 +2188,21 @@
       "kinds": [
         "upstream"
       ],
-      "label": "upstream merge: main merged by the sync job, e7821c8, 8 behind",
+      "label": "upstream merge: main merged by the sync job, e7821c8, 11 behind",
       "status": "behind",
       "facts": [
         {
           "kind": "upstream",
           "label": "main merged by the sync job",
           "pinned": "e7821c8dd71520643dcaa0013ab719daa76ab14b",
-          "latest": "f07656c16334f33d696a7b09559562f80f1ac4d0",
-          "behind": 8,
+          "latest": "fa8b1f6635a74a25dfb9de79e86bc4abb16e5539",
+          "behind": 11,
           "status": "behind",
           "detail": "58 commits of ours on top; open: https://github.com/AnkiQuest/anki-core-i18n/pull/17",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         }
       ],
-      "behind": 8
+      "behind": 11
     },
     {
       "from": "ankitects/anki-desktop-ftl",
@@ -2243,7 +2243,7 @@
           "behind": 0,
           "status": "current",
           "purpose": "kuma3's backend wiring, carried on our master",
-          "detail": "246 commits of ours on top",
+          "detail": "247 commits of ours on top",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/watched.json"
         }
       ]

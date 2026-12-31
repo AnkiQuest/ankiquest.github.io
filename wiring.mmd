@@ -1,7 +1,7 @@
 %% AnkiQuest wiring: how every AnkiQuest repository, upstream and package feeds the others.
 %% Generated from wiring.json (written by src/wiring.ts) by src/wiring-mermaid.ts in
 %% AnkiQuest/AnkiQuest.github.io; regenerated daily. Do not edit.
-%% Data of 2026-12-30 (wiring.json generated 2026-12-30T12:15:55.697Z).
+%% Data of 2026-12-31 (wiring.json generated 2026-12-31T12:43:02.932Z).
 %% Interactive page: https://ankiquest.github.io/wiring.html
 %% Arrows point the way code or data flows; one edge per pair of nodes, naming every kind of
 %% link between them ("watched + Cargo pin"), then the pinned commit or version and N behind,
@@ -102,7 +102,7 @@ flowchart LR
   ankitects_anki -->|"sync job"| Infra
   Infra -->|"upstream merge: main merged by the sync job, fd8bcb4"| AnkiQuest_Anki
   ankitects_anki_core_i18n -->|"sync job"| Infra
-  Infra -->|"upstream merge: main merged by the sync job, e7821c8, 8 behind"| anki_core_i18n
+  Infra -->|"upstream merge: main merged by the sync job, e7821c8, 11 behind"| anki_core_i18n
   ankitects_anki_desktop_ftl -->|"sync job"| Infra
   Infra -->|"upstream merge: main merged by the sync job, b73a497, 3 behind"| anki_desktop_ftl
   BenoitMarchand_Micro_Review_for_AnkiDroid -->|"sync job"| Infra
