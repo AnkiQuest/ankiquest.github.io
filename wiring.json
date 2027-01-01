@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T12:43:02.932Z",
+  "generated": "2027-01-01T13:12:02.114Z",
   "nodes": [
     {
       "id": "AnkiQuest/AnkiQuest-Desktop",
@@ -69,7 +69,7 @@
       "url": "https://github.com/AnkiQuest/Anki-Android-Backend",
       "purpose": "JNI bridge between AnkiDroid and Anki Desktop's rust code ",
       "private": false,
-      "head": "1042e9bc789adb03039136579631a28f2057ada8"
+      "head": "d3ed4f3513795aa31fc952bd15e87dc80aeff95b"
     },
     {
       "id": "AnkiQuest/AnkiQuest-Anki",
@@ -89,7 +89,7 @@
       "url": "https://github.com/AnkiQuest/ankiquest.github.io",
       "purpose": "",
       "private": false,
-      "head": "f28eda0e72d2a247aabbcc19c7cd217499fc99ac"
+      "head": "7d04b8a24ee9c70b44607e702223a4041f3a2a81"
     },
     {
       "id": "AnkiQuest/Infra",
@@ -1049,30 +1049,29 @@
         "submodule",
         "cargo"
       ],
-      "label": "submodule + Cargo pin, 8bf809f, 4 behind",
-      "status": "behind",
+      "label": "submodule + Cargo pin, cac8d15",
+      "status": "current",
       "facts": [
         {
           "kind": "submodule",
           "label": "anki",
-          "pinned": "8bf809f9031886a3abcc1b6fb3eda48248cd9074",
+          "pinned": "cac8d158314638b057486a09f4341aa40437221b",
           "latest": "cac8d158314638b057486a09f4341aa40437221b",
-          "behind": 4,
-          "status": "behind",
+          "behind": 0,
+          "status": "current",
           "detail": "follows master",
           "source": "https://github.com/AnkiQuest/Anki-Android-Backend/blob/HEAD/.gitmodules"
         },
         {
           "kind": "cargo",
           "label": "crates anki, anki_i18n, anki_io, anki_process, anki_proto, anki_proto_gen (through the anki submodule)",
-          "pinned": "8bf809f9031886a3abcc1b6fb3eda48248cd9074",
+          "pinned": "cac8d158314638b057486a09f4341aa40437221b",
           "latest": "cac8d158314638b057486a09f4341aa40437221b",
-          "behind": 4,
-          "status": "behind",
+          "behind": 0,
+          "status": "current",
           "source": "https://github.com/AnkiQuest/Anki-Android-Backend/blob/HEAD/build_rust/Cargo.toml#L12"
         }
-      ],
-      "behind": 4
+      ]
     },
     {
       "from": "AnkiQuest/Infra",
@@ -2002,7 +2001,7 @@
           "latest": "32ff85901886565ec5921674a1465e5ebc765252",
           "behind": 0,
           "status": "current",
-          "detail": "302 commits of ours on top",
+          "detail": "303 commits of ours on top",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         },
         {
@@ -2188,21 +2187,21 @@
       "kinds": [
         "upstream"
       ],
-      "label": "upstream merge: main merged by the sync job, e7821c8, 11 behind",
+      "label": "upstream merge: main merged by the sync job, e7821c8, 14 behind",
       "status": "behind",
       "facts": [
         {
           "kind": "upstream",
           "label": "main merged by the sync job",
           "pinned": "e7821c8dd71520643dcaa0013ab719daa76ab14b",
-          "latest": "fa8b1f6635a74a25dfb9de79e86bc4abb16e5539",
-          "behind": 11,
+          "latest": "d118e2ac4a86ce6a3bb91f049bf657d8b9cb240b",
+          "behind": 14,
           "status": "behind",
           "detail": "58 commits of ours on top; open: https://github.com/AnkiQuest/anki-core-i18n/pull/17",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         }
       ],
-      "behind": 11
+      "behind": 14
     },
     {
       "from": "ankitects/anki-desktop-ftl",
@@ -2210,21 +2209,21 @@
       "kinds": [
         "upstream"
       ],
-      "label": "upstream merge: main merged by the sync job, b73a497, 3 behind",
+      "label": "upstream merge: main merged by the sync job, b73a497, 5 behind",
       "status": "behind",
       "facts": [
         {
           "kind": "upstream",
           "label": "main merged by the sync job",
           "pinned": "b73a4971b6e89d7c60c133196375ec3c7b8dfb16",
-          "latest": "0b04e8072eb4f90816508e86d82806873f8c2063",
-          "behind": 3,
+          "latest": "3a725b5bba96bc4d3ff95868fca1aca6d5cc3bbf",
+          "behind": 5,
           "status": "behind",
           "detail": "33 commits of ours on top; open: https://github.com/AnkiQuest/anki-desktop-ftl/pull/12",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         }
       ],
-      "behind": 3
+      "behind": 5
     },
     {
       "from": "Pedrubik2000/kuma3-anki-backend",
@@ -2243,7 +2242,7 @@
           "behind": 0,
           "status": "current",
           "purpose": "kuma3's backend wiring, carried on our master",
-          "detail": "247 commits of ours on top",
+          "detail": "248 commits of ours on top",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/watched.json"
         }
       ]
