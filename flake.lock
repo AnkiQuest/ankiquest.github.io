@@ -12,11 +12,11 @@
         "terranix": "terranix"
       },
       "locked": {
-        "lastModified": 1798101606,
-        "narHash": "sha256-qcJm3nouL3H2HstU8SyJVrSGDhDQMWPKyANX3rp0bo0=",
+        "lastModified": 1798409687,
+        "narHash": "sha256-Em/nsLGrD8y0LFPIEidyunexNANps7oqtYxKYikV98w=",
         "owner": "AnkiQuest",
         "repo": "Infra",
-        "rev": "1b532ac7255b062c84c3e40938cba647fddf01df",
+        "rev": "3f75a3db7584c1f973eabdb5c5e42d9b012b9432",
         "type": "github"
       },
       "original": {
