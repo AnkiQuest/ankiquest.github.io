@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T13:12:02.114Z",
+  "generated": "2027-01-02T11:46:22.503Z",
   "nodes": [
     {
       "id": "AnkiQuest/AnkiQuest-Desktop",
@@ -89,7 +89,7 @@
       "url": "https://github.com/AnkiQuest/ankiquest.github.io",
       "purpose": "",
       "private": false,
-      "head": "7d04b8a24ee9c70b44607e702223a4041f3a2a81"
+      "head": "f19d93b2048635abec1e3e432c7a347df82b8e58"
     },
     {
       "id": "AnkiQuest/Infra",
@@ -2187,21 +2187,21 @@
       "kinds": [
         "upstream"
       ],
-      "label": "upstream merge: main merged by the sync job, e7821c8, 14 behind",
+      "label": "upstream merge: main merged by the sync job, e7821c8, 16 behind",
       "status": "behind",
       "facts": [
         {
           "kind": "upstream",
           "label": "main merged by the sync job",
           "pinned": "e7821c8dd71520643dcaa0013ab719daa76ab14b",
-          "latest": "d118e2ac4a86ce6a3bb91f049bf657d8b9cb240b",
-          "behind": 14,
+          "latest": "931294f6ae0c5685b977f480d8463ab25983bfe1",
+          "behind": 16,
           "status": "behind",
           "detail": "58 commits of ours on top; open: https://github.com/AnkiQuest/anki-core-i18n/pull/17",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         }
       ],
-      "behind": 14
+      "behind": 16
     },
     {
       "from": "ankitects/anki-desktop-ftl",
@@ -2209,21 +2209,21 @@
       "kinds": [
         "upstream"
       ],
-      "label": "upstream merge: main merged by the sync job, b73a497, 5 behind",
+      "label": "upstream merge: main merged by the sync job, b73a497, 7 behind",
       "status": "behind",
       "facts": [
         {
           "kind": "upstream",
           "label": "main merged by the sync job",
           "pinned": "b73a4971b6e89d7c60c133196375ec3c7b8dfb16",
-          "latest": "3a725b5bba96bc4d3ff95868fca1aca6d5cc3bbf",
-          "behind": 5,
+          "latest": "a19a1d3928fe96b0166287d5fcb279440b95671d",
+          "behind": 7,
           "status": "behind",
           "detail": "33 commits of ours on top; open: https://github.com/AnkiQuest/anki-desktop-ftl/pull/12",
           "source": "https://github.com/AnkiQuest/Infra/blob/HEAD/sync/forks.json"
         }
       ],
-      "behind": 5
+      "behind": 7
     },
     {
       "from": "Pedrubik2000/kuma3-anki-backend",
