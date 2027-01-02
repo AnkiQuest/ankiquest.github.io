@@ -1,0 +1,20 @@
+{
+  "candidate_sha256": "06776a15b860bf2db16d8a1723aeebafed22db8419843cabb70fcab298aed074",
+  "candidate_bounds": [
+    169,
+    17,
+    1057,
+    1247
+  ],
+  "master_sha256": "4efc88d356437bfb4ad25b7db0db173657793a6cdb87ad001e3dd0e8f36ffa8f",
+  "master_bounds": [
+    250,
+    106,
+    1004,
+    1149
+  ],
+  "master_size": [
+    1254,
+    1254
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "face": {
+    "candidate": "A",
+    "source_size": [
+      1254,
+      1254
+    ],
+    "source_sha256": "9134b78a76c73092a82238d8e8b5eb06751519e11009554c158065696479e29c",
+    "master_sha256": "5f817d029990a0ff9c62b60f40634db1549b9937125de1cf5580314cdb5d8b37",
+    "source_bounds": [
+      193,
+      147,
+      1024,
+      1132
+    ],
+    "master_bounds": [
+      211,
+      134,
+      1042,
+      1119
+    ],
+    "detached_pixels": 0
+  }
+}

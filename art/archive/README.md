@@ -8,8 +8,9 @@ Every companion folder follows one layout: `retired/` for pictures that
 were masters and were replaced, `addon/` (when the companion has them)
 for the add-on's hand-made copies from before `export-addon-art`,
 `cards/` (Aki and Ankilope) for hand-made share cards from before the
-cards were exported, and `found/` (Aki only, so far) for posted
-candidates that never became masters.
+cards were exported, and `found/` for individual design candidates.
+The [Quest-chan studies](quest-chan/found/README.md) cover faces,
+glasses and the standing-wave outfit.
 
 - `aki/`, `ankilope/`: in `retired/` earlier versions of Aki's and
   Ankilope's masters, replaced in AnkiQuest-Server before the split; in
